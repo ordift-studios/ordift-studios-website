@@ -66,3 +66,6 @@ export default async function FounderPage() {
     </main>
   );
 }
+
+// TRIAL (local only): time-based refresh so CMS edits appear within 5 minutes without a rebuild.
+export const revalidate = 300;

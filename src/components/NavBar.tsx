@@ -1,5 +1,4 @@
 import { contentRepository } from "@/lib/content";
-import { getCurrentUser, primaryPortalPath } from "@/lib/portal/roles";
 import { buildMainNavigation, withHrefFallback } from "@/lib/content/navigationHelpers";
 import NavBarClient from "./NavBarClient";
 
@@ -20,8 +19,9 @@ import NavBarClient from "./NavBarClient";
 // cause this addresses (a blank CMS href reading as "nothing happens"
 // on click).
 export default async function NavBar({ transparent = false }: { transparent?: boolean }) {
-  const [nav, footer, user] = await Promise.all([contentRepository.getNavigation(), contentRepository.getFooterSettings(), getCurrentUser()]);
-  const accountHref = user ? primaryPortalPath(user.roles) : null;
+  // TRIAL (local only): no per-visitor session read here, so public pages can be prerendered and cached. "My Account" uses the default /portal/client link.
+  const [nav, footer] = await Promise.all([contentRepository.getNavigation(), contentRepository.getFooterSettings()]);
+  const accountHref = null;
   // Main navigation structure (2026-10-18): ABOUT | PORTFOLIO | WORKSHOPS | TALENT | CONTACT | MY ACCOUNT — see buildMainNavigation().
   const items = buildMainNavigation({ cmsLinks: withHrefFallback(nav.links), footerColumns: footer.columns, accountHref });
   return <NavBarClient items={items} primaryCta={nav.primaryCta} transparent={transparent} />;

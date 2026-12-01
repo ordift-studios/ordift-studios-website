@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Logo from "./Logo";
 import Button from "./Button";
@@ -30,6 +30,19 @@ export default function NavBarClient({
   transparent?: boolean;
 }) {
   const [open, setOpen] = useState(false);
+  // Public pages are cached for everyone, so the signed-in visitor's own portal destination is fetched after load. Only runs when a Supabase
+  // session cookie exists, so anonymous visitors make no extra request.
+  const [accountHref, setAccountHref] = useState<string | null>(null);
+  useEffect(() => {
+    if (!/(?:^|;\s*)sb-[^=]*-auth-token/.test(document.cookie)) return;
+    let live = true;
+    fetch("/api/portal/nav-destination", { credentials: "same-origin", cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => { if (live && j && typeof j.href === "string") setAccountHref(j.href); })
+      .catch(() => {});
+    return () => { live = false; };
+  }, []);
+  const navItems = items.map((item) => (item.key === "account" && accountHref ? { ...item, href: accountHref } : item));
 
   // Transparent-mode desktop nav treatment (2026-08-23, revised): one
   // continuous translucent strip behind the whole link group, not
@@ -91,7 +104,7 @@ export default function NavBarClient({
         </Link>
 
         <div className={`hidden lg:flex items-center gap-5 xl:gap-6 font-sans text-[0.8125rem] text-white/80 ${navGroupStripClass}`}>
-          {items.map((item) => (
+          {navItems.map((item) => (
             <Link key={item.key} href={item.href} className={`${NAV_ITEM_CLASS} hover:text-white transition-colors`}>
               {item.label}
             </Link>
@@ -148,7 +161,7 @@ export default function NavBarClient({
       >
         <div className="overflow-hidden">
           <div className="border-t border-white/10 px-4 py-4 flex flex-col gap-4">
-            {items.map((item) => (
+            {navItems.map((item) => (
               <Link
                 key={item.key}
                 href={item.href}
