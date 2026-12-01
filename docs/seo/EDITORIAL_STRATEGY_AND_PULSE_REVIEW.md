@@ -1,0 +1,20 @@
+# Portfolio, Journal and ORDIFT Pulse: editorial distinction and Pulse article review (1 Dec 2026)
+Actual models and routes (verified in code and the live dataset): **Portfolio** = `portfolioProject` documents at `/work/[slug]` (8 projects). **Journal** = `journalPost` ("Story") at `/journal/[slug]` (0 documents). **ORDIFT Pulse** = `pulseArticle` (curated or original, with source, attribution, opportunity/region fields) that is also displayed under `/journal/[slug]` (5 documents, 1 published). Pulse and Journal share one URL space, so the distinction must be enforced by editorial rules, not routes.
+## Distinction (proposal)
+| Section | Purpose | Examples | Search intent served | Content kind |
+|---|---|---|---|---|
+| Portfolio | completed professional work, one project per page | DHL Fashion Collective 2026, weddings, christening | "photographer + type + city", inspiration | `portfolioProject` |
+| Journal | our own photography stories, guides, behind-the-scenes, client preparation | Beyond the Runway; How to prepare for a headshot session | informational + commercial | `journalPost` (original) |
+| ORDIFT Pulse | creative-industry news, event reporting, fashion developments, insights; curated items always carry attribution and our own commentary | Qatar creative-industry round-up; event report with our angle | news/freshness | `pulseArticle` (origin: original or curated) |
+Rules: one topic = one URL (never a Journal story and a Pulse article on the same query); a Pulse piece about an event we photographed links to the portfolio case study and the Journal story; every Journal story links to one service page and `/book`; every portfolio page links to its Journal story when one exists. Pulse articles that only summarise a third-party article are not indexed unless they add original analysis.
+## Individual review of the five existing Pulse articles (all `origin: curated`, source PetaPixel, attribution "via PetaPixel", AI summary NOT approved on any)
+| # | Article | State | Body | Originality / usefulness | Rights and attribution | Duplication | Search value | Recommendation |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Apple Announces Its Most Powerful Mac Mini Yet | **published, indexable, in sitemap** | ~456 words, hero with alt | restated vendor news; off the photography/fashion core | hero image provenance unknown; source credited as "via PetaPixel" | topic is covered everywhere | very low | **noindex now; then either rewrite with a creator-focused angle and our own view, or unpublish.** Needs Founder approval |
+| 2 | Apple Unveils M6 … M5 Ultra | draft (404 publicly) | 145-char stub | none | unverified | duplicate topic with #1 | none | keep draft; do not publish |
+| 3 | Apple's New Mac Studio … 512 GB | draft (404) | stub | none | unverified | duplicate topic | none | keep draft; merge into one rewritten piece or discard |
+| 4 | The Contax G2 Hype Is Warranted | draft (404) | stub | film-camera interest, closer to photography | unverified | none | low-medium | candidate for an original opinion piece; otherwise leave |
+| 5 | Butterfly's Narrow Escape … Wildlife Photographer of the Year Finalists | draft (404) | stub | photography-world news | image rights for the competition photo are the owner's; reuse needs permission | none | low | do not publish with the competition image; cover only with our own text and a link |
+Nothing is deleted or changed in Production. A "noindex" for #1 is one SEO-field edit in Studio or a one-line condition in `journal/[slug]/page.tsx` (`robots: { index: false }` when `origin==="curated"` and no original commentary): prepared, not applied.
+## Internal linking map
+Home → services + latest Journal; each service page → 2 relevant portfolio projects + 1 guide; portfolio project → Journal story + `/book`; Journal story → service page + portfolio + related Pulse item; Pulse item → related Journal/portfolio. Gallery pages (client and guest) already carry a discreet footer to Portfolio, Photography services, Journal and Pulse, and `/book`.
