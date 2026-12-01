@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { breadcrumbJsonLd } from "@/lib/seo/breadcrumbs";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import SocialShare from "@/components/SocialShare";
@@ -130,6 +131,10 @@ export default async function JournalPostPage({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(process.env.NEXT_PUBLIC_SITE_URL || "https://ordiftstudios.com", [{ name: "Journal", path: "/journal" }, { name: post.title, path: `/journal/${post.slug}` }])) }}
         />
         <NavBar />
 
@@ -346,6 +351,10 @@ export default async function JournalPostPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(process.env.NEXT_PUBLIC_SITE_URL || "https://ordiftstudios.com", [{ name: "Journal", path: "/journal" }, { name: article.title, path: `/journal/${article.slug}` }])) }}
       />
       <NavBar />
 

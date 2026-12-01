@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { breadcrumbJsonLd } from "@/lib/seo/breadcrumbs";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import { contentRepository } from "@/lib/content";
@@ -151,6 +152,10 @@ export default async function PortfolioProjectPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(process.env.NEXT_PUBLIC_SITE_URL || "https://ordiftstudios.com", [{ name: "Portfolio", path: "/work" }, { name: project.title, path: `/work/${project.slug}` }])) }}
       />
       <NavBar />
 
