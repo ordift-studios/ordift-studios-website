@@ -8,11 +8,13 @@ import type { LegalPageSlug } from "@/lib/content/types";
 // file) auto-generates /sitemap.xml with zero extra config.
 const LEGAL_SLUGS: LegalPageSlug[] = ["privacy", "terms", "cookies", "booking"];
 
+// lastModified is only emitted where a REAL modification date exists (Pulse articles).
+// It used to be "now" for every URL, i.e. a date that changes on every crawl and tells
+// search engines nothing; Google documents that it ignores untrustworthy lastmod values.
 const STATIC_ROUTES = ["", "/about", "/about/founder", "/team", "/services", "/work", "/workshops", "/journal", "/book", "/crew-support"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ordiftstudios.com";
-  const now = new Date();
 
   const [services, portfolioProjects, journalPosts, workshops, instructors, authors, pulseArticles] = await Promise.all([
     contentRepository.getServices(),
@@ -32,26 +34,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [
     ...STATIC_ROUTES.map((path) => ({
       url: `${siteUrl}${path}`,
-      lastModified: now,
     })),
     ...LEGAL_SLUGS.map((slug) => ({
       url: `${siteUrl}/legal/${slug}`,
-      lastModified: now,
     })),
-    ...services.map((s) => ({ url: `${siteUrl}/services/${s.slug}`, lastModified: now })),
-    ...portfolioProjects.map((p) => ({ url: `${siteUrl}/work/${p.slug}`, lastModified: now })),
-    ...journalPosts.map((j) => ({ url: `${siteUrl}/journal/${j.slug}`, lastModified: now })),
+    ...services.map((s) => ({ url: `${siteUrl}/services/${s.slug}` })),
+    ...portfolioProjects.map((p) => ({ url: `${siteUrl}/work/${p.slug}` })),
+    ...journalPosts.map((j) => ({ url: `${siteUrl}/journal/${j.slug}` })),
     ...pulseArticles
       .filter((a) => !journalPosts.some((j) => j.slug === a.slug)) // avoid a duplicate URL if a slug ever collides
-      .map((a) => ({ url: `${siteUrl}/journal/${a.slug}`, lastModified: a.lastModified ? new Date(a.lastModified) : now })),
-    ...workshops.map((w) => ({ url: `${siteUrl}/workshops/${w.slug}`, lastModified: now })),
+      .map((a) => ({ url: `${siteUrl}/journal/${a.slug}`, ...(a.lastModified ? { lastModified: new Date(a.lastModified) } : {}) })),
+    ...workshops.map((w) => ({ url: `${siteUrl}/workshops/${w.slug}` })),
     ...instructors.map((i) => ({
       url: `${siteUrl}/workshops/instructors/${i.slug}`,
-      lastModified: now,
     })),
     ...authors.map((a) => ({
       url: `${siteUrl}/journal/authors/${a.slug}`,
-      lastModified: now,
     })),
   ];
 
