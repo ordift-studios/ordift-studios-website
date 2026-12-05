@@ -1,3 +1,4 @@
+import { embedSourceLabel, isFrameableEmbed } from "@/lib/media/embedPolicy";
 import type { MediaAsset as MediaAssetType } from "@/lib/content/types";
 import ResponsiveImage from "./ResponsiveImage";
 import MediaPlaceholder from "./MediaPlaceholder";
@@ -102,6 +103,28 @@ export default function MediaAsset({
 
   // "embed" — url is already the embeddable link (YouTube/Vimeo "embed/"
   // form etc.), per the schema's own contract (see mediaAsset.ts).
+  // An address the Content Security Policy does not allow cannot be shown in
+  // a frame (the browser blocks it and the page keeps a blank block), so give
+  // visitors a link to the original source instead.
+  if (!isFrameableEmbed(media.url)) {
+    const source = embedSourceLabel(media.url);
+    return (
+      <div className={`relative overflow-hidden rounded-lg border border-ordift-ink/15 bg-ordift-ink/5 p-6 ${className}`}>
+        <p className="font-sans text-body text-ordift-ink">{media.alt}</p>
+        {source ? (
+          <a
+            href={media.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-block font-sans text-body font-medium text-ordift-gold-text underline underline-offset-4"
+          >
+            Read the original on {source}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        ) : null}
+      </div>
+    );
+  }
   return (
     <div className={`relative overflow-hidden ${className}`} style={{ aspectRatio: ratio }}>
       <iframe
