@@ -14,7 +14,8 @@ import GraphicDesignProjectView from "@/components/portfolio/GraphicDesignProjec
 import GenericProjectView from "@/components/portfolio/GenericProjectView";
 import PortfolioProjectFooterSections from "@/components/portfolio/PortfolioProjectFooterSections";
 import { ogImageUrl } from "@/lib/media/ogImageUrl";
-import { withGalleryAlt } from "@/lib/media/altText";
+import { altOrFallback, withGalleryAlt } from "@/lib/media/altText";
+import { clampMetaDescription } from "@/lib/seo/description";
 
 export async function generateStaticParams() {
   const projects = await contentRepository.getPortfolioProjects();
@@ -32,7 +33,7 @@ export async function generateMetadata({
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
   const canonicalUrl = project.seo.canonicalUrl ?? `${siteUrl}/work/${project.slug}`;
   const title = project.seo.metaTitle ?? `${project.title} — Ordift Studios Portfolio`;
-  const description = project.seo.metaDescription ?? project.story.slice(0, 160);
+  const description = clampMetaDescription(project.seo.metaDescription ?? project.story);
   // Falls back to the project's own hero image when no dedicated OG image
   // is set — most editors won't remember to fill in a separate
   // social-share image, and the hero is already the right shot. Always
@@ -193,7 +194,7 @@ export default async function PortfolioProjectPage({
         </div>
       </section>
 
-      <MediaAsset media={project.heroMedia} aspectRatio="21/9" sizes="100vw" priority />
+      <MediaAsset media={{ ...project.heroMedia, alt: altOrFallback(project.heroMedia.alt, project.title) }} aspectRatio="21/9" sizes="100vw" priority />
 
       <section className="bg-white px-4 sm:px-8 py-14 sm:py-20">
         <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-16">
