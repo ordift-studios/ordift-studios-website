@@ -7,7 +7,7 @@ import Button from "@/components/Button";
 import DepartmentMediaFrame from "@/components/media/DepartmentMediaFrame";
 import PortfolioCard from "@/components/portfolio/PortfolioCard";
 import { contentRepository } from "@/lib/content";
-import { areaServedFor, qatarAvailabilityNotice } from "@/lib/services/availability";
+import { areaServedFor, isServiceKey, mayAdvertise, qatarAvailabilityNotice } from "@/lib/services/availability";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ordiftstudios.com";
 
@@ -74,6 +74,8 @@ export default async function ServiceDetailPage({
   if (showAdditional) lastBg = additionalBg;
   const ctaBg = lastBg === "white" ? "offwhite" : "white";
   // Off by default: the wording needs counsel review (docs/seo Qatar plan, question e) before the site owner sets SHOW_QATAR_AVAILABILITY_NOTICE=true.
+  // A booking button at the top of the page (not only after the whole page has been read) for the service that is authorised to be promoted everywhere today. Other services keep the existing end-of-page call to action until their availability is confirmed.
+  const showHeroBooking = !service.isComingSoon && isServiceKey(service.slug) && mayAdvertise(service.slug, "qatar");
   const availabilityNotice = process.env.SHOW_QATAR_AVAILABILITY_NOTICE === "true" ? qatarAvailabilityNotice(service.slug) : null;
 
   const jsonLd = {
@@ -126,6 +128,19 @@ export default async function ServiceDetailPage({
                 View Our Roster
               </Button>
             )}
+            {showHeroBooking && (
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <Button href={`/book?service=${service.slug}`} variant="primary">
+                  {service.ctaPrimaryLabel}
+                </Button>
+                <a
+                  href="#featured-work"
+                  className="font-sans text-body-small font-semibold text-white/85 underline underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ordift-gold rounded"
+                >
+                  See featured work
+                </a>
+              </div>
+            )}
           </div>
           <DepartmentMediaFrame
             slug={service.slug}
@@ -167,7 +182,7 @@ export default async function ServiceDetailPage({
       </section>
 
       {showFeaturedWork && (
-        <section className="bg-ordift-offwhite px-4 sm:px-8 py-14 sm:py-20">
+        <section id="featured-work" className="bg-ordift-offwhite px-4 sm:px-8 py-14 sm:py-20 scroll-mt-4">
           <div className="max-w-6xl mx-auto">
             <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-3">
               Featured Work
