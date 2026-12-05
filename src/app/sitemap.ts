@@ -39,7 +39,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${siteUrl}/legal/${slug}`,
     })),
     ...services.map((s) => ({ url: `${siteUrl}/services/${s.slug}` })),
-    ...portfolioProjects.map((p) => ({ url: `${siteUrl}/work/${p.slug}` })),
+    // Image sitemap data (S12): only a published portfolio project's own hero photograph, already public on the page itself.
+    // Never a query string, token or signed URL: anything that is not a plain https image address is left out.
+    ...portfolioProjects.map((p) => {
+      const hero = p.heroMedia?.type === "image" ? p.heroMedia.url : null;
+      const images = hero && /^https:\/\/[^?#\s]+$/.test(hero) ? [hero] : [];
+      return { url: `${siteUrl}/work/${p.slug}`, ...(images.length ? { images } : {}) };
+    }),
     ...journalPosts.map((j) => ({ url: `${siteUrl}/journal/${j.slug}` })),
     ...pulseArticles
       .filter((a) => !journalPosts.some((j) => j.slug === a.slug)) // avoid a duplicate URL if a slug ever collides
