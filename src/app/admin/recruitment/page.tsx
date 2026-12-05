@@ -35,7 +35,7 @@ export default async function AdminRecruitmentPage() {
   return (
     <div>
       <div className="mb-8">
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Admin</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Admin</p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">
           Recruitment
         </h1>
@@ -64,7 +64,7 @@ export default async function AdminRecruitmentPage() {
               {applications.map((app) => (
                 <tr key={app.id} className="border-b border-ordift-ink/5 last:border-0 hover:bg-black/[0.02]">
                   <td className="px-5 py-3">
-                    <Link href={`/admin/recruitment/${app.id}`} className="font-sans text-body-small text-ordift-ink font-medium hover:text-ordift-gold-pressed">
+                    <Link href={`/admin/recruitment/${app.id}`} className="font-sans text-body-small text-ordift-ink font-medium hover:text-ordift-gold-text">
                       {app.fullName}
                     </Link>
                   </td>
@@ -80,7 +80,7 @@ export default async function AdminRecruitmentPage() {
                     {liveStages.get(app.id) && (
                       <Link
                         href={liveStages.get(app.id)!.href}
-                        className="block mt-1 font-sans text-caption text-ordift-gold-pressed underline underline-offset-4"
+                        className="block mt-1 font-sans text-caption text-ordift-gold-text underline underline-offset-4"
                       >
                         {liveStages.get(app.id)!.label} →
                       </Link>

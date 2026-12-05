@@ -98,7 +98,7 @@ export default async function PhotographyIndexPage() {
       ) : (
         <section className="bg-ordift-offwhite px-4 sm:px-8 py-16 sm:py-20">
           <div className="max-w-xl mx-auto text-center">
-            <p className="font-sans font-semibold uppercase tracking-[0.15em] text-caption text-ordift-gold-pressed mb-2">
+            <p className="font-sans font-semibold uppercase tracking-[0.15em] text-caption text-ordift-gold-text mb-2">
               Portfolio Coming Soon
             </p>
             <p className="font-sans text-body text-ordift-ink-muted mb-6">

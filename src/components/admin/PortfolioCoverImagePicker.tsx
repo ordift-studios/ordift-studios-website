@@ -232,7 +232,7 @@ export default function PortfolioCoverImagePicker({
         ) : (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 text-caption text-ordift-ink-muted/70 px-3 text-center">
             <span>No image yet</span>
-            <span className="text-ordift-gold-pressed font-semibold">Tap to add</span>
+            <span className="text-ordift-gold-text font-semibold">Tap to add</span>
           </div>
         )}
         {displayUrl && mode === "closed" && (

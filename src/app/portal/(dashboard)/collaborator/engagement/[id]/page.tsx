@@ -83,7 +83,7 @@ export default async function CollaboratorEngagementPage({ params }: { params: P
   return (
     <div className="space-y-8">
       <div>
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">
           {instructor ? "Workshop Session" : "Assignment"}
         </p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">
@@ -211,7 +211,7 @@ export default async function CollaboratorEngagementPage({ params }: { params: P
               <li key={u.id}>
                 <p className="font-sans text-body-small text-ordift-ink">{u.note}</p>
                 {u.linkUrl && (
-                  <a href={u.linkUrl} target="_blank" rel="noopener noreferrer" className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">
+                  <a href={u.linkUrl} target="_blank" rel="noopener noreferrer" className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">
                     {u.linkUrl}
                   </a>
                 )}

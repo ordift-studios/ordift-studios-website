@@ -120,7 +120,7 @@ export default function TeamMemberModal({ member, onClose }: { member: PublicTea
 
           {member.funFact && (
             <div className="mt-5 pt-5 border-t border-black/10">
-              <p className="font-sans font-semibold uppercase tracking-[0.15em] text-caption text-ordift-gold-pressed mb-1">
+              <p className="font-sans font-semibold uppercase tracking-[0.15em] text-caption text-ordift-gold-text mb-1">
                 Something you may not know
               </p>
               <p className="font-sans text-body-small text-ordift-ink-muted">{member.funFact}</p>
@@ -133,7 +133,7 @@ export default function TeamMemberModal({ member, onClose }: { member: PublicTea
                 href={member.socialHandle}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block mt-5 font-sans text-caption text-ordift-gold-pressed underline underline-offset-4"
+                className="inline-block mt-5 font-sans text-caption text-ordift-gold-text underline underline-offset-4"
               >
                 {member.socialHandle}
               </a>

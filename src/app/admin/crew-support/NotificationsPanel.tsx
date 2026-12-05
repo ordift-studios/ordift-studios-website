@@ -18,7 +18,7 @@ export default function NotificationsPanel({ requestId, events, isTest }: { requ
             <li key={e.id} className="flex flex-wrap items-center justify-between gap-3 py-2">
               <p className="font-sans text-body-small text-ordift-ink">{e.subject ?? e.template} <span className="text-caption text-ordift-ink-muted">· {e.createdAt.slice(0, 16).replace("T", " ")} UTC · <strong>{LABEL[e.status] ?? e.status}</strong>{e.error ? ` · ${e.error}` : ""}</span></p>
               {e.status === "failed" && !isTest && (
-                <ActionForm action={retryNotificationAction}><input type="hidden" name="eventId" value={e.id} /><input type="hidden" name="requestId" value={requestId} /><SubmitButton pendingLabel="Retrying…" className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">Retry</SubmitButton></ActionForm>
+                <ActionForm action={retryNotificationAction}><input type="hidden" name="eventId" value={e.id} /><input type="hidden" name="requestId" value={requestId} /><SubmitButton pendingLabel="Retrying…" className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">Retry</SubmitButton></ActionForm>
               )}
             </li>
           ))}

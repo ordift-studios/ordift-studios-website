@@ -23,7 +23,7 @@ function Spec({
   return (
     <div className="border-b border-black/10 py-8 sm:py-10">
       <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
-        <span className="text-xs uppercase tracking-[0.2em] text-ordift-gold-pressed">
+        <span className="text-xs uppercase tracking-[0.2em] text-ordift-gold-text">
           {label}
         </span>
         <span className="text-xs text-ordift-ink-muted font-sans">
@@ -41,7 +41,7 @@ export default function StylePreviewPage() {
     <main className="min-h-screen bg-white px-4 py-10 sm:px-8 sm:py-16">
       <div className="max-w-4xl mx-auto">
         <header className="mb-10 sm:mb-14">
-          <p className="text-xs uppercase tracking-[0.2em] text-ordift-gold-pressed mb-3">
+          <p className="text-xs uppercase tracking-[0.2em] text-ordift-gold-text mb-3">
             Internal review — not part of the public site
           </p>
           <h1 className="text-2xl sm:text-3xl font-semibold text-ordift-ink mb-3">
@@ -138,7 +138,7 @@ export default function StylePreviewPage() {
           weight="600"
           sizes="12 / 12 / 14px, tracked wide, uppercase"
         >
-          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow lg:text-eyebrow-desktop text-ordift-gold-pressed">
+          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow lg:text-eyebrow-desktop text-ordift-gold-text">
             Photography · Film · Design · Talent · Strategy
           </p>
         </Spec>

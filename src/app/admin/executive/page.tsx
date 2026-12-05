@@ -111,7 +111,7 @@ export default async function ExecutiveCommandCenterPage() {
   return (
     <div className="space-y-8">
       <div>
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Admin</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Admin</p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">Executive</h1>
         <p className="font-sans text-body-small text-ordift-ink-muted mt-2 max-w-2xl">
           Command Center — CHIEF/Super Admin has complete visibility across every jurisdiction below regardless of
@@ -126,7 +126,7 @@ export default async function ExecutiveCommandCenterPage() {
           return (
             <Link key={j.key} href={j.href} className="block rounded-xl border border-black/10 bg-white p-5 hover:border-black/25 transition-colors">
               <div className="flex items-start justify-between gap-2">
-                <p className="font-sans font-semibold uppercase tracking-[0.15em] text-eyebrow text-ordift-gold-pressed">{j.callSign}</p>
+                <p className="font-sans font-semibold uppercase tracking-[0.15em] text-eyebrow text-ordift-gold-text">{j.callSign}</p>
                 <span
                   className={`shrink-0 font-sans text-[10px] font-semibold uppercase tracking-[0.1em] px-2 py-0.5 rounded-full ${
                     position?.occupied ? "bg-green-50 text-green-800" : "bg-ordift-offwhite text-ordift-ink-muted"

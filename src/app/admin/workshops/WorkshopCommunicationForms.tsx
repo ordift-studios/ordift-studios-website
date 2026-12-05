@@ -48,7 +48,7 @@ export function BriefsPanel({ workshopId, briefs }: { workshopId: string; briefs
         <ul className="divide-y divide-black/5 rounded-lg border border-black/5">
           {briefs.map((b) => (
             <li key={b.id} className="px-4 py-2.5">
-              <Link href={`/admin/workshops/${workshopId}/briefs/${b.id}`} className="font-sans text-body-small font-medium text-ordift-gold-pressed underline underline-offset-4">
+              <Link href={`/admin/workshops/${workshopId}/briefs/${b.id}`} className="font-sans text-body-small font-medium text-ordift-gold-text underline underline-offset-4">
                 {b.title}
               </Link>
               <p className="font-sans text-caption text-ordift-ink-muted">{b.dueAt ? `Due ${new Date(b.dueAt).toLocaleString("en-GB")}` : "No due date"}</p>

@@ -18,7 +18,7 @@ export default function ProductionPanel({ snapshot, enquiryId, deliverables, han
       <div>
         <h2 id="production-heading" className="font-serif font-medium text-body text-ordift-ink">Production &amp; deliverables</h2>
         <p className="font-sans text-caption text-ordift-ink-muted mt-1">
-          {snapshot.startDate === snapshot.endDate ? snapshot.startDate : `${snapshot.startDate} → ${snapshot.endDate}`}. This job appears on the <Link href="/admin/production" className="text-ordift-gold-pressed underline underline-offset-4">Production board</Link> once booked; crew status below follows each person&apos;s engagement.
+          {snapshot.startDate === snapshot.endDate ? snapshot.startDate : `${snapshot.startDate} → ${snapshot.endDate}`}. This job appears on the <Link href="/admin/production" className="text-ordift-gold-text underline underline-offset-4">Production board</Link> once booked; crew status below follows each person&apos;s engagement.
         </p>
       </div>
 
@@ -27,7 +27,7 @@ export default function ProductionPanel({ snapshot, enquiryId, deliverables, han
         {crew.length === 0 && <p className="font-sans text-caption text-ordift-ink-muted">No accepted crew.</p>}
         {crew.map((s) => (
           <p key={s.slotId} className="font-sans text-body-small text-ordift-ink">
-            {s.label} — {s.engagement ? <>engagement {s.engagement.status.replace(/_/g, " ")} · <Link href={`/admin/payables/payees/${s.assigneeProfileId}`} className="text-ordift-gold-pressed underline underline-offset-4">manage engagement &amp; payable</Link> · <Link href={`/admin/payables/engagements/${s.engagement.id}/media`} className="text-ordift-gold-pressed underline underline-offset-4">uploads &amp; approval</Link></> : snapshot.isTest ? "test record — no engagement is created" : "no engagement recorded"}
+            {s.label} — {s.engagement ? <>engagement {s.engagement.status.replace(/_/g, " ")} · <Link href={`/admin/payables/payees/${s.assigneeProfileId}`} className="text-ordift-gold-text underline underline-offset-4">manage engagement &amp; payable</Link> · <Link href={`/admin/payables/engagements/${s.engagement.id}/media`} className="text-ordift-gold-text underline underline-offset-4">uploads &amp; approval</Link></> : snapshot.isTest ? "test record — no engagement is created" : "no engagement recorded"}
           </p>
         ))}
         {snapshot.completionBlockers.length > 0 && snapshot.status !== "completed" && (
@@ -39,7 +39,7 @@ export default function ProductionPanel({ snapshot, enquiryId, deliverables, han
         <p className="font-sans text-body-small font-medium text-ordift-ink">Delivered to the client</p>
         {(handoff.media || handoff.raw) && <p className="font-sans text-caption text-ordift-ink-muted">Requester&apos;s handoff expectations: {[handoff.media, handoff.raw ? `RAW files: ${handoff.raw}` : null].filter(Boolean).join(" · ")}</p>}
         {deliverables.length === 0 ? (
-          <p className="font-sans text-body-small text-ordift-ink-muted">Nothing published yet. {handoff.media || handoff.raw ? "The requester expects a file handoff — " : ""}publish deliverables on the <Link href={`/admin/enquiries/${enquiryId}`} className="text-ordift-gold-pressed underline underline-offset-4">linked enquiry</Link>; the client sees them in their portal.</p>
+          <p className="font-sans text-body-small text-ordift-ink-muted">Nothing published yet. {handoff.media || handoff.raw ? "The requester expects a file handoff — " : ""}publish deliverables on the <Link href={`/admin/enquiries/${enquiryId}`} className="text-ordift-gold-text underline underline-offset-4">linked enquiry</Link>; the client sees them in their portal.</p>
         ) : (
           <ul className="list-disc pl-5 font-sans text-body-small text-ordift-ink">{deliverables.map((d) => <li key={d.id}>{d.title} <span className="text-ordift-ink-muted">({d.categoryLabel})</span></li>)}</ul>
         )}

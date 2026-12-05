@@ -64,11 +64,11 @@ export default async function BookPage({
               <div className="max-w-2xl mx-auto mb-10 rounded-xl border border-black/10 bg-ordift-offwhite px-5 py-4 sm:px-6 sm:py-5">
                 <p className="font-sans text-body-small text-ordift-ink">
                   Already have an account?{" "}
-                  <Link href="/portal/login?next=/book" className="text-ordift-gold-pressed underline underline-offset-4 font-medium">
+                  <Link href="/portal/login?next=/book" className="text-ordift-gold-text underline underline-offset-4 font-medium">
                     Log in
                   </Link>
                   <span className="text-ordift-ink-muted"> — or </span>
-                  <Link href="/portal/signup?next=/book" className="text-ordift-gold-pressed underline underline-offset-4 font-medium">
+                  <Link href="/portal/signup?next=/book" className="text-ordift-gold-text underline underline-offset-4 font-medium">
                     create an account
                   </Link>{" "}
                   <span className="text-ordift-ink-muted">to manage your bookings, projects, payments and receipts.</span>
@@ -96,7 +96,7 @@ export default async function BookPage({
       <section className="bg-ordift-offwhite px-4 sm:px-8 py-10 text-center space-y-3">
         <p className="font-sans text-body-small text-ordift-ink-muted">
           Leading your own project and need an extra pair of hands?{" "}
-          <Link href="/crew-support" className="text-ordift-gold-pressed underline underline-offset-4">
+          <Link href="/crew-support" className="text-ordift-gold-text underline underline-offset-4">
             Request Creative Crew Support
           </Link>
         </p>
@@ -104,7 +104,7 @@ export default async function BookPage({
           Prefer to reach us directly?{" "}
           <a
             href={`mailto:${publicContactEmail}`}
-            className="text-ordift-gold-pressed underline underline-offset-4"
+            className="text-ordift-gold-text underline underline-offset-4"
           >
             {publicContactEmail}
           </a>{" "}
@@ -113,7 +113,7 @@ export default async function BookPage({
             href={whatsAppLink(siteSettings.whatsappNumber)}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-ordift-gold-pressed underline underline-offset-4"
+            className="text-ordift-gold-text underline underline-offset-4"
           >
             WhatsApp {formattedWhatsAppNumber(siteSettings.whatsappNumber)}
           </a>

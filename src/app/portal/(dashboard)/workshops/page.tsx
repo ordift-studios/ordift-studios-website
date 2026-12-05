@@ -52,7 +52,7 @@ function RegistrationCard({ reg }: { reg: PortalWorkshopRegistration }) {
         <p className="font-sans text-caption text-ordift-ink-muted uppercase tracking-wide mb-1">{reg.registrationReference}</p>
         <Link
           href={`/portal/client/projects/workshop/${reg.id}`}
-          className="font-serif text-body text-ordift-ink mb-1 hover:text-ordift-gold-pressed underline-offset-4 hover:underline block"
+          className="font-serif text-body text-ordift-ink mb-1 hover:text-ordift-gold-text underline-offset-4 hover:underline block"
         >
           {reg.workshopTitle}
         </Link>
@@ -68,7 +68,7 @@ function RegistrationCard({ reg }: { reg: PortalWorkshopRegistration }) {
         </span>
         <p className="font-sans text-caption text-ordift-ink-muted mt-2">Payment: {reg.paymentStatus}</p>
         {reg.certificateIssued && reg.certificateUrl && (
-          <a href={reg.certificateUrl} target="_blank" rel="noopener noreferrer" className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4 mt-2 inline-block">
+          <a href={reg.certificateUrl} target="_blank" rel="noopener noreferrer" className="font-sans text-caption text-ordift-gold-text underline underline-offset-4 mt-2 inline-block">
             View Certificate
           </a>
         )}
@@ -108,7 +108,7 @@ export default async function WorkshopParticipantPortalPage() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
         <div>
-          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">
+          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">
             OS Academy
           </p>
           <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">

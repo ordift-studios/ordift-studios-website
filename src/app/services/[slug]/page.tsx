@@ -162,7 +162,7 @@ export default async function ServiceDetailPage({
 
       <section className="bg-white px-4 sm:px-8 py-14 sm:py-20">
         <div className="max-w-6xl mx-auto">
-          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-3">
+          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-3">
             {service.isComingSoon ? "Talent Categories" : "What We Offer"}
           </p>
           <h2 className="font-serif font-medium text-section-heading sm:text-section-heading-tablet lg:text-section-heading-desktop text-ordift-ink mb-8 sm:mb-10">
@@ -184,7 +184,7 @@ export default async function ServiceDetailPage({
       {showFeaturedWork && (
         <section id="featured-work" className="bg-ordift-offwhite px-4 sm:px-8 py-14 sm:py-20 scroll-mt-4">
           <div className="max-w-6xl mx-auto">
-            <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-3">
+            <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-3">
               Featured Work
             </p>
             <h2 className="font-serif font-medium text-section-heading sm:text-section-heading-tablet lg:text-section-heading-desktop text-ordift-ink mb-8 sm:mb-10">
@@ -210,7 +210,7 @@ export default async function ServiceDetailPage({
       {showAdditional && (
         <section className={`px-4 sm:px-8 py-14 sm:py-20 ${additionalBg === "white" ? "bg-white" : "bg-ordift-offwhite"}`}>
           <div className="max-w-6xl mx-auto">
-            <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-3">
+            <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-3">
               {service.additionalHeading}
             </p>
             <div className="flex flex-wrap gap-3">
@@ -242,10 +242,10 @@ export default async function ServiceDetailPage({
               document, so this integration ships as a normal,
               deployable code change. */}
           {isTalentManagement ? (
-            <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-3">Talent</p>
+            <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-3">Talent</p>
           ) : (
             service.ctaEyebrow && (
-              <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-3">
+              <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-3">
                 {service.ctaEyebrow}
               </p>
             )

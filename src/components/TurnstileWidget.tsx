@@ -124,7 +124,7 @@ export default function TurnstileWidget({ onVerify, onExpire, resetSignal }: Pro
               // resetTurnstile() hands Cloudflare the container ELEMENT (a bare id string throws).
               if (resetTurnstile(containerId)) setErroredToLoad(false);
             }}
-            className="mt-1 font-sans text-caption font-medium text-ordift-gold-pressed underline underline-offset-4"
+            className="mt-1 font-sans text-caption font-medium text-ordift-gold-text underline underline-offset-4"
           >
             Try again
           </button>

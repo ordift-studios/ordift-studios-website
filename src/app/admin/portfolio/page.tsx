@@ -112,7 +112,7 @@ export default async function AdminPortfolioPage({
     <div className="space-y-12">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">
+          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">
             Admin
           </p>
           <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">
@@ -121,7 +121,7 @@ export default async function AdminPortfolioPage({
           <p className="font-sans text-body-small text-ordift-ink-muted mt-2 max-w-2xl">
             Review, approve, and publish portfolio projects. Content itself (galleries, case-study text, media) is
             still authored in{" "}
-            <a href="/studio" target="_blank" rel="noopener noreferrer" className="underline text-ordift-gold-pressed">
+            <a href="/studio" target="_blank" rel="noopener noreferrer" className="underline text-ordift-gold-text">
               Sanity Studio →
             </a>
             — this dashboard manages the review workflow on top of it.
@@ -131,7 +131,7 @@ export default async function AdminPortfolioPage({
           {canManageSlideshow && (
             <Link
               href="/admin/homepage-slideshow"
-              className="font-sans text-body-small font-semibold px-4 py-2 rounded-md border border-ordift-gold text-ordift-gold-pressed hover:bg-ordift-gold/10"
+              className="font-sans text-body-small font-semibold px-4 py-2 rounded-md border border-ordift-gold text-ordift-gold-text hover:bg-ordift-gold/10"
             >
               Homepage Slideshow
             </Link>
@@ -139,7 +139,7 @@ export default async function AdminPortfolioPage({
           {canManagePresentation && (
             <Link
               href="/admin/portfolio/work-landing-images"
-              className="font-sans text-body-small font-semibold px-4 py-2 rounded-md border border-ordift-gold text-ordift-gold-pressed hover:bg-ordift-gold/10"
+              className="font-sans text-body-small font-semibold px-4 py-2 rounded-md border border-ordift-gold text-ordift-gold-text hover:bg-ordift-gold/10"
             >
               Work Landing Images
             </Link>
@@ -147,7 +147,7 @@ export default async function AdminPortfolioPage({
           {canManagePresentation && (
             <Link
               href="/admin/portfolio/homepage-about-visuals"
-              className="font-sans text-body-small font-semibold px-4 py-2 rounded-md border border-ordift-gold text-ordift-gold-pressed hover:bg-ordift-gold/10"
+              className="font-sans text-body-small font-semibold px-4 py-2 rounded-md border border-ordift-gold text-ordift-gold-text hover:bg-ordift-gold/10"
             >
               Homepage About Visuals
             </Link>
@@ -246,7 +246,7 @@ export default async function AdminPortfolioPage({
                   <p className="font-sans text-body-small text-ordift-ink font-medium truncate">
                     {project.title}
                     {project.featured && (
-                      <span className="ml-2 font-sans text-caption text-ordift-gold-pressed">★ Featured</span>
+                      <span className="ml-2 font-sans text-caption text-ordift-gold-text">★ Featured</span>
                     )}
                   </p>
                   <p className="font-sans text-caption text-ordift-ink-muted truncate">

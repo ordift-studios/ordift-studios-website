@@ -18,7 +18,7 @@ export default function PublicationDownloads({ basePath }: { basePath: string })
             <a
               href={`${basePath}.${fmt}`}
               download
-              className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4 hover:text-ordift-ink"
+              className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4 hover:text-ordift-ink"
             >
               {FORMAT_LABEL[fmt]}
             </a>

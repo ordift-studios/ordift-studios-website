@@ -28,7 +28,7 @@ export default async function QuickPricePage({ searchParams }: { searchParams: P
   return (
     <div className="space-y-8 max-w-3xl">
       <div>
-        <Link href="/admin/enquiries" className="font-sans text-body-small text-ordift-gold-pressed underline">← All Enquiries</Link>
+        <Link href="/admin/enquiries" className="font-sans text-body-small text-ordift-gold-text underline">← All Enquiries</Link>
         <h1 className="mt-3 font-serif font-medium text-section-heading text-ordift-ink">Enquiries &amp; Quick Pricing</h1>
         <p className="mt-2 font-sans text-body-small text-ordift-ink-muted">
           Use this during a call or chat. <strong>Nothing here is saved or sent</strong>, and an estimate is not a quotation. Work down the page: choose the service, calculate the original, revise and compare, preview a proposed discount, copy the summary, then record the enquiry if the client wants to continue.

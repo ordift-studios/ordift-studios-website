@@ -660,7 +660,7 @@ export function OnboardingWorkspace({
                     return (
                       <li key={f.key} className="py-1.5 flex items-center justify-between gap-3">
                         {href ? (
-                          <Link href={href} className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">
+                          <Link href={href} className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">
                             {f.label}{f.value ? ` — ${f.value}` : ""} →
                           </Link>
                         ) : (
@@ -709,7 +709,7 @@ export function OnboardingWorkspace({
                 {agreementSummary.isIssued ? agreementSummary.status.replace(/_/g, " ").toUpperCase() : "DRAFT AVAILABLE FOR FOUNDER REVIEW"}
               </span>
             </p>
-            <Link href={`/admin/organization/agreements/${agreementSummary.agreementId}`} className="font-sans text-caption font-semibold text-ordift-gold-pressed underline underline-offset-4">
+            <Link href={`/admin/organization/agreements/${agreementSummary.agreementId}`} className="font-sans text-caption font-semibold text-ordift-gold-text underline underline-offset-4">
               View Draft / Review Agreement →
             </Link>
           </div>

@@ -1142,7 +1142,7 @@ export default function PortfolioProjectForm({
                   {d.url ? (
                     <span className="font-sans text-caption text-emerald-700">Uploaded</span>
                   ) : (
-                    <label className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4 cursor-pointer">
+                    <label className="font-sans text-caption text-ordift-gold-text underline underline-offset-4 cursor-pointer">
                       {d.uploading ? "Uploading…" : "Choose file"}
                       <input
                         type="file"
@@ -1164,7 +1164,7 @@ export default function PortfolioProjectForm({
               <button
                 type="button"
                 onClick={() => update("downloads", [...form.downloads, { key: newKey(), label: "", fileType: "", assetId: null, url: null, uploading: false, error: null }])}
-                className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4"
+                className="font-sans text-caption text-ordift-gold-text underline underline-offset-4"
               >
                 + Add downloadable asset
               </button>
@@ -1484,7 +1484,7 @@ function RepeaterFields<T extends { key: string }>({
           </button>
         </div>
       ))}
-      <button type="button" onClick={() => onChange([...items, newItem()])} className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">
+      <button type="button" onClick={() => onChange([...items, newItem()])} className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">
         + Add
       </button>
     </div>
@@ -1571,7 +1571,7 @@ function CheckboxCreateList({
           </button>
         </div>
       ) : (
-        <button type="button" onClick={() => setCreating(true)} className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">
+        <button type="button" onClick={() => setCreating(true)} className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">
           {createLabel}
         </button>
       )}
@@ -1804,7 +1804,7 @@ function BeforeAfterEditor({
           </button>
         </div>
       ))}
-      <button type="button" onClick={onAdd} className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">
+      <button type="button" onClick={onAdd} className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">
         + Add Before &amp; After pair
       </button>
     </div>
@@ -1888,7 +1888,7 @@ function VideoItemEditor({
           </button>
         </div>
       ))}
-      <button type="button" onClick={onAdd} className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">
+      <button type="button" onClick={onAdd} className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">
         {addLabel}
       </button>
     </div>

@@ -74,7 +74,7 @@ export default async function AdminWorkshopsPage() {
     <div>
       <div className="mb-8 flex items-end justify-between gap-4">
         <div>
-          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Admin</p>
+          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Admin</p>
           <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">Workshop Management</h1>
           <p className="font-sans text-body-small text-ordift-ink-muted mt-2 max-w-2xl">
             Workshops, ticket types, registrations, instructors, and financial overview — one unified module. CHIEF/
@@ -113,7 +113,7 @@ export default async function AdminWorkshopsPage() {
           <ul className="divide-y divide-black/5">
             {warnings.map((w, i) => (
               <li key={`${w.workshopId}-${w.key}-${i}`} className="py-2.5">
-                <Link href={`/admin/workshops/${w.workshopId}`} className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4">
+                <Link href={`/admin/workshops/${w.workshopId}`} className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4">
                   {w.workshopTitle} — {w.label} →
                 </Link>
               </li>
@@ -128,7 +128,7 @@ export default async function AdminWorkshopsPage() {
           <ul className="divide-y divide-black/5">
             {upcomingSessions.map((s) => (
               <li key={s.id} className="py-2.5 flex items-center justify-between gap-3">
-                <Link href={`/admin/workshops/${s.id}`} className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4">
+                <Link href={`/admin/workshops/${s.id}`} className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4">
                   {s.title}
                 </Link>
                 <span className="font-sans text-caption text-ordift-ink-muted whitespace-nowrap">

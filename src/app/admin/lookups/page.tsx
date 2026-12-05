@@ -39,7 +39,7 @@ function LookupTable({ table, title, rows }: { table: "operational_titles" | "en
               <input type="hidden" name="table" value={table} />
               <input type="hidden" name="id" value={r.id} />
               <input type="hidden" name="active" value={String(r.active)} />
-              <SubmitButton pendingLabel="Working…" className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">
+              <SubmitButton pendingLabel="Working…" className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">
                 {r.active ? "Deactivate" : "Reactivate"}
               </SubmitButton>
             </ActionForm>
@@ -78,7 +78,7 @@ export default async function AdminLookupsPage() {
   return (
     <div>
       <div className="mb-8">
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">
           Admin — Super Admin only
         </p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">

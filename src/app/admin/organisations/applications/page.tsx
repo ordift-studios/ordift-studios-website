@@ -34,7 +34,7 @@ export default async function SupplierApplicationsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Admin · Organisations</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Admin · Organisations</p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">Supplier applications</h1>
         <p className="mt-2 font-sans text-body-small text-ordift-ink-muted max-w-2xl">
           Applications Ordift has submitted to organisations to become their approved supplier. When an organisation emails its approval, open the application and paste the email. You then confirm it; nothing changes until you do, and confirming never creates a booking, invoice or payment.

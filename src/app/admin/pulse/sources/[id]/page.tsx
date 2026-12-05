@@ -28,7 +28,7 @@ export default async function AdminPulseSourceDetailPage({ params }: { params: P
           {source.feedUrl && (
             <>
               {" · "}
-              <a href={source.feedUrl} target="_blank" rel="noopener noreferrer" className="text-ordift-gold-pressed underline underline-offset-4">
+              <a href={source.feedUrl} target="_blank" rel="noopener noreferrer" className="text-ordift-gold-text underline underline-offset-4">
                 feed
               </a>
             </>
@@ -36,7 +36,7 @@ export default async function AdminPulseSourceDetailPage({ params }: { params: P
           {source.termsUrl && (
             <>
               {" · "}
-              <a href={source.termsUrl} target="_blank" rel="noopener noreferrer" className="text-ordift-gold-pressed underline underline-offset-4">
+              <a href={source.termsUrl} target="_blank" rel="noopener noreferrer" className="text-ordift-gold-text underline underline-offset-4">
                 terms
               </a>
             </>

@@ -110,7 +110,7 @@ function EntityRow({ entity }: { entity: EntityView }) {
         <ActiveToggleForm entityId={entity.id} active={entity.active} />
         <EmployerCapableToggleForm entityId={entity.id} employerCapable={entity.employerCapable} />
         {entity.verificationStatus !== "verified" && <VerifyForm entityId={entity.id} />}
-        <Link href={`/admin/organization/legal-entities/${entity.id}`} className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">
+        <Link href={`/admin/organization/legal-entities/${entity.id}`} className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">
           Registration details & evidence →
         </Link>
       </div>

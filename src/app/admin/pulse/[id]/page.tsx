@@ -35,7 +35,7 @@ export default async function AdminPulseArticlePage({ params }: { params: Promis
       </Link>
 
       <div className="mt-4 mb-6">
-        <p className="font-sans font-semibold uppercase tracking-[0.15em] text-eyebrow text-ordift-gold-pressed mb-2">
+        <p className="font-sans font-semibold uppercase tracking-[0.15em] text-eyebrow text-ordift-gold-text mb-2">
           {article.status}
           {isRejected && " · rejected"}
           {article.tags.includes("flagged-for-review") && " · flagged for review"}
@@ -82,7 +82,7 @@ export default async function AdminPulseArticlePage({ params }: { params: Promis
         <Field label="Relevance Score">{article.relevanceScore?.toFixed(1) ?? "—"}</Field>
         <Field label="Duplicate Of">
           {article.duplicateOf ? (
-            <Link href={`/admin/pulse/${article.duplicateOf.id}`} className="text-ordift-gold-pressed underline underline-offset-4">
+            <Link href={`/admin/pulse/${article.duplicateOf.id}`} className="text-ordift-gold-text underline underline-offset-4">
               {article.duplicateOf.title}
             </Link>
           ) : (
@@ -91,7 +91,7 @@ export default async function AdminPulseArticlePage({ params }: { params: Promis
         </Field>
         {article.sourceUrl && (
           <Field label="Source URL">
-            <a href={article.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-ordift-gold-pressed underline underline-offset-4 break-all">
+            <a href={article.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-ordift-gold-text underline underline-offset-4 break-all">
               Read at source →
             </a>
           </Field>

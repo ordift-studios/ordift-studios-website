@@ -85,7 +85,7 @@ export default function ForgotPasswordForm() {
         </div>
         <Link
           href="/portal/login"
-          className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4"
+          className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4"
         >
           ← Back to sign in
         </Link>
@@ -141,7 +141,7 @@ export default function ForgotPasswordForm() {
       </Button>
 
       <p className="font-sans text-body-small text-ordift-ink-muted text-center">
-        <Link href="/portal/login" className="text-ordift-gold-pressed underline underline-offset-4">
+        <Link href="/portal/login" className="text-ordift-gold-text underline underline-offset-4">
           ← Back to sign in
         </Link>
       </p>

@@ -94,11 +94,11 @@ export default async function RecruitmentApplicationPage({ params }: { params: P
             Account setup already began for this applicant — no further invitation is needed.
           </p>
           {liveStage && (
-            <Link href={liveStage.href} className="inline-block font-sans text-caption font-semibold text-ordift-gold-pressed underline underline-offset-4">
+            <Link href={liveStage.href} className="inline-block font-sans text-caption font-semibold text-ordift-gold-text underline underline-offset-4">
               {liveStage.label} →
             </Link>
           )}
-          <Link href="/admin/users" className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">
+          <Link href="/admin/users" className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">
             Manage in Users &amp; Roles →
           </Link>
         </div>

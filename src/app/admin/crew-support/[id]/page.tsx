@@ -119,7 +119,7 @@ export default async function CrewSupportDetailPage({ params }: { params: Promis
     <div className="space-y-6">
       <div>
         <CrewSupportSubNav active="requests" />
-        <Link href="/admin/crew-support" className="mt-3 inline-block font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">← All Crew Support requests</Link>
+        <Link href="/admin/crew-support" className="mt-3 inline-block font-sans text-caption text-ordift-gold-text underline underline-offset-4">← All Crew Support requests</Link>
         <h1 className="font-serif font-medium text-section-heading text-ordift-ink mt-2">{r.reference_number} — {r.project_name}{detail.request.is_test ? <span className="ml-3 align-middle rounded-full bg-amber-100 px-3 py-1 font-sans text-caption text-amber-900">TEST / QA record</span> : null}</h1>
         <p className="font-sans text-body-small text-ordift-ink-muted mt-1">
           Status: <strong className="text-ordift-ink">{STATUS_LABELS[r.status]}</strong> · Ordift is the <strong>supporting</strong> party — the requester leads this engagement. Availability is not guaranteed until confirmed here.
@@ -168,7 +168,7 @@ export default async function CrewSupportDetailPage({ params }: { params: Promis
         )}
         <p className="font-sans text-caption text-ordift-ink-muted mt-4">
           Quote, agreement and payment run through the linked enquiry:{" "}
-          <Link href={`/admin/enquiries/${r.enquiry_id}`} className="text-ordift-gold-pressed underline underline-offset-4">open enquiry</Link>.
+          <Link href={`/admin/enquiries/${r.enquiry_id}`} className="text-ordift-gold-text underline underline-offset-4">open enquiry</Link>.
           No Crew Support rates are configured — do not reuse consumer Photography/Film rates as crew prices. A Crew Support agreement template needs Counsel review before any agreement is issued.
         </p>
       </section>
@@ -186,7 +186,7 @@ export default async function CrewSupportDetailPage({ params }: { params: Promis
               {cands && (
                 <p className="font-sans text-caption text-ordift-ink-muted">
                   {cands.candidates.length} eligible {cands.candidates.length === 1 ? "person" : "people"} with a matching capability{req.operational_title_id ? "" : " (custom role — choose manually)"}; {cands.excludedCount} excluded (no matching capability or inactive relationship). Availability is unknown unless a conflict is shown.{" "}
-                  <Link href="/admin/crew-support/capabilities" className="text-ordift-gold-pressed underline underline-offset-4">Manage capabilities</Link>
+                  <Link href="/admin/crew-support/capabilities" className="text-ordift-gold-text underline underline-offset-4">Manage capabilities</Link>
                 </p>
               )}
               {slots.map((s) => (

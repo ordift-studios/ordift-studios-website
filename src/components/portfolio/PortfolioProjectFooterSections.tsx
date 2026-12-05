@@ -36,7 +36,7 @@ export default function PortfolioProjectFooterSections({
             {prevProject ? (
               <Link
                 href={`/work/${prevProject.slug}`}
-                className="font-sans text-body-small text-ordift-ink hover:text-ordift-gold-pressed"
+                className="font-sans text-body-small text-ordift-ink hover:text-ordift-gold-text"
               >
                 ← {prevProject.title}
               </Link>
@@ -46,7 +46,7 @@ export default function PortfolioProjectFooterSections({
             {nextProject && (
               <Link
                 href={`/work/${nextProject.slug}`}
-                className="font-sans text-body-small text-ordift-ink hover:text-ordift-gold-pressed text-right"
+                className="font-sans text-body-small text-ordift-ink hover:text-ordift-gold-text text-right"
               >
                 {nextProject.title} →
               </Link>

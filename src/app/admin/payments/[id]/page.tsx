@@ -130,7 +130,7 @@ export default async function AdminPaymentDetailPage({ params }: { params: Promi
       </Link>
 
       <div className="mb-8">
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">
           Admin — Payment
         </p>
         <h1 className="font-serif font-medium text-section-heading text-ordift-ink">{payment.record_id ?? payment.id}</h1>

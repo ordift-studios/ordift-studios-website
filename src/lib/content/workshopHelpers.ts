@@ -13,7 +13,7 @@ export const STATUS_LABEL: Record<WorkshopStatus, string> = {
 
 export const STATUS_BADGE_CLASSES: Record<WorkshopStatus, string> = {
   "coming-soon": "bg-ordift-navy-950/5 text-ordift-ink-muted",
-  open: "bg-ordift-gold/15 text-ordift-gold-pressed",
+  open: "bg-ordift-gold/15 text-ordift-gold-text",
   full: "bg-ordift-navy-950/5 text-ordift-ink-muted",
   closed: "bg-ordift-navy-950/5 text-ordift-ink-muted",
   completed: "bg-ordift-navy-950/5 text-ordift-ink-muted",

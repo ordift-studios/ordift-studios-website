@@ -289,7 +289,7 @@ export default function HomepageSlideshowManagerForm({
                 const boxSizeClass = orientation === "landscape" ? "aspect-video" : "aspect-[3/4] max-w-[180px]";
                 return (
                   <div key={orientation} className="space-y-2">
-                    <p className="font-sans font-semibold uppercase tracking-[0.1em] text-caption text-ordift-gold-pressed">
+                    <p className="font-sans font-semibold uppercase tracking-[0.1em] text-caption text-ordift-gold-text">
                       {orientation}
                     </p>
 
@@ -311,7 +311,7 @@ export default function HomepageSlideshowManagerForm({
                       ) : (
                         <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 text-caption text-ordift-ink-muted/70 px-3 text-center">
                           <span>No {orientation} image yet</span>
-                          <span className="text-ordift-gold-pressed font-semibold">Tap to add</span>
+                          <span className="text-ordift-gold-text font-semibold">Tap to add</span>
                         </div>
                       )}
                       {url && !isOpen && (

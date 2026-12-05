@@ -48,7 +48,7 @@ export default async function PartnershipsOverviewPage() {
   return (
     <div className="space-y-8">
       <div>
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Admin</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Admin</p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">Partnerships &amp; Collaborations</h1>
         <p className="font-sans text-body-small text-ordift-ink-muted mt-2 max-w-2xl">
           Commercial qualification, value-assessment, and governance layer for collaborations — never a hidden
@@ -89,7 +89,7 @@ export default async function PartnershipsOverviewPage() {
       {opportunities.length === 0 && (
         <div className="rounded-xl border border-dashed border-black/15 bg-white p-8 text-center">
           <p className="font-sans text-body-small text-ordift-ink-muted">No partnership opportunities yet.</p>
-          <Link href="/admin/partnerships/opportunities" className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4 mt-2 inline-block">Create the first one →</Link>
+          <Link href="/admin/partnerships/opportunities" className="font-sans text-caption text-ordift-gold-text underline underline-offset-4 mt-2 inline-block">Create the first one →</Link>
         </div>
       )}
     </div>

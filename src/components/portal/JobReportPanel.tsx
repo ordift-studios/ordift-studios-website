@@ -144,7 +144,7 @@ export default function JobReportPanel({ engagementId, serviceFamily, reports, s
           </div>
           <Summary r={latest} serviceFamily={serviceFamily} />
           <details>
-            <summary className="cursor-pointer font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">Correct this report</summary>
+            <summary className="cursor-pointer font-sans text-caption text-ordift-gold-text underline underline-offset-4">Correct this report</summary>
             <ActionForm action={submitJobReportAction} className="mt-3 space-y-4">
               <Fields engagementId={engagementId} serviceFamily={serviceFamily} defaults={latest} scheduledDate={scheduledDate} correction />
               <SubmitButton pendingLabel="Saving…" className="rounded-md bg-ordift-navy-950 px-4 py-2 font-sans text-body-small font-semibold text-white">Save correction as a new version</SubmitButton>

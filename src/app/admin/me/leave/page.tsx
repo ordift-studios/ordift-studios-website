@@ -33,7 +33,7 @@ export default async function MyLeavePage() {
     return (
       <div>
         <div className="mb-8">
-          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">My Workspace</p>
+          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">My Workspace</p>
           <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">My Leave</h1>
         </div>
         <p className="font-sans text-body-small text-ordift-ink-muted">
@@ -97,7 +97,7 @@ export default async function MyLeavePage() {
   return (
     <div>
       <div className="mb-8">
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">My Workspace</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">My Workspace</p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">My Leave</h1>
         <p className="font-sans text-body-small text-ordift-ink-muted mt-2 max-w-2xl">
           Your leave balances and requests. A zero balance is shown truthfully — if something looks wrong, contact HR rather

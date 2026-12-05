@@ -22,7 +22,7 @@ export default async function ExecutiveStrategyPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Admin · Executive</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Admin · Executive</p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">ARCHITECT · Strategy</h1>
       </div>
       <div className="rounded-xl border border-black/10 bg-white p-6 max-w-2xl">

@@ -116,7 +116,7 @@ export default function ResetPasswordForm() {
         </div>
         <Link
           href="/portal/forgot-password"
-          className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4"
+          className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4"
         >
           Request a new link
         </Link>

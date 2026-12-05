@@ -77,7 +77,7 @@ export function PolicyCheckPanel({ source }: { source: PulseSourceAdminDetail })
             {display.checkedUrl && (
               <>
                 {" · "}
-                <a href={display.checkedUrl} target="_blank" rel="noopener noreferrer" className="text-ordift-gold-pressed underline underline-offset-4">
+                <a href={display.checkedUrl} target="_blank" rel="noopener noreferrer" className="text-ordift-gold-text underline underline-offset-4">
                   URL checked
                 </a>
               </>
@@ -94,7 +94,7 @@ export function PolicyCheckPanel({ source }: { source: PulseSourceAdminDetail })
                   <span className="block font-sans text-body-small text-ordift-ink mt-0.5">{item.snippet}</span>
                   {item.url && (
                     <div className="mt-2 flex flex-wrap items-center gap-3">
-                      <a href={item.url} target="_blank" rel="noopener noreferrer" className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">
+                      <a href={item.url} target="_blank" rel="noopener noreferrer" className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">
                         View candidate page
                       </a>
                       <form action={adoptFormAction}>

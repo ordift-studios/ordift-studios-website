@@ -48,7 +48,7 @@ export default async function EngagementMediaPage({ params }: { params: Promise<
   return (
     <div className="space-y-8">
       <div>
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Admin · Finance · Payables · Media</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Admin · Finance · Payables · Media</p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">
           {engagement.operationalTitleName ?? "Engagement"} — {payee?.fullName ?? engagement.externalPayeeName ?? "(no payee)"}
         </h1>

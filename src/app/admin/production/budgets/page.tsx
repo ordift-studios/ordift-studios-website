@@ -36,7 +36,7 @@ export default async function ProductionBudgetsPage({ searchParams }: { searchPa
   return (
     <div className="space-y-8">
       <div>
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Admin · Production Operations</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Admin · Production Operations</p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">Production Budgets</h1>
         <p className="font-sans text-body-small text-ordift-ink-muted mt-2 max-w-2xl">
           Append-only per engagement — a budget change is always a new version, never an edit of an approved figure.
@@ -60,7 +60,7 @@ export default async function ProductionBudgetsPage({ searchParams }: { searchPa
           searchedBudget ? (
             <Link href={`/admin/production/budgets/${searchedBudget.id}`} className="block rounded-lg border border-black/10 px-4 py-3 hover:bg-black/[0.02]">
               <p className="font-sans text-body-small text-ordift-ink">Latest version: {STATUS_LABELS[searchedBudget.status] ?? searchedBudget.status} · {searchedBudget.totalUsd != null ? `$${searchedBudget.totalUsd.toFixed(2)}` : "To Be Quoted"}</p>
-              <span className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">View version →</span>
+              <span className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">View version →</span>
             </Link>
           ) : (
             <p className="font-sans text-body-small text-ordift-ink-muted">No budget exists yet for {referenceType}:{referenceId} — create the first version from a quote/estimate discussion.</p>

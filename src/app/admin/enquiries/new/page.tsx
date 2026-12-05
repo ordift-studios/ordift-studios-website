@@ -31,7 +31,7 @@ export default async function RecordEnquiryPage() {
   return (
     <div className="space-y-8 max-w-3xl">
       <div>
-        <Link href="/admin/enquiries" className="font-sans text-body-small text-ordift-gold-pressed underline">← All Enquiries</Link>
+        <Link href="/admin/enquiries" className="font-sans text-body-small text-ordift-gold-text underline">← All Enquiries</Link>
         <h1 className="mt-3 font-serif font-medium text-section-heading text-ordift-ink">Record an enquiry</h1>
         <p className="mt-2 font-sans text-body-small text-ordift-ink-muted">
           For an enquiry that reached you by WhatsApp, telephone, email or in person. It is saved as a new enquiry. <strong>Nothing is sent to the client</strong>, and no quotation, amount due, payment or booking is created.

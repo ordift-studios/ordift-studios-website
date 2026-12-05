@@ -100,7 +100,7 @@ const POSTPRODUCTION_OPTIONS: { slug: CommercialPostProductionItemSlug; label: s
 
 const REVIEW_STATE_COPY: Record<string, { label: string; className: string }> = {
   normal: { label: "Indicative Estimate", className: "text-ordift-ink-muted" },
-  commercial_review: { label: "Subject to Commercial Review", className: "text-ordift-gold-pressed" },
+  commercial_review: { label: "Subject to Commercial Review", className: "text-ordift-gold-text" },
   custom_proposal_required: { label: "Custom Commercial Proposal Required", className: "text-ordift-ink font-medium" },
 };
 

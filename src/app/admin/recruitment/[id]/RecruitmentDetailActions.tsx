@@ -64,7 +64,7 @@ export function FileLinkButton({ applicationId, file, label }: { applicationId: 
         type="button"
         onClick={handleClick}
         disabled={loading}
-        className="min-h-10 px-4 rounded-md border border-ordift-gold text-ordift-gold-pressed font-sans text-body-small font-semibold hover:bg-ordift-gold/10 disabled:opacity-60"
+        className="min-h-10 px-4 rounded-md border border-ordift-gold text-ordift-gold-text font-sans text-body-small font-semibold hover:bg-ordift-gold/10 disabled:opacity-60"
       >
         {loading ? "Preparing…" : label}
       </button>

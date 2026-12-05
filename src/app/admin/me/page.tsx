@@ -145,7 +145,7 @@ export default async function MyWorkspacePage() {
   return (
     <div className="space-y-8">
       <div>
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">My Workspace</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">My Workspace</p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">
           {me?.fullName ?? user.fullName ?? user.email}
         </h1>
@@ -164,15 +164,15 @@ export default async function MyWorkspacePage() {
         <div className="rounded-xl border border-black/10 bg-white p-6 space-y-2">
           <h2 className="font-serif font-medium text-body text-ordift-ink">Quick Links</h2>
           <ul className="space-y-1">
-            <li><Link href="/admin/me/leave" className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4">My Leave →</Link></li>
-            <li><Link href="/admin/me/calendar" className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4">My Calendar →</Link></li>
-            <li><Link href="/admin/me/attendance" className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4">My Attendance →</Link></li>
-            <li><Link href="/admin/me/compensation" className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4">My Compensation →</Link></li>
-            <li><Link href="/admin/me/performance" className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4">My Performance →</Link></li>
-            <li><Link href="/admin/me/grievances" className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4">My Grievances →</Link></li>
-            <li><Link href="/admin/me/requests" className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4">My Requests →</Link></li>
+            <li><Link href="/admin/me/leave" className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4">My Leave →</Link></li>
+            <li><Link href="/admin/me/calendar" className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4">My Calendar →</Link></li>
+            <li><Link href="/admin/me/attendance" className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4">My Attendance →</Link></li>
+            <li><Link href="/admin/me/compensation" className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4">My Compensation →</Link></li>
+            <li><Link href="/admin/me/performance" className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4">My Performance →</Link></li>
+            <li><Link href="/admin/me/grievances" className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4">My Grievances →</Link></li>
+            <li><Link href="/admin/me/requests" className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4">My Requests →</Link></li>
             {isInstructor && (
-              <li><Link href="/portal/instructor" className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4">My Workshops (Instructor) →</Link></li>
+              <li><Link href="/portal/instructor" className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4">My Workshops (Instructor) →</Link></li>
             )}
           </ul>
         </div>
@@ -279,7 +279,7 @@ export default async function MyWorkspacePage() {
         <div className="rounded-xl border border-black/10 bg-white p-6 space-y-2">
           <div className="flex items-center justify-between mb-1">
             <h2 className="font-serif font-medium text-body text-ordift-ink">This Week</h2>
-            <Link href="/admin/me/calendar" className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">
+            <Link href="/admin/me/calendar" className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">
               Full calendar →
             </Link>
           </div>

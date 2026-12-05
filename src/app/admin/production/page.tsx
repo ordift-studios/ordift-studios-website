@@ -47,7 +47,7 @@ export default async function ProductionOperationsOverviewPage() {
   return (
     <div className="space-y-8">
       <div>
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Admin</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Admin</p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">Production Operations</h1>
         <p className="font-sans text-body-small text-ordift-ink-muted mt-2 max-w-2xl">
           Internal supplier directory, supplier quotes, and append-only production budgets/change records. This is
@@ -120,7 +120,7 @@ export default async function ProductionOperationsOverviewPage() {
       <section className="rounded-xl border border-black/10 bg-white p-6 space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="font-serif font-medium text-body text-ordift-ink">Recent Budget Versions</h2>
-          <Link href="/admin/production/budgets" className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">View all →</Link>
+          <Link href="/admin/production/budgets" className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">View all →</Link>
         </div>
         {recentBudgets.length === 0 ? (
           <p className="font-sans text-body-small text-ordift-ink-muted rounded-lg border border-dashed border-black/15 px-4 py-6 text-center">

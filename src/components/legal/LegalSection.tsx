@@ -82,7 +82,7 @@ export default function LegalSection({ section, definitions }: { section: LegalS
   return (
     <section id={section.id} aria-labelledby={`${section.id}-heading`} className="scroll-mt-24 space-y-3">
       <HeadingTag id={`${section.id}-heading`} className={headingClass}>
-        <span className="text-ordift-gold-pressed mr-2">
+        <span className="text-ordift-gold-text mr-2">
           {section.number}
           {numberSuffix}
         </span>

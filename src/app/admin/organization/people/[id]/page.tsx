@@ -266,7 +266,7 @@ export default async function PersonDetailPage({ params }: { params: Promise<{ i
           </div>
         )}
         <div>
-          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">
+          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">
             Admin · Organization
           </p>
           <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">
@@ -348,7 +348,7 @@ export default async function PersonDetailPage({ params }: { params: Promise<{ i
                   : "Reports to: —"}
           </p>
           <p className="font-sans text-body-small text-ordift-ink-muted">
-            <Link href={`/admin/organization/calendar/${id}`} className="text-ordift-gold-pressed underline underline-offset-4">
+            <Link href={`/admin/organization/calendar/${id}`} className="text-ordift-gold-text underline underline-offset-4">
               View Calendar →
             </Link>
           </p>
@@ -419,7 +419,7 @@ export default async function PersonDetailPage({ params }: { params: Promise<{ i
               </ul>
             </>
           )}
-          <Link href="/admin/authority" className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4 inline-block mt-1">
+          <Link href="/admin/authority" className="font-sans text-caption text-ordift-gold-text underline underline-offset-4 inline-block mt-1">
             Manage in Authority →
           </Link>
         </div>
@@ -476,7 +476,7 @@ export default async function PersonDetailPage({ params }: { params: Promise<{ i
                 <li key={c.id} className="font-sans text-caption text-ordift-ink-muted">
                   · {c.category.replace(/_/g, " ")} ({c.reasonType.replace(/_/g, " ")}) — {c.status}
                   {" · "}
-                  <Link href={`/admin/organization/separation/${c.id}`} className="text-ordift-gold-pressed underline underline-offset-4">
+                  <Link href={`/admin/organization/separation/${c.id}`} className="text-ordift-gold-text underline underline-offset-4">
                     Open Clearance Workspace →
                   </Link>
                 </li>
@@ -848,7 +848,7 @@ export default async function PersonDetailPage({ params }: { params: Promise<{ i
           deduction. */}
       <section id="section-assets" className="rounded-xl border border-black/10 bg-white p-6 space-y-4 scroll-mt-6">
         <h2 className="font-serif font-medium text-body text-ordift-ink">
-          Assets &amp; Equipment <Link href="/admin/organization/assets" className="text-caption font-sans text-ordift-gold-pressed underline underline-offset-4 font-normal">Registry →</Link>
+          Assets &amp; Equipment <Link href="/admin/organization/assets" className="text-caption font-sans text-ordift-gold-text underline underline-offset-4 font-normal">Registry →</Link>
         </h2>
 
         <div>
@@ -1207,7 +1207,7 @@ export default async function PersonDetailPage({ params }: { params: Promise<{ i
                 return (
                   <li key={f.key} className="py-1.5 flex items-center justify-between gap-3">
                     {href ? (
-                      <Link href={href} className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">
+                      <Link href={href} className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">
                         {f.label}{f.value ? ` — ${f.value}` : ""} →
                       </Link>
                     ) : (
@@ -1236,7 +1236,7 @@ export default async function PersonDetailPage({ params }: { params: Promise<{ i
                     {agreementSummary.isIssued ? agreementSummary.status.replace(/_/g, " ").toUpperCase() : "DRAFT — AVAILABLE FOR FOUNDER REVIEW"}
                   </span>
                 </p>
-                <Link href={`/admin/organization/agreements/${agreementSummary.agreementId}`} className="font-sans text-caption font-semibold text-ordift-gold-pressed underline underline-offset-4">
+                <Link href={`/admin/organization/agreements/${agreementSummary.agreementId}`} className="font-sans text-caption font-semibold text-ordift-gold-text underline underline-offset-4">
                   View Draft / Review Agreement →
                 </Link>
               </div>

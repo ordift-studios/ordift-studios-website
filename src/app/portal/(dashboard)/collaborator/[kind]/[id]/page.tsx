@@ -44,7 +44,7 @@ export default async function CollaboratorProjectPage({
   return (
     <div className="space-y-10">
       <div>
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">
           Collaborator
         </p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">
@@ -64,7 +64,7 @@ export default async function CollaboratorProjectPage({
             {deliverables.map((d) => (
               <li key={d.id} className="border border-black/5 rounded-xl p-4">
                 <p className="font-sans text-caption uppercase tracking-wide text-ordift-ink-muted">{d.categoryLabel}</p>
-                <a href={d.url} target="_blank" rel="noopener noreferrer" className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4">
+                <a href={d.url} target="_blank" rel="noopener noreferrer" className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4">
                   {d.title}
                 </a>
                 {d.description && <p className="font-sans text-caption text-ordift-ink-muted mt-1">{d.description}</p>}
@@ -109,7 +109,7 @@ export default async function CollaboratorProjectPage({
               <li key={u.id}>
                 <p className="font-sans text-body-small text-ordift-ink">{u.note}</p>
                 {u.linkUrl && (
-                  <a href={u.linkUrl} target="_blank" rel="noopener noreferrer" className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">
+                  <a href={u.linkUrl} target="_blank" rel="noopener noreferrer" className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">
                     {u.linkUrl}
                   </a>
                 )}

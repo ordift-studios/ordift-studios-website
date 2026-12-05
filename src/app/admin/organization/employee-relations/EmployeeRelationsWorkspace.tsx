@@ -65,7 +65,7 @@ function GrievanceRow({ grievance }: { grievance: GrievanceView }) {
             {grievance.raisedByName} <span className="text-ordift-ink-muted font-normal">({grievance.grievanceType})</span>
           </p>
           {grievance.againstName && <p className="font-sans text-caption text-ordift-ink-muted">Against: {grievance.againstName}</p>}
-          {grievance.bypassedManager && <p className="font-sans text-caption text-ordift-gold-pressed">Manager bypassed</p>}
+          {grievance.bypassedManager && <p className="font-sans text-caption text-ordift-gold-text">Manager bypassed</p>}
           <p className="font-sans text-caption text-ordift-ink-muted mt-1">&ldquo;{grievance.description}&rdquo;</p>
           <p className="font-sans text-caption text-ordift-ink-muted mt-1">
             Submitted {new Date(grievance.submittedAt).toLocaleDateString()} · Acknowledgement due {new Date(grievance.acknowledgementDueAt).toLocaleDateString()}

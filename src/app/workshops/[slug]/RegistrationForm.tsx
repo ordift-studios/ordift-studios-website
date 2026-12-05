@@ -188,7 +188,7 @@ export default function RegistrationForm({
 
     return (
       <div className="rounded-xl border border-black/10 bg-ordift-offwhite p-6 sm:p-8 text-center">
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-3">
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-3">
           {result.registrationStatus === "Waitlisted" ? "You're on the waiting list" : "Registration received"}
         </p>
         <p className="font-serif font-medium text-card-title text-ordift-ink mb-2">{result.reference}</p>

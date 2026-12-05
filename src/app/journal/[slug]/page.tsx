@@ -208,7 +208,7 @@ export default async function JournalPostPage({
                   <p className="font-sans font-medium text-body-small text-ordift-ink">
                     {author.name}
                     {author.isPlaceholder && (
-                      <span className="ml-2 font-sans text-caption text-ordift-gold-pressed">
+                      <span className="ml-2 font-sans text-caption text-ordift-gold-text">
                         (Placeholder)
                       </span>
                     )}
@@ -493,7 +493,7 @@ export default async function JournalPostPage({
                 <p className="font-sans font-medium text-body-small text-ordift-ink">
                   {author.name}
                   {author.isPlaceholder && (
-                    <span className="ml-2 font-sans text-caption text-ordift-gold-pressed">
+                    <span className="ml-2 font-sans text-caption text-ordift-gold-text">
                       (Placeholder)
                     </span>
                   )}

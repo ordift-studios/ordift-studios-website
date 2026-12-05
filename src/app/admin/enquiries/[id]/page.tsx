@@ -81,7 +81,7 @@ export default async function AdminEnquiryDetailPage({ params }: { params: Promi
   return (
     <div className="space-y-10">
       <div>
-        <Link href="/admin/enquiries" className="font-sans text-body-small text-ordift-gold-pressed underline">
+        <Link href="/admin/enquiries" className="font-sans text-body-small text-ordift-gold-text underline">
           ← All Enquiries
         </Link>
       </div>
@@ -89,7 +89,7 @@ export default async function AdminEnquiryDetailPage({ params }: { params: Promi
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-8">
           <div>
-            <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">
+            <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">
               Enquiry
             </p>
             <h1 className="font-serif font-medium text-section-heading text-ordift-ink">
@@ -167,7 +167,7 @@ export default async function AdminEnquiryDetailPage({ params }: { params: Promi
                       <span
                         className={`inline-flex items-center px-2.5 py-1 rounded-full font-sans text-caption font-semibold ${
                           n.audience === "client"
-                            ? "bg-ordift-gold/20 text-ordift-gold-pressed"
+                            ? "bg-ordift-gold/20 text-ordift-gold-text"
                             : "bg-black/10 text-ordift-ink-muted"
                         }`}
                       >
@@ -211,7 +211,7 @@ export default async function AdminEnquiryDetailPage({ params }: { params: Promi
                 <p className="font-sans text-caption text-ordift-ink-muted">
                   Source:{" "}
                   {amountDueSource.kind === "accepted_quotation" ? (
-                    <Link href={`/admin/pricing/quotations/${amountDueSource.quotationId}`} className="text-ordift-gold-pressed underline underline-offset-4">{describeAmountDueProvenance(amountDueSource)}</Link>
+                    <Link href={`/admin/pricing/quotations/${amountDueSource.quotationId}`} className="text-ordift-gold-text underline underline-offset-4">{describeAmountDueProvenance(amountDueSource)}</Link>
                   ) : (
                     describeAmountDueProvenance(amountDueSource)
                   )}

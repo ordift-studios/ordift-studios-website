@@ -52,7 +52,7 @@ export default function PortfolioCard({
             {[project.client, project.year].filter(Boolean).join(" · ") || null}
           </p>
           {categories.length > 0 && (
-            <p className="font-sans text-caption text-ordift-gold-pressed">
+            <p className="font-sans text-caption text-ordift-gold-text">
               {categories.map((c) => c.name).join(" · ")}
             </p>
           )}

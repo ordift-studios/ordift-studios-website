@@ -142,14 +142,14 @@ export default async function PaymentsTabPage({ params }: { params: Promise<{ ki
                       {p.status === "completed" ? (
                         <Link
                           href={`/portal/client/projects/${kind}/${id}/payments/${p.id}/receipt`}
-                          className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4"
+                          className="font-sans text-caption text-ordift-gold-text underline underline-offset-4"
                         >
                           Receipt
                         </Link>
                       ) : (
                         <Link
                           href={`/portal/client/projects/${kind}/${id}/payments/${p.id}/status`}
-                          className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4"
+                          className="font-sans text-caption text-ordift-gold-text underline underline-offset-4"
                         >
                           View Status
                         </Link>

@@ -92,7 +92,7 @@ export function ConfirmDeliveryCard({ enquiryId, state, action, requestsHref }: 
             <div className="flex flex-wrap items-center gap-4">
               <button type="submit" name="kind" value="corrections" disabled={pending} className={BTN_PRIMARY}>Send my request</button>
               {requestsHref && (
-                <a href={`${requestsHref}?type=correction`} className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">
+                <a href={`${requestsHref}?type=correction`} className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">
                   Or ask about a specific photograph
                 </a>
               )}

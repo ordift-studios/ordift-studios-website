@@ -32,7 +32,7 @@ export default async function TeamMemberProfilePage({ params }: { params: Promis
   return (
     <div className="max-w-2xl">
       <div className="mb-8">
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">
           <Link href="/admin/team" className="hover:underline">
             Team
           </Link>{" "}

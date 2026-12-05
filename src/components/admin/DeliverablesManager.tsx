@@ -52,7 +52,7 @@ export default function DeliverablesManager({
                   href={d.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4 mt-1 inline-block"
+                  className="font-sans text-caption text-ordift-gold-text underline underline-offset-4 mt-1 inline-block"
                 >
                   Open link ↗
                 </a>

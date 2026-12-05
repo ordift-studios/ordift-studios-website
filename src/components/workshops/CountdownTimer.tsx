@@ -34,7 +34,7 @@ export default function CountdownTimer({ targetDate, label }: { targetDate: stri
 
   return (
     <div className="rounded-xl border border-ordift-gold/30 bg-ordift-gold/10 p-4 sm:p-5">
-      <p className="font-sans text-caption uppercase tracking-[0.1em] text-ordift-gold-pressed mb-3">
+      <p className="font-sans text-caption uppercase tracking-[0.1em] text-ordift-gold-text mb-3">
         {label}
       </p>
       <div className="flex gap-4 sm:gap-6">

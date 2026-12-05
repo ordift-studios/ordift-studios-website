@@ -749,7 +749,7 @@ export default async function AdminPricingPage({
   return (
     <div className="space-y-8">
       <div>
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Admin</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Admin</p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">Pricing</h1>
         <p className="font-sans text-body-small text-ordift-ink-muted mt-2">
           Market-based pricing — determined by where the shoot takes place, never by customer nationality or location.
@@ -1898,7 +1898,7 @@ export default async function AdminPricingPage({
                           <ActionForm action={setDiscountCodeActiveAction}>
                             <input type="hidden" name="discountCodeId" value={d.id} />
                             <input type="hidden" name="active" value={String(d.active)} />
-                            <SubmitButton pendingLabel="Updating…" className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">{d.active ? "Deactivate" : "Activate"}</SubmitButton>
+                            <SubmitButton pendingLabel="Updating…" className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">{d.active ? "Deactivate" : "Activate"}</SubmitButton>
                           </ActionForm>
                           <DeleteDiscountButton id={d.id} code={d.code} redemptionCount={d.redemptionCount} />
                         </div>
@@ -1943,7 +1943,7 @@ export default async function AdminPricingPage({
                 <ActionForm action={setPricingMarketActiveAction}>
                   <input type="hidden" name="marketSlug" value={m.slug} />
                   <input type="hidden" name="active" value={String(m.active)} />
-                  <SubmitButton pendingLabel="Updating…" className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">{m.active ? "Deactivate" : "Activate"}</SubmitButton>
+                  <SubmitButton pendingLabel="Updating…" className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">{m.active ? "Deactivate" : "Activate"}</SubmitButton>
                 </ActionForm>
               </li>
             ))}

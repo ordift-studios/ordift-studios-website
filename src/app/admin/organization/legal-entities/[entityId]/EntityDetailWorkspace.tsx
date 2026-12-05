@@ -86,7 +86,7 @@ export function EntityDetailWorkspace({
                 </span>
                 <form action={viewEntityDocumentAction} target="_blank">
                   <input type="hidden" name="documentId" value={d.id} />
-                  <button type="submit" className="font-sans text-caption font-semibold text-ordift-gold-pressed underline underline-offset-4">
+                  <button type="submit" className="font-sans text-caption font-semibold text-ordift-gold-text underline underline-offset-4">
                     View / Download →
                   </button>
                 </form>

@@ -197,7 +197,7 @@ export default async function AdminPortfolioProjectPage({ params }: { params: Pr
             <p className="font-serif font-medium text-body text-ordift-ink">{STATUS_LABELS[status]}</p>
           </div>
           {project.featured && (
-            <span className="font-sans text-caption font-medium text-ordift-gold-pressed">★ Featured</span>
+            <span className="font-sans text-caption font-medium text-ordift-gold-text">★ Featured</span>
           )}
         </div>
 
@@ -246,7 +246,7 @@ export default async function AdminPortfolioProjectPage({ params }: { params: Pr
               <form action={toggleFeaturedAction}>
                 <input type="hidden" name="id" value={project.id} />
                 <input type="hidden" name="next" value={String(!project.featured)} />
-                <button type="submit" className="font-sans text-body-small font-medium underline underline-offset-4 text-ordift-gold-pressed">
+                <button type="submit" className="font-sans text-body-small font-medium underline underline-offset-4 text-ordift-gold-text">
                   {project.featured ? "Remove from Featured" : "Mark as Featured"}
                 </button>
               </form>

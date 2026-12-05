@@ -56,7 +56,7 @@ export default async function AdminPaymentsPage() {
     <div>
       <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">
+          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">
             Admin
           </p>
           <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">
@@ -147,7 +147,7 @@ export default async function AdminPaymentsPage() {
                         {p.submitted_at ? formatDate(p.submitted_at) : "—"}
                       </td>
                       <td className="py-3 px-4">
-                        <Link href={`/admin/payments/${p.id}`} className="font-sans text-body-small font-medium text-ordift-gold-pressed hover:underline">
+                        <Link href={`/admin/payments/${p.id}`} className="font-sans text-body-small font-medium text-ordift-gold-text hover:underline">
                           Review →
                         </Link>
                       </td>
@@ -197,7 +197,7 @@ export default async function AdminPaymentsPage() {
                         in this list. */}
                     <Link
                       href={`/admin/payments/${p.id}`}
-                      className="font-sans text-body-small font-medium text-ordift-gold-pressed hover:underline"
+                      className="font-sans text-body-small font-medium text-ordift-gold-text hover:underline"
                     >
                       View →
                     </Link>

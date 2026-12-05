@@ -22,7 +22,7 @@ export default function UpcomingSessionsWidget({ sessions }: { sessions: Upcomin
             <li key={session.registrationId}>
               <Link
                 href={session.href}
-                className="font-serif text-body-small text-ordift-ink hover:text-ordift-gold-pressed underline-offset-4 hover:underline block"
+                className="font-serif text-body-small text-ordift-ink hover:text-ordift-gold-text underline-offset-4 hover:underline block"
               >
                 {session.workshopTitle}
               </Link>

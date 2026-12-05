@@ -95,7 +95,7 @@ export default async function AdminContentPage() {
   return (
     <div>
       <div className="mb-8">
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">
           Admin
         </p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">
@@ -103,7 +103,7 @@ export default async function AdminContentPage() {
         </h1>
         <p className="font-sans text-body-small text-ordift-ink-muted mt-2 max-w-2xl">
           Content is managed in Sanity Studio — these are quick links into it.{" "}
-          <a href="/studio" target="_blank" rel="noopener noreferrer" className="underline text-ordift-gold-pressed">
+          <a href="/studio" target="_blank" rel="noopener noreferrer" className="underline text-ordift-gold-text">
             Open the full Studio →
           </a>
         </p>

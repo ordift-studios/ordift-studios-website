@@ -63,7 +63,7 @@ export default async function BankAccountsPage() {
     <div className="max-w-5xl space-y-10">
       <div>
         <Link href="/admin/payments" className="font-sans text-body-small text-ordift-ink-muted hover:text-ordift-ink mb-4 inline-block">← Back to Payments</Link>
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Admin · Finance</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Admin · Finance</p>
         <h1 className="font-serif font-medium text-section-heading text-ordift-ink">Bank Accounts</h1>
         <p className="font-sans text-body-small text-ordift-ink-muted mt-2 max-w-2xl">
           Where clients are told to send Direct Bank Transfers. Super Admin only. New accounts are saved <strong>inactive</strong> and receive nothing until you activate them with a recorded basis. Each payment keeps the account details it was issued with, so changing or deactivating an account never alters past records.

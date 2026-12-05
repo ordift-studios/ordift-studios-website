@@ -56,7 +56,7 @@ function VendorRow({ vendor }: { vendor: VendorWorkspaceRow }) {
       <div className="flex flex-wrap items-center gap-3 font-sans text-caption text-ordift-ink-muted">
         <span>{vendor.hasPayeeProfile ? "Payee profile set" : "No payee profile"}</span>
         <span>{vendor.hasPaymentInstructions ? "Payment destination configured" : "No payment destination"}</span>
-        <Link href={`/admin/organization/vendors/${vendor.profileId}`} className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">
+        <Link href={`/admin/organization/vendors/${vendor.profileId}`} className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">
           Manage →
         </Link>
       </div>

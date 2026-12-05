@@ -9,7 +9,7 @@ function TocLinks({ sections }: { sections: LegalSection[] }) {
           <li key={s.id}>
             <a
               href={`#${s.id}`}
-              className="block py-1 font-sans text-caption text-ordift-ink-muted hover:text-ordift-gold-pressed transition-colors"
+              className="block py-1 font-sans text-caption text-ordift-ink-muted hover:text-ordift-gold-text transition-colors"
             >
               <span className="text-ordift-ink-muted/60 mr-1.5">{s.number}.</span>
               {s.heading}

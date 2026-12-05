@@ -162,7 +162,7 @@ export default function CrewSupportForm({ roles }: { roles: RoleOption[] }) {
             <div className="flex items-center justify-between">
               <p className="font-sans text-body-small font-medium text-ordift-ink">Role {i + 1}</p>
               {reqs.length > 1 && (
-                <button type="button" onClick={() => setReqs((list) => list.filter((x) => x.key !== r.key))} className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">Remove</button>
+                <button type="button" onClick={() => setReqs((list) => list.filter((x) => x.key !== r.key))} className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">Remove</button>
               )}
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -190,7 +190,7 @@ export default function CrewSupportForm({ roles }: { roles: RoleOption[] }) {
           </div>
         ))}
         {reqs.length < 10 && (
-          <button type="button" onClick={() => setReqs((list) => [...list, { key: Date.now(), titleId: "", customRole: "", quantity: "1", responsibilities: "" }])} className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4">
+          <button type="button" onClick={() => setReqs((list) => [...list, { key: Date.now(), titleId: "", customRole: "", quantity: "1", responsibilities: "" }])} className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4">
             + Add another role
           </button>
         )}
@@ -235,7 +235,7 @@ export default function CrewSupportForm({ roles }: { roles: RoleOption[] }) {
         <label className="flex items-start gap-3">
           <input type="checkbox" className="mt-1 w-4 h-4" checked={v.consent} onChange={(e) => set("consent", e.target.checked)} aria-describedby={errors.consent ? "consent-error" : undefined} />
           <span className="font-sans text-body-small text-ordift-ink">
-            I&apos;ve read the <a href="/legal/privacy" target="_blank" rel="noopener noreferrer" className="text-ordift-gold-pressed underline underline-offset-4">Privacy Notice</a> and agree Ordift may use these details to respond to this request.
+            I&apos;ve read the <a href="/legal/privacy" target="_blank" rel="noopener noreferrer" className="text-ordift-gold-text underline underline-offset-4">Privacy Notice</a> and agree Ordift may use these details to respond to this request.
           </span>
         </label>
         {errors.consent && <p id="consent-error" role="alert" className="font-sans text-caption text-red-700">{errors.consent}</p>}

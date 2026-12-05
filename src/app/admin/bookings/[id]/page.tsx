@@ -48,7 +48,7 @@ export default async function AdminBookingDetailPage({ params }: { params: Promi
   return (
     <div className="space-y-10">
       <div>
-        <Link href="/admin/bookings" className="font-sans text-body-small text-ordift-gold-pressed underline">
+        <Link href="/admin/bookings" className="font-sans text-body-small text-ordift-gold-text underline">
           ← All Bookings
         </Link>
       </div>
@@ -56,7 +56,7 @@ export default async function AdminBookingDetailPage({ params }: { params: Promi
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-8">
           <div>
-            <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">
+            <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">
               Booking
             </p>
             <h1 className="font-serif font-medium text-section-heading text-ordift-ink">
@@ -84,7 +84,7 @@ export default async function AdminBookingDetailPage({ params }: { params: Promi
                     href={registration.certificateUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-sans text-body text-ordift-gold-pressed underline"
+                    className="font-sans text-body text-ordift-gold-text underline"
                   >
                     View certificate
                   </a>

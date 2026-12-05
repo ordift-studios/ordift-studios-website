@@ -25,7 +25,7 @@ export function ToggleTicketTypeButton({ ticketTypeId, workshopId, active }: { t
       <input type="hidden" name="ticketTypeId" value={ticketTypeId} />
       <input type="hidden" name="workshopId" value={workshopId} />
       <input type="hidden" name="active" value={String(active)} />
-      <button type="submit" disabled={pending} className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4 disabled:opacity-50">
+      <button type="submit" disabled={pending} className="font-sans text-caption text-ordift-gold-text underline underline-offset-4 disabled:opacity-50">
         {pending ? "Saving…" : active ? "Deactivate" : "Reactivate"}
       </button>
       {!pending && state?.ok === false && <p className="font-sans text-[0.65rem] text-red-700">{state.error}</p>}
@@ -83,7 +83,7 @@ export function LinkPayoutObligationButton({ engagementId, workshopId }: { engag
     <form action={formAction} className="mt-1">
       <input type="hidden" name="engagementId" value={engagementId} />
       <input type="hidden" name="workshopId" value={workshopId} />
-      <button type="submit" disabled={pending} className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4 disabled:opacity-50">
+      <button type="submit" disabled={pending} className="font-sans text-caption text-ordift-gold-text underline underline-offset-4 disabled:opacity-50">
         {pending ? "Creating obligation…" : "Create Payment Obligation"}
       </button>
       {!pending && state?.ok === false && <p className="font-sans text-[0.65rem] text-red-700">{state.error}</p>}
@@ -97,7 +97,7 @@ export function ApproveObligationButton({ obligationId, workshopId }: { obligati
     <form action={formAction}>
       <input type="hidden" name="obligationId" value={obligationId} />
       <input type="hidden" name="workshopId" value={workshopId} />
-      <button type="submit" disabled={pending} className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4 disabled:opacity-50">
+      <button type="submit" disabled={pending} className="font-sans text-caption text-ordift-gold-text underline underline-offset-4 disabled:opacity-50">
         {pending ? "Approving…" : "Approve"}
       </button>
       {!pending && state?.ok === false && <p className="font-sans text-[0.65rem] text-red-700">{state.error}</p>}
@@ -118,7 +118,7 @@ export function TravelAssistanceStatusForm({ requestId, workshopId, currentStatu
         <option value="declined">Declined</option>
         <option value="cancelled">Cancelled</option>
       </select>
-      <button type="submit" disabled={pending} className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4 disabled:opacity-50">
+      <button type="submit" disabled={pending} className="font-sans text-caption text-ordift-gold-text underline underline-offset-4 disabled:opacity-50">
         {pending ? "Updating & notifying…" : "Update & Notify"}
       </button>
       {!pending && state?.ok === false && <p className="font-sans text-[0.65rem] text-red-700 basis-full">{state.error}</p>}

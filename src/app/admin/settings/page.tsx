@@ -17,7 +17,7 @@ function StatusPill({ ok, label }: { ok: boolean; label: string }) {
   return (
     <span
       className={`inline-flex items-center px-3 py-1 rounded-full font-sans text-caption font-semibold ${
-        ok ? "bg-ordift-gold/20 text-ordift-gold-pressed" : "bg-black/10 text-ordift-ink-muted"
+        ok ? "bg-ordift-gold/20 text-ordift-gold-text" : "bg-black/10 text-ordift-ink-muted"
       }`}
     >
       {label}
@@ -35,7 +35,7 @@ export default async function AdminSettingsPage() {
   return (
     <div className="space-y-10">
       <div>
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">
           Admin
         </p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">
@@ -44,7 +44,7 @@ export default async function AdminSettingsPage() {
         <p className="font-sans text-body-small text-ordift-ink-muted mt-2 max-w-2xl">
           Read-only status. Each item links to where it&apos;s actually changed.
         </p>
-        {isSuperAdmin(user) && bookingFlagOn() ? <p className="font-sans text-body-small mt-2"><Link href="/admin/settings/bookings" className="text-ordift-gold-pressed underline">Booking rules (agreement threshold, versions)</Link></p> : null}
+        {isSuperAdmin(user) && bookingFlagOn() ? <p className="font-sans text-body-small mt-2"><Link href="/admin/settings/bookings" className="text-ordift-gold-text underline">Booking rules (agreement threshold, versions)</Link></p> : null}
       </div>
 
       <section className="rounded-xl border border-black/10 bg-white p-6 space-y-5">
@@ -108,7 +108,7 @@ export default async function AdminSettingsPage() {
 
         <Link
           href="/admin/flags"
-          className="inline-block font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4"
+          className="inline-block font-sans text-body-small text-ordift-gold-text underline underline-offset-4"
         >
           Manage business-level feature flags →
         </Link>
@@ -132,7 +132,7 @@ export default async function AdminSettingsPage() {
           href="/studio/structure/siteSettings"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-block font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4 pt-2"
+          className="inline-block font-sans text-body-small text-ordift-gold-text underline underline-offset-4 pt-2"
         >
           Edit in Studio →
         </Link>

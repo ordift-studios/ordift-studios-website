@@ -59,7 +59,7 @@ export default async function InstructorPortalPage() {
     return (
       <div className="space-y-6">
         <div>
-          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Instructor / Facilitator</p>
+          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Instructor / Facilitator</p>
           <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">{onboardingView ? "Instructor Dashboard" : "My Workshops"}</h1>
         </div>
         {onboardingView && <InstructorOnboardingStatus view={onboardingView} firstName={firstName} />}
@@ -98,7 +98,7 @@ export default async function InstructorPortalPage() {
   return (
     <div className="space-y-10">
       <div>
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Instructor / Facilitator</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Instructor / Facilitator</p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">{user.fullName ?? user.email}</h1>
       </div>
 

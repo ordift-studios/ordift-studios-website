@@ -89,7 +89,7 @@ export default async function InstructorProfilePage({
               <ul className="flex flex-col gap-2">
                 {instructor.credentials.map((credential, i) => (
                   <li key={i} className="font-sans text-body-small text-ordift-ink flex gap-2">
-                    <span className="text-ordift-gold-pressed">—</span>
+                    <span className="text-ordift-gold-text">—</span>
                     <span>{credential}</span>
                   </li>
                 ))}

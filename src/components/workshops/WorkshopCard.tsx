@@ -32,7 +32,7 @@ export default function WorkshopCard({ workshop, categories, venue }: WorkshopCa
           </span>
         )}
         {workshop.isMembersOnly && (
-          <span className="inline-block rounded-full px-3 py-1 font-sans text-caption font-semibold uppercase tracking-[0.1em] bg-ordift-gold/15 text-ordift-gold-pressed">
+          <span className="inline-block rounded-full px-3 py-1 font-sans text-caption font-semibold uppercase tracking-[0.1em] bg-ordift-gold/15 text-ordift-gold-text">
             Members Only
           </span>
         )}
@@ -48,7 +48,7 @@ export default function WorkshopCard({ workshop, categories, venue }: WorkshopCa
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="font-sans text-caption text-ordift-ink-muted">{formatDateRange(workshop)}</p>
         {categories.length > 0 && (
-          <p className="font-sans text-caption text-ordift-gold-pressed">
+          <p className="font-sans text-caption text-ordift-gold-text">
             {categories.map((c) => c.name).join(" · ")}
           </p>
         )}

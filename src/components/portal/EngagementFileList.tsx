@@ -148,7 +148,7 @@ export default function EngagementFileList({ files, releaseEngagementId }: { fil
                   )}
                   {professionalActions(f.releaseStatus ?? "private").includes("submit") && (
                     <details className="mt-2">
-                      <summary className="cursor-pointer font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">{f.releaseStatus === "changes_requested" ? "Resubmit for review" : "Submit for client review"}</summary>
+                      <summary className="cursor-pointer font-sans text-caption text-ordift-gold-text underline underline-offset-4">{f.releaseStatus === "changes_requested" ? "Resubmit for review" : "Submit for client review"}</summary>
                       <ActionForm action={submitFileForReleaseAction} className="mt-2 space-y-2">
                         <input type="hidden" name="engagementId" value={releaseEngagementId} />
                         <input type="hidden" name="fileId" value={f.id} />
