@@ -25,7 +25,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
 
       <section className="bg-ordift-navy-950 text-white px-4 sm:px-8 py-16 sm:py-24">
         <div className="max-w-3xl mx-auto text-center">
-          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-4">Pricing</p>
+          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold mb-4">Pricing</p>
           <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop">Build your session.</h1>
           <p className="font-sans text-body text-white/80 mt-4">
             Pricing is based on where your shoot takes place — not where you live.

@@ -67,7 +67,7 @@ export default async function GraphicDesignIndexPage() {
 
       <section className="px-4 sm:px-8 pt-16 sm:pt-20 pb-10 sm:pb-12 text-center">
         <div className="max-w-2xl mx-auto">
-          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow lg:text-eyebrow-desktop text-ordift-gold mb-4">
+          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow lg:text-eyebrow-desktop text-ordift-gold-text mb-4">
             <Link href="/work" className="hover:underline">
               Work
             </Link>{" "}
@@ -87,7 +87,7 @@ export default async function GraphicDesignIndexPage() {
       ) : (
         <section className="px-4 sm:px-8 py-16 sm:py-20 border-t border-black/5">
           <div className="max-w-xl mx-auto text-center">
-            <p className="font-sans font-semibold uppercase tracking-[0.15em] text-caption text-ordift-gold mb-2">
+            <p className="font-sans font-semibold uppercase tracking-[0.15em] text-caption text-ordift-gold-text mb-2">
               Portfolio Coming Soon
             </p>
             <p className="font-sans text-body text-ordift-ink-muted mb-6">

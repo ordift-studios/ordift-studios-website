@@ -54,7 +54,7 @@ export default function GraphicDesignIndexShowcase({ projects }: { projects: Gra
             </div>
             <div className="mt-4 flex items-start justify-between gap-4">
               <div>
-                <p className="font-sans font-semibold uppercase tracking-[0.15em] text-caption text-ordift-gold mb-1">
+                <p className="font-sans font-semibold uppercase tracking-[0.15em] text-caption text-ordift-gold-text mb-1">
                   {project.treatmentLabel}
                 </p>
                 <p className="font-serif font-medium text-body sm:text-card-title text-ordift-ink">{project.title}</p>
