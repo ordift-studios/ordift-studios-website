@@ -28,3 +28,26 @@ export function mayAdvertise(service: ServiceKey, market: Market): boolean {
 export function qatarAdvertisableServices(): ServiceKey[] {
   return (Object.keys(SERVICE_AVAILABILITY) as ServiceKey[]).filter((s) => mayAdvertise(s, "qatar"));
 }
+
+/** Service pages whose slug is also a ServiceKey. Anything else (a future CMS slug) is treated as "no notice, no Qatar claim". */
+export function isServiceKey(slug: string): slug is ServiceKey {
+  return Object.prototype.hasOwnProperty.call(SERVICE_AVAILABILITY, slug);
+}
+
+/**
+ * Plain-language availability notice for a service page, or null when none is needed.
+ * Shown ONLY for services that are recorded as pending a Qatar licence, and only when the site owner switches it on
+ * (see the page). It states what is verified — in Qatar the company currently provides photography — and never says anything
+ * about Ghana or other markets, which are "unverified", not prohibited. Wording is for counsel review before it is switched on.
+ */
+export function qatarAvailabilityNotice(slug: string): string | null {
+  if (!isServiceKey(slug)) return null;
+  if (SERVICE_AVAILABILITY[slug].qatar !== "pending_licence") return null;
+  return "Availability depends on where the work takes place. In Qatar, ORDIFT STUDIOS currently provides photography; this service is not yet offered there. Please get in touch to confirm availability for your location.";
+}
+
+/** schema.org areaServed for a service page: Qatar only when that service is recorded as authorised there; otherwise no claim is made. */
+export function areaServedFor(slug: string): { "@type": "Country"; name: string }[] | null {
+  if (!isServiceKey(slug) || !mayAdvertise(slug, "qatar")) return null;
+  return [{ "@type": "Country", name: "Qatar" }];
+}

@@ -7,6 +7,7 @@ import Button from "@/components/Button";
 import DepartmentMediaFrame from "@/components/media/DepartmentMediaFrame";
 import PortfolioCard from "@/components/portfolio/PortfolioCard";
 import { contentRepository } from "@/lib/content";
+import { areaServedFor, qatarAvailabilityNotice } from "@/lib/services/availability";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ordiftstudios.com";
 
@@ -72,6 +73,8 @@ export default async function ServiceDetailPage({
   const additionalBg = lastBg === "white" ? "offwhite" : "white";
   if (showAdditional) lastBg = additionalBg;
   const ctaBg = lastBg === "white" ? "offwhite" : "white";
+  // Off by default: the wording needs counsel review (docs/seo Qatar plan, question e) before the site owner sets SHOW_QATAR_AVAILABILITY_NOTICE=true.
+  const availabilityNotice = process.env.SHOW_QATAR_AVAILABILITY_NOTICE === "true" ? qatarAvailabilityNotice(service.slug) : null;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -80,6 +83,8 @@ export default async function ServiceDetailPage({
     description: service.seo.metaDescription ?? service.summaryDescription,
     url: `${SITE_URL}/services/${service.slug}`,
     provider: { "@type": "Organization", name: "Ordift Studios", url: SITE_URL },
+    // Qatar is claimed only for a service recorded as authorised there (photography); every other service makes no area claim.
+    ...(areaServedFor(service.slug) ? { areaServed: areaServedFor(service.slug) } : {}),
     ...(service.offerings.length > 0 ? { hasOfferCatalog: { "@type": "OfferCatalog", name: service.offeringsHeadline, itemListElement: service.offerings.map((o) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: o } })) } } : {}),
   };
 
@@ -133,6 +138,12 @@ export default async function ServiceDetailPage({
           />
         </div>
       </section>
+
+      {availabilityNotice && (
+        <section aria-label="Service availability" className="bg-ordift-offwhite px-4 sm:px-8 py-6 border-b border-black/10">
+          <p className="max-w-6xl mx-auto font-sans text-body-small text-ordift-ink">{availabilityNotice}</p>
+        </section>
+      )}
 
       <section className="bg-white px-4 sm:px-8 py-14 sm:py-20">
         <div className="max-w-6xl mx-auto">
