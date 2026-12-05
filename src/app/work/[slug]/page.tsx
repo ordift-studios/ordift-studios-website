@@ -16,6 +16,7 @@ import PortfolioProjectFooterSections from "@/components/portfolio/PortfolioProj
 import { ogImageUrl } from "@/lib/media/ogImageUrl";
 import { altOrFallback, withGalleryAlt } from "@/lib/media/altText";
 import { clampMetaDescription } from "@/lib/seo/description";
+import { projectCreativeWorkExtras } from "@/lib/seo/projectStructuredData";
 
 export async function generateStaticParams() {
   const projects = await contentRepository.getPortfolioProjects();
@@ -121,6 +122,7 @@ export default async function PortfolioProjectPage({
     ...(project.year ? { dateCreated: String(project.year) } : {}),
     ...(project.location ? { locationCreated: project.location } : {}),
     ...(project.client ? { creditText: `Client: ${project.client}` } : {}),
+    ...projectCreativeWorkExtras(siteUrl, project.heroMedia, project.gallery),
   };
 
   // Photography/Videography/Graphic Design each get their own full page
