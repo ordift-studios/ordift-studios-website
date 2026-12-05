@@ -9,3 +9,10 @@ export function altOrFallback(alt: string | null | undefined, fallback: string):
   if (own) return own;
   return fallback.trim();
 }
+
+// Gallery photographs in the CMS are frequently uploaded without alt text (checked locally 2026-12-05: 103 of 105 photographs on the Doha runway project had none).
+// This fills ONLY the blanks, with a plain factual description of what is certain — which project it belongs to and its place in the set — and never overwrites alt text a person wrote.
+export function withGalleryAlt<T extends { alt: string }>(projectTitle: string, images: T[]): T[] {
+  const total = images.length;
+  return images.map((img, i) => (img.alt && img.alt.trim() ? img : { ...img, alt: `${projectTitle} — photograph ${i + 1} of ${total}` }));
+}

@@ -14,6 +14,7 @@ import GraphicDesignProjectView from "@/components/portfolio/GraphicDesignProjec
 import GenericProjectView from "@/components/portfolio/GenericProjectView";
 import PortfolioProjectFooterSections from "@/components/portfolio/PortfolioProjectFooterSections";
 import { ogImageUrl } from "@/lib/media/ogImageUrl";
+import { withGalleryAlt } from "@/lib/media/altText";
 
 export async function generateStaticParams() {
   const projects = await contentRepository.getPortfolioProjects();
@@ -66,8 +67,10 @@ export default async function PortfolioProjectPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = await contentRepository.getPortfolioProjectBySlug(slug);
-  if (!project) notFound();
+  const projectRaw = await contentRepository.getPortfolioProjectBySlug(slug);
+  if (!projectRaw) notFound();
+  // Blank gallery alt text is filled with the project name and position; real alt text is never replaced.
+  const project = { ...projectRaw, gallery: withGalleryAlt(projectRaw.title, projectRaw.gallery) };
 
   const [allProjects, categories] = await Promise.all([
     contentRepository.getPortfolioProjects(),
