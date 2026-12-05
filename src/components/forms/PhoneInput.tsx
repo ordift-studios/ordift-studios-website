@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import { getCountries, getCountryCallingCode, parsePhoneNumberFromString, type CountryCode } from "libphonenumber-js";
+import { COUNTRY_NAMES_EN } from "./countryNames";
 
 // Shared international phone/WhatsApp input (2026-09-24) — Founder QA:
 // the Workshop Registration form's country-code field was a freeform
@@ -18,9 +19,9 @@ import { getCountries, getCountryCallingCode, parsePhoneNumberFromString, type C
 // Country/dial-code data comes from libphonenumber-js (MIT-licensed,
 // no network calls, no recurring cost, actively maintained — the
 // standard choice for this exact problem, not a handwritten list).
-// Country display names come from the browser/Node's own
-// Intl.DisplayNames — always current, zero maintenance, no second
-// dataset to keep in sync with libphonenumber-js's ISO codes.
+// Country display names come from a fixed English list (countryNames.ts):
+// run-time Intl.DisplayNames differs between server and browser and caused
+// React hydration error #418.
 //
 // Deliberately a native <select> for the country, not a custom
 // popover/combobox: a native select is unconditionally keyboard-
@@ -80,18 +81,22 @@ export type PhoneInputChange = {
 
 const ALL_COUNTRIES = getCountries();
 
-let regionNames: Intl.DisplayNames | null = null;
-function countryName(code: CountryCode): string {
-  if (typeof Intl === "undefined" || typeof Intl.DisplayNames === "undefined") return code;
-  regionNames ??= new Intl.DisplayNames(["en"], { type: "region" });
-  return regionNames.of(code) ?? code;
-}
-
-const COUNTRY_OPTIONS = ALL_COUNTRIES.map((code) => ({
-  code,
-  name: countryName(code),
-  callingCode: `+${getCountryCallingCode(code)}`,
-})).sort((a, b) => a.name.localeCompare(b.name));
+// Names and order come from a FIXED list (see countryNames.ts for why): the
+// server and the browser must render identical option text, and run-time
+// Intl data differs between them. A country the library adds later but the
+// list lacks is appended in code order, with the code as its name, so both
+// sides still agree until the list is regenerated (a test flags it).
+const FIXED_NAME = new Map<string, string>(COUNTRY_NAMES_EN);
+const COUNTRY_OPTIONS = [
+  ...COUNTRY_NAMES_EN.filter(([code]) => ALL_COUNTRIES.includes(code as CountryCode)).map(([code, name]) => ({
+    code: code as CountryCode,
+    name,
+    callingCode: `+${getCountryCallingCode(code as CountryCode)}`,
+  })),
+  ...ALL_COUNTRIES.filter((code) => !FIXED_NAME.has(code))
+    .sort()
+    .map((code) => ({ code, name: code as string, callingCode: `+${getCountryCallingCode(code)}` })),
+];
 
 // Small caret — an inline SVG (not a Unicode "▾") for consistent size/
 // weight across platforms; aria-hidden because the real <select>
