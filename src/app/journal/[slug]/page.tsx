@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { breadcrumbJsonLd } from "@/lib/seo/breadcrumbs";
+import { clampMetaDescription } from "@/lib/seo/description";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import SocialShare from "@/components/SocialShare";
@@ -53,7 +54,7 @@ export async function generateMetadata({
   const post = await contentRepository.getJournalPostBySlug(slug);
   if (post) {
     const title = post.seo.metaTitle ?? `${post.title} — Ordift Studios Stories`;
-    const description = post.seo.metaDescription ?? post.excerpt;
+    const description = post.seo.metaDescription ?? clampMetaDescription(post.excerpt);
     const canonical = post.seo.canonicalUrl ?? `${siteUrl}/journal/${post.slug}`;
     // Previously this openGraph object only set `images` — title,
     // description, url and type were all silently missing (a page's own
@@ -74,7 +75,7 @@ export async function generateMetadata({
   const article = await contentRepository.getPulseArticleBySlug(slug);
   if (article) {
     const title = article.seo.metaTitle ?? `${article.title} — Ordift Studios Stories`;
-    const description = article.seo.metaDescription ?? article.excerpt;
+    const description = article.seo.metaDescription ?? clampMetaDescription(article.excerpt);
     const canonical = article.seo.canonicalUrl ?? `${siteUrl}/journal/${article.slug}`;
     const images = [article.seo.ogImageUrl ?? article.heroMedia.url ?? `${siteUrl}/opengraph-image`];
     return {
