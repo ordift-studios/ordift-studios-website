@@ -12,7 +12,7 @@ import Gallery from "@/components/media/Gallery";
 import { contentRepository } from "@/lib/content";
 import {
   EXPERIENCE_LABEL,
-  STATUS_BADGE_CLASSES,
+  STATUS_BADGE_CLASSES_ON_DARK,
   STATUS_LABEL,
   formatDate,
   formatDateRange,
@@ -168,7 +168,7 @@ export default async function WorkshopDetailPage({
           </h1>
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`inline-block rounded-full px-3 py-1 font-sans text-caption font-semibold uppercase tracking-[0.1em] ${STATUS_BADGE_CLASSES[effectiveStatus]}`}
+              className={`inline-block rounded-full px-3 py-1 font-sans text-caption font-semibold uppercase tracking-[0.1em] ${STATUS_BADGE_CLASSES_ON_DARK[effectiveStatus]}`}
             >
               {STATUS_LABEL[effectiveStatus]}
             </span>

@@ -151,7 +151,7 @@ export default async function AboutPage() {
             <ol style={columns(about.values.length)} className="grid grid-cols-1 sm:grid-cols-2 lg:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))] gap-x-8 gap-y-6 border-t border-ordift-ink/10 pt-6">
               {about.values.map((v, i) => (
                 <li key={v.name}>
-                  <p className="font-serif font-light text-section-heading-desktop text-ordift-ink/20 leading-none mb-2 tabular-nums">{String(i + 1).padStart(2, "0")}</p>
+                  <p className="font-serif font-light text-section-heading-desktop text-ordift-ink/55 leading-none mb-2 tabular-nums" aria-hidden="true">{String(i + 1).padStart(2, "0")}</p>
                   <p className="font-serif font-medium text-card-title lg:text-card-title-desktop text-ordift-ink mb-1.5">{v.name}</p>
                   <p className="font-sans text-body-small lg:text-[0.9375rem] text-ordift-ink-muted">{v.copy}</p>
                 </li>

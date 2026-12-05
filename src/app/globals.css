@@ -13,7 +13,7 @@
   --color-gold: #bfa14a;
   --color-gold-hover: #d8c583;
   --color-gold-pressed: #8e7736;
-  --color-gold-text: #7f6a2c; /* gold for small TEXT on white / off-white: 5.25:1 and 4.82:1 (gold-pressed gave 4.34:1 and 3.98:1, below WCAG AA 4.5:1) */
+  --color-gold-text: #766126; /* gold for small TEXT on white, off-white and the pale gold chip: 6.0:1, 5.5:1 and about 4.9:1 (gold-pressed gave 4.34:1 and 3.98:1, below WCAG AA 4.5:1) */
   --color-ink: #1a1d24; /* text on light, primary */
   --color-ink-muted: #5b5f6b; /* text on light, secondary */
 }
