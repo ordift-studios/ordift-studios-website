@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { altOrFallback } from "@/lib/media/altText";
 import ResponsiveImage from "@/components/media/ResponsiveImage";
 import MediaPlaceholder from "@/components/media/MediaPlaceholder";
 
@@ -36,7 +37,7 @@ export default function GraphicDesignIndexShowcase({ projects }: { projects: Gra
               {project.cover?.url ? (
                 <ResponsiveImage
                   src={project.cover.url}
-                  alt={project.cover.alt}
+                  alt={altOrFallback(project.cover.alt, project.title)}
                   width={project.cover.width}
                   height={project.cover.height}
                   lqip={project.cover.lqip}

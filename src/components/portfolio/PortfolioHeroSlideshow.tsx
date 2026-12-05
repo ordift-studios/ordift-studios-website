@@ -1,4 +1,5 @@
 "use client";
+import { altOrFallback } from "@/lib/media/altText";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
@@ -186,7 +187,7 @@ export default function PortfolioHeroSlideshow({ projects, variant = "portfolio"
           <>
             <Image
               src={project.heroMedia.url!}
-              alt={project.heroMedia.alt}
+              alt={altOrFallback(project.heroMedia.alt, project.title)}
               fill
               priority={i === 0}
               sizes="100vw"
