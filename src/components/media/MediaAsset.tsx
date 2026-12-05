@@ -25,6 +25,10 @@ export type MediaAssetProps = {
   // typography/logo/line-work artwork. Only meaningful for type "image".
   objectFit?: "cover" | "contain";
   quality?: number;
+  // True when this component sits inside a link (a card). A blocked embed then
+  // shows its summary without its own link, because a link inside a link is
+  // invalid HTML and made browsers rebuild the page (React error #418).
+  insideLink?: boolean;
 };
 
 const FALLBACK_ASPECT_RATIO = "16/9";
@@ -56,6 +60,7 @@ export default function MediaAsset({
   autoPlay = false,
   objectFit,
   quality,
+  insideLink = false,
 }: MediaAssetProps) {
   const ratio = aspectRatio ?? FALLBACK_ASPECT_RATIO;
 
@@ -111,7 +116,8 @@ export default function MediaAsset({
     return (
       <div className={`relative overflow-hidden rounded-lg border border-ordift-ink/15 bg-ordift-ink/5 p-6 ${className}`}>
         <p className="font-sans text-body text-ordift-ink">{media.alt}</p>
-        {source ? (
+        {source && insideLink ? <p className="mt-3 font-sans text-body text-ordift-ink-muted">Original on {source}</p> : null}
+        {source && !insideLink ? (
           <a
             href={media.url}
             target="_blank"
