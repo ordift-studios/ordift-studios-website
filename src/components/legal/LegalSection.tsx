@@ -1,7 +1,16 @@
 import type { DefinedTerm, LegalContentNode, LegalSection as LegalSectionType } from "@/lib/legal/types";
 import LinkedText from "./LinkedText";
 
-function ContentNode({ node, definitions }: { node: LegalContentNode; definitions: DefinedTerm[] }) {
+function ContentNode({
+  node,
+  definitions,
+  subheadingTag,
+}: {
+  node: LegalContentNode;
+  definitions: DefinedTerm[];
+  /** One level below the section heading, so heading levels never skip. */
+  subheadingTag: "h3" | "h4";
+}) {
   switch (node.type) {
     case "paragraph":
       return (
@@ -9,8 +18,10 @@ function ContentNode({ node, definitions }: { node: LegalContentNode; definition
           <LinkedText text={node.text} definitions={definitions} />
         </p>
       );
-    case "subheading":
-      return <h4 className="font-sans font-semibold text-body text-ordift-ink mt-2">{node.text}</h4>;
+    case "subheading": {
+      const SubTag = subheadingTag;
+      return <SubTag className="font-sans font-semibold text-body text-ordift-ink mt-2">{node.text}</SubTag>;
+    }
     case "list": {
       const Tag = node.ordered ? "ol" : "ul";
       return (
@@ -89,7 +100,7 @@ export default function LegalSection({ section, definitions }: { section: LegalS
         {section.heading}
       </HeadingTag>
       {section.content.map((node, i) => (
-        <ContentNode key={i} node={node} definitions={linkableDefinitions} />
+        <ContentNode key={i} node={node} definitions={linkableDefinitions} subheadingTag={section.level === 1 ? "h3" : "h4"} />
       ))}
     </section>
   );
