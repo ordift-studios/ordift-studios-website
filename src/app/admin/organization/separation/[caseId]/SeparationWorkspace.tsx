@@ -428,7 +428,7 @@ export function SeparationWorkspace({
         <h2 className="font-serif font-medium text-body text-ordift-ink">Offboarding Stage (OS-HR-GH-006 4.1)</h2>
         <OffboardingStageTracker separationCaseId={separationCase.id} currentStage={separationCase.offboardingStage} />
         <p className="font-sans text-caption text-ordift-ink-muted">
-          <Link href={`/admin/organization/separation/${separationCase.id}/final-settlement`} className="text-ordift-gold-pressed underline underline-offset-4">
+          <Link href={`/admin/organization/separation/${separationCase.id}/final-settlement`} className="text-ordift-gold-text underline underline-offset-4">
             Open Final Settlement →
           </Link>
         </p>

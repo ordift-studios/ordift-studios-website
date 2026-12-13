@@ -4,7 +4,7 @@ export default function TestimonialCard({ testimonial }: { testimonial: Testimon
   return (
     <div className="rounded-xl border border-black/10 bg-white p-5 sm:p-6">
       {testimonial.isPlaceholder && (
-        <p className="font-sans text-caption font-semibold uppercase tracking-[0.1em] text-ordift-gold-pressed mb-3">
+        <p className="font-sans text-caption font-semibold uppercase tracking-[0.1em] text-ordift-gold-text mb-3">
           Placeholder — not a real testimonial
         </p>
       )}

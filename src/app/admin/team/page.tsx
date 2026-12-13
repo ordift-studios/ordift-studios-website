@@ -36,7 +36,7 @@ export default async function AdminTeamPage() {
   return (
     <div>
       <div className="mb-8">
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Admin</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Admin</p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">
           Meet the Team
         </h1>
@@ -78,7 +78,7 @@ export default async function AdminTeamPage() {
                     {entry.visible ? "Visible" : "Hidden"}
                   </span>
                   {entry.isCollaborator && (
-                    <span className="font-sans text-caption uppercase tracking-[0.1em] px-2 py-0.5 rounded-full bg-ordift-gold/15 text-ordift-gold-pressed">
+                    <span className="font-sans text-caption uppercase tracking-[0.1em] px-2 py-0.5 rounded-full bg-ordift-gold/15 text-ordift-gold-text">
                       Collaborator
                     </span>
                   )}
@@ -91,7 +91,7 @@ export default async function AdminTeamPage() {
                 <div className="flex items-center gap-2 mt-3 flex-wrap">
                   <Link
                     href={`/admin/team/${entry.id}/profile`}
-                    className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4"
+                    className="font-sans text-caption text-ordift-gold-text underline underline-offset-4"
                   >
                     Edit Public Profile
                   </Link>

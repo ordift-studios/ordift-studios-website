@@ -97,7 +97,7 @@ export default async function WorkforceOverviewPage() {
   return (
     <div>
       <div className="mb-8">
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Admin · People</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Admin · People</p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">Workforce Overview</h1>
         <p className="font-sans text-body-small text-ordift-ink-muted mt-2 max-w-2xl">
           Every figure on this page is a real, live count from Production — zero is a normal, honestly reported value, not a placeholder.
@@ -134,7 +134,7 @@ export default async function WorkforceOverviewPage() {
           <ul className="divide-y divide-black/5">
             {roster.map((person) => (
               <li key={person.profileId} className="py-2">
-                <Link href={`/admin/organization/people/${person.profileId}`} className="font-sans text-body-small text-ordift-ink hover:text-ordift-gold-pressed">
+                <Link href={`/admin/organization/people/${person.profileId}`} className="font-sans text-body-small text-ordift-ink hover:text-ordift-gold-text">
                   {person.fullName ?? "(no name on record)"}
                 </Link>
               </li>

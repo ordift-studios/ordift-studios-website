@@ -103,7 +103,7 @@ export default async function AboutPage() {
         <div className="flex-1 flex items-center py-12 sm:py-16 lg:py-10">
           <div className="max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
             <div className="lg:col-span-5">
-              <h1 id="story-heading" className="font-sans font-semibold uppercase tracking-[0.25em] text-eyebrow lg:text-eyebrow-desktop text-ordift-gold-pressed mb-5">
+              <h1 id="story-heading" className="font-sans font-semibold uppercase tracking-[0.25em] text-eyebrow lg:text-eyebrow-desktop text-ordift-gold-text mb-5">
                 {about.storyEyebrow}
               </h1>
               <p className="font-serif font-medium text-page-title sm:text-page-title-tablet lg:text-[2.75rem] xl:text-[3.25rem] text-ordift-ink leading-[1.12] text-balance">
@@ -123,7 +123,7 @@ export default async function AboutPage() {
       <section id="who-mission-vision" className="bg-white flex flex-col lg:min-h-svh">
         <div className="px-4 sm:px-8 py-12 sm:py-14 lg:py-12">
           <div className="max-w-3xl mx-auto text-center">
-            <h2 id="who-we-are" tabIndex={-1} className={`${TARGET} font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-4`}>
+            <h2 id="who-we-are" tabIndex={-1} className={`${TARGET} font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-4`}>
               {home.whoWeAreEyebrow}
             </h2>
             <p className="font-serif font-medium text-card-title sm:text-card-title-desktop lg:text-section-heading-desktop text-ordift-ink leading-snug">
@@ -142,7 +142,7 @@ export default async function AboutPage() {
       <section id="values-process" className="bg-ordift-offwhite px-4 sm:px-8 py-14 sm:py-16 lg:py-12 flex lg:min-h-svh lg:items-center">
         <div className="max-w-6xl w-full mx-auto space-y-14 lg:space-y-14">
           <div>
-            <h2 id="values" tabIndex={-1} className={`${TARGET} font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2`}>
+            <h2 id="values" tabIndex={-1} className={`${TARGET} font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2`}>
               Our Values
             </h2>
             <p className="font-serif font-medium text-section-heading sm:text-section-heading-tablet lg:text-section-heading-desktop text-ordift-ink mb-7 lg:mb-8">
@@ -151,7 +151,7 @@ export default async function AboutPage() {
             <ol style={columns(about.values.length)} className="grid grid-cols-1 sm:grid-cols-2 lg:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))] gap-x-8 gap-y-6 border-t border-ordift-ink/10 pt-6">
               {about.values.map((v, i) => (
                 <li key={v.name}>
-                  <p className="font-serif font-light text-section-heading-desktop text-ordift-ink/20 leading-none mb-2 tabular-nums">{String(i + 1).padStart(2, "0")}</p>
+                  <p className="font-serif font-light text-section-heading-desktop text-ordift-ink/55 leading-none mb-2 tabular-nums" aria-hidden="true">{String(i + 1).padStart(2, "0")}</p>
                   <p className="font-serif font-medium text-card-title lg:text-card-title-desktop text-ordift-ink mb-1.5">{v.name}</p>
                   <p className="font-sans text-body-small lg:text-[0.9375rem] text-ordift-ink-muted">{v.copy}</p>
                 </li>
@@ -160,7 +160,7 @@ export default async function AboutPage() {
           </div>
 
           <div>
-            <h2 id="process" tabIndex={-1} className={`${TARGET} font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2`}>
+            <h2 id="process" tabIndex={-1} className={`${TARGET} font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2`}>
               Our Process
             </h2>
             <p className="font-serif font-medium text-section-heading sm:text-section-heading-tablet lg:text-section-heading-desktop text-ordift-ink mb-7 lg:mb-8">
@@ -169,7 +169,7 @@ export default async function AboutPage() {
             <ol style={columns(home.process.length)} className="grid grid-cols-1 sm:grid-cols-2 lg:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))] gap-x-8 gap-y-6 border-t border-ordift-ink/10 pt-6">
               {home.process.map((p, i) => (
                 <li key={p.step}>
-                  <p className="font-sans text-caption text-ordift-gold-pressed mb-2 tabular-nums">{String(i + 1).padStart(2, "0")}</p>
+                  <p className="font-sans text-caption text-ordift-gold-text mb-2 tabular-nums">{String(i + 1).padStart(2, "0")}</p>
                   <p className="font-serif font-medium text-card-title lg:text-card-title-desktop text-ordift-ink mb-1.5">{p.step}</p>
                   <p className="font-sans text-body-small lg:text-[0.9375rem] text-ordift-ink-muted">{p.copy}</p>
                 </li>

@@ -15,7 +15,7 @@ export function InstructorMaterialsList({ materials }: { materials: MaterialRow[
       {materials.map((m) => (
         <li key={m.id} className="font-sans text-body-small text-ordift-ink">
           {m.externalUrl ? (
-            <a href={m.externalUrl} target="_blank" rel="noopener noreferrer" className="text-ordift-gold-pressed underline underline-offset-4">{m.title}</a>
+            <a href={m.externalUrl} target="_blank" rel="noopener noreferrer" className="text-ordift-gold-text underline underline-offset-4">{m.title}</a>
           ) : (
             m.title
           )}
@@ -64,7 +64,7 @@ export function InstructorBriefsBlock({ workshopId, briefs }: { workshopId: stri
         <ul className="space-y-1">
           {briefs.map((b) => (
             <li key={b.id}>
-              <Link href={`/portal/instructor/workshops/${workshopId}/briefs/${b.id}`} className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4">
+              <Link href={`/portal/instructor/workshops/${workshopId}/briefs/${b.id}`} className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4">
                 {b.title}
               </Link>
               {b.dueAt && <span className="font-sans text-caption text-ordift-ink-muted"> · Due {new Date(b.dueAt).toLocaleDateString("en-GB")}</span>}
@@ -73,7 +73,7 @@ export function InstructorBriefsBlock({ workshopId, briefs }: { workshopId: stri
         </ul>
       )}
       <details>
-        <summary className="font-sans text-caption text-ordift-gold-pressed cursor-pointer">+ New brief</summary>
+        <summary className="font-sans text-caption text-ordift-gold-text cursor-pointer">+ New brief</summary>
         <form action={formAction} className="space-y-2 mt-2">
           <input type="hidden" name="workshopId" value={workshopId} />
           <input name="title" required placeholder="Brief title" className="w-full rounded-lg border border-black/15 px-2 py-1 font-sans text-caption" />

@@ -21,7 +21,7 @@ function formatDateTime(iso: string): string {
 function statusBadgeClass(status: ProjectRequestStatus): string {
   switch (status) {
     case "approved":
-      return "bg-ordift-gold/20 text-ordift-gold-pressed";
+      return "bg-ordift-gold/20 text-ordift-gold-text";
     case "rejected":
       return "bg-red-100 text-red-700";
     case "completed":

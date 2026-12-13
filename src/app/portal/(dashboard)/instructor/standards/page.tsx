@@ -33,7 +33,7 @@ export default async function InstructorStandardsPage() {
     <div className="space-y-6 max-w-3xl">
       <p><Link href="/portal/instructor" className="inline-block py-2 font-sans text-body-small underline underline-offset-4">← Back to your instructor dashboard</Link></p>
       <div>
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Instructor</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Instructor</p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">{v.title} (Version {v.versionLabel})</h1>
       </div>
 

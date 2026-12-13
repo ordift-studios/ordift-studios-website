@@ -67,7 +67,7 @@ export default async function JobPermissionPage({ params }: { params: Promise<{ 
   return (
     <div className="space-y-8 max-w-6xl">
       <div>
-        <Link href="/admin/enquiries/quick-price/portfolio?mode=jobs" className="font-sans text-body-small text-ordift-gold-pressed underline">← Quick Portfolio Picker</Link>
+        <Link href="/admin/enquiries/quick-price/portfolio?mode=jobs" className="font-sans text-body-small text-ordift-gold-text underline">← Quick Portfolio Picker</Link>
         <h1 className="mt-3 font-serif font-medium text-section-heading text-ordift-ink">{job.title}</h1>
         <p className="font-sans text-body-small text-ordift-ink-muted">{job.service ? `${job.service.replace(/_/g, " ")} · ` : ""}{job.date ?? "date not recorded"} · {job.imageCount} image{job.imageCount === 1 ? "" : "s"}</p>
         <p className="mt-2 rounded-lg bg-amber-50 p-3 font-sans text-caption text-amber-900">A photograph can be published or shared for a use only when <strong>both</strong> the rights holder&apos;s marketing permission <strong>and</strong> Ordift&apos;s internal approval cover that use, and both are re-checked at the moment of use. Delivery to the client is never affected by anything on this page.</p>

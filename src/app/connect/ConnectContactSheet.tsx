@@ -7,7 +7,7 @@ const MAIN_BUTTON = "flex min-h-14 w-full items-center justify-between rounded-l
 const OPTION = "mt-2 flex min-h-14 items-center gap-3.5 rounded-lg border border-ordift-ink/15 bg-white px-4 font-sans text-[0.9375rem] font-medium text-ordift-ink no-underline";
 // Keeps the page behind the sheet from scrolling while it is open.
 const lockScroll = (on: boolean) => { document.documentElement.style.overflow = on ? "hidden" : ""; };
-const ICON = "h-5 w-5 flex-none text-ordift-gold-pressed";
+const ICON = "h-5 w-5 flex-none text-ordift-gold-text";
 
 // "Contact Us": a button that opens a bottom sheet with the contact options. It dismisses with the close button, a tap outside it, or the Esc key (native dialog behaviour).
 // WhatsApp, each telephone number and email are ordinary links; the visitor chooses Qatar or Ghana explicitly, nothing is selected for them.

@@ -106,7 +106,7 @@ export default async function QuotationDetailPage({ params }: { params: Promise<
 
       {quotation.enquiryId ? (
         <p className="font-sans text-caption text-ordift-ink-muted mb-4">
-          For enquiry <Link href={`/admin/enquiries/${quotation.enquiryId}`} className="text-ordift-gold-pressed underline underline-offset-4">{quotation.enquiryReference ?? "view"}</Link>. The amount due is established from the enquiry page once this quotation is accepted.
+          For enquiry <Link href={`/admin/enquiries/${quotation.enquiryId}`} className="text-ordift-gold-text underline underline-offset-4">{quotation.enquiryReference ?? "view"}</Link>. The amount due is established from the enquiry page once this quotation is accepted.
         </p>
       ) : null}
 
@@ -219,7 +219,7 @@ export default async function QuotationDetailPage({ params }: { params: Promise<
                 <td className="px-4 py-2 font-sans text-body-small text-ordift-ink">
                   {item.serviceItem}
                   {item.sourceType !== "manual" && (
-                    <span className="ml-2 px-1.5 py-0.5 rounded-full font-sans text-[0.65rem] bg-ordift-gold/20 text-ordift-gold-pressed">
+                    <span className="ml-2 px-1.5 py-0.5 rounded-full font-sans text-[0.65rem] bg-ordift-gold/20 text-ordift-gold-text">
                       {item.sourceType === "pricing" ? "Pricing" : "Pricing (adjusted)"}
                     </span>
                   )}

@@ -663,7 +663,7 @@ function UserDetail({
             type="submit"
             disabled={grantPending}
             aria-busy={grantPending}
-            className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4 disabled:opacity-60"
+            className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4 disabled:opacity-60"
           >
             {grantPending ? "Granting…" : "Grant"}
           </button>
@@ -690,7 +690,7 @@ function UserDetail({
             type="submit"
             disabled={tempPasswordPending}
             aria-busy={tempPasswordPending}
-            className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4 disabled:opacity-60"
+            className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4 disabled:opacity-60"
           >
             {tempPasswordPending ? "Setting…" : "Set Temporary Password"}
           </button>
@@ -738,7 +738,7 @@ function UserDetail({
                   }
                 }}
                 disabled={pending}
-                className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4 disabled:opacity-50"
+                className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4 disabled:opacity-50"
               >
                 Save
               </button>
@@ -822,7 +822,7 @@ function UserDetail({
               type="button"
               onClick={saveClassification}
               disabled={pending || !classificationId}
-              className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4 disabled:opacity-50"
+              className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4 disabled:opacity-50"
             >
               {user.classificationId ? "Reclassify" : "Assign"}
             </button>
@@ -897,7 +897,7 @@ function UserDetail({
               type="button"
               onClick={savePosition}
               disabled={pending}
-              className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4 disabled:opacity-50"
+              className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4 disabled:opacity-50"
             >
               Save
             </button>
@@ -1033,7 +1033,7 @@ function UserDetail({
                 onClick={startOnboarding}
                 disabled={pending || !selectedRequisitionId}
                 aria-busy={pending}
-                className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4 disabled:opacity-50"
+                className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4 disabled:opacity-50"
               >
                 {pending ? "Starting…" : copy.startLabel}
               </button>
@@ -1043,7 +1043,7 @@ function UserDetail({
                 type="button"
                 onClick={completeOnboarding}
                 disabled={pending}
-                className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4 disabled:opacity-50"
+                className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4 disabled:opacity-50"
               >
                 Mark Onboarding Complete
               </button>
@@ -1052,7 +1052,7 @@ function UserDetail({
               <Link
                 href={`/admin/organization/onboarding/${user.onboardingId}`}
                 onClick={(e) => e.stopPropagation()}
-                className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4"
+                className="font-sans text-caption text-ordift-gold-text underline underline-offset-4"
               >
                 Open Onboarding Workspace →
               </Link>
@@ -1114,7 +1114,7 @@ function UserDetail({
             type="button"
             onClick={saveCollaboratorDetails}
             disabled={pending}
-            className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4 disabled:opacity-50"
+            className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4 disabled:opacity-50"
           >
             Save
           </button>
@@ -1133,7 +1133,7 @@ function UserDetail({
             Assigned Projects
           </h3>
           {assignments === null && (
-            <button type="button" onClick={loadAssignments} className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">
+            <button type="button" onClick={loadAssignments} className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">
               Load
             </button>
           )}
@@ -1236,7 +1236,7 @@ function UserDetail({
             Access-Change History
           </h3>
           {history === null && (
-            <button type="button" onClick={loadHistory} className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">
+            <button type="button" onClick={loadHistory} className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">
               Load
             </button>
           )}
@@ -1485,7 +1485,7 @@ function InvitePanel({
         Sends a real Supabase Auth invite email — the person sets their own password. Never grants Client access.
       </p>
       {prefill?.sourceApplicationId && (
-        <p className="font-sans text-caption text-ordift-gold-pressed bg-ordift-gold/10 rounded-md px-3 py-2">
+        <p className="font-sans text-caption text-ordift-gold-text bg-ordift-gold/10 rounded-md px-3 py-2">
           Name and email pre-filled from their recruitment application. Choose role, classification, engagement type,
           and title below — nothing employment-related is inferred automatically.
         </p>
@@ -1800,7 +1800,7 @@ export default function UsersManager({
                 <Link
                   href={`/admin/organization/people/${u.id}`}
                   onClick={(e) => e.stopPropagation()}
-                  className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4"
+                  className="font-sans text-caption text-ordift-gold-text underline underline-offset-4"
                 >
                   Full Profile →
                 </Link>
@@ -1824,7 +1824,7 @@ export default function UsersManager({
                     .join(" · ")}
                 </span>
               )}
-              <span className="ml-auto font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">
+              <span className="ml-auto font-sans text-caption text-ordift-gold-text underline underline-offset-4">
                 {expandedId === u.id ? "Close" : "Manage"}
               </span>
             </button>

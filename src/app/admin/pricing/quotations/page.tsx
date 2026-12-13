@@ -34,7 +34,7 @@ export default async function ClientQuotationsPage() {
     <div>
       <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Admin · Pricing</p>
+          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Admin · Pricing</p>
           <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">Client Quotations</h1>
           <p className="font-sans text-body-small text-ordift-ink-muted mt-2 max-w-2xl">
             Formal, versioned quotations for registered Clients and offline prospects. Selling-side only — provider
@@ -65,7 +65,7 @@ export default async function ClientQuotationsPage() {
               {quotations.map((q) => (
                 <tr key={q.id} className="border-b border-black/5 last:border-0 hover:bg-ordift-offwhite">
                   <td className="px-4 py-2">
-                    <Link href={`/admin/pricing/quotations/${q.id}`} className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4">
+                    <Link href={`/admin/pricing/quotations/${q.id}`} className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4">
                       {q.quotationReference}
                     </Link>
                   </td>
@@ -79,11 +79,11 @@ export default async function ClientQuotationsPage() {
                   <td className="px-4 py-2 font-sans text-body-small text-ordift-ink-muted">{q.validUntil ?? "—"}</td>
                   <td className="px-4 py-2 whitespace-nowrap">
                     {q.status === "draft" && (
-                      <Link href={`/admin/pricing/quotations/${q.id}/edit`} className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4 mr-3">
+                      <Link href={`/admin/pricing/quotations/${q.id}/edit`} className="font-sans text-caption text-ordift-gold-text underline underline-offset-4 mr-3">
                         Edit
                       </Link>
                     )}
-                    <Link href={`/admin/pricing/quotations/${q.id}/pdf`} target="_blank" className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">
+                    <Link href={`/admin/pricing/quotations/${q.id}/pdf`} target="_blank" className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">
                       PDF
                     </Link>
                   </td>

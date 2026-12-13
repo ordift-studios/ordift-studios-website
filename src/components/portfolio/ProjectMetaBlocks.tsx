@@ -34,7 +34,7 @@ export function DeliverablesBlock({ project }: { project: PortfolioProject }) {
       <ul className="flex flex-col gap-2">
         {project.deliverables.map((item, i) => (
           <li key={i} className="font-sans text-body-small text-ordift-ink flex gap-2">
-            <span className="text-ordift-gold-pressed">—</span>
+            <span className="text-ordift-gold-text">—</span>
             <span>{item}</span>
           </li>
         ))}
@@ -80,7 +80,7 @@ export function AwardsPublicationsBlock({ project }: { project: PortfolioProject
                     href={p.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4"
+                    className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4"
                   >
                     {p.name}
                   </a>
@@ -108,7 +108,7 @@ export function DownloadsBlock({ project }: { project: PortfolioProject }) {
           <li key={asset.id}>
             <a
               href={asset.url}
-              className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4"
+              className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4"
             >
               {asset.label} ({asset.fileType})
             </a>

@@ -36,7 +36,7 @@ const departments = [
 export default function ComponentShowcasePage() {
   return (
     <main>
-      <div className="bg-ordift-offwhite border-b border-black/10 px-4 sm:px-8 py-3 text-xs uppercase tracking-[0.2em] text-ordift-gold-pressed">
+      <div className="bg-ordift-offwhite border-b border-black/10 px-4 sm:px-8 py-3 text-xs uppercase tracking-[0.2em] text-ordift-gold-text">
         Component showcase — internal review, not part of the public site.
         Logo crops are provisional (Plan Part B) — real components,
         placeholder identity assets.
@@ -70,7 +70,7 @@ export default function ComponentShowcasePage() {
 
       <section className="bg-white px-4 sm:px-8 py-14 sm:py-20">
         <div className="max-w-6xl mx-auto">
-          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-3">
+          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-3">
             Departments
           </p>
           <h2 className="font-serif font-medium text-section-heading sm:text-section-heading-tablet lg:text-section-heading-desktop text-ordift-ink mb-8 sm:mb-10">

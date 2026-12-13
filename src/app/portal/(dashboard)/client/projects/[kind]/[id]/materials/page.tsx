@@ -33,11 +33,11 @@ export default async function MaterialsTabPage({ params }: { params: Promise<{ k
                 {m.description && <p className="font-sans text-caption text-ordift-ink-muted mt-0.5">{m.description}</p>}
               </div>
               {m.externalUrl ? (
-                <a href={m.externalUrl} target="_blank" rel="noopener noreferrer" className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4 whitespace-nowrap">
+                <a href={m.externalUrl} target="_blank" rel="noopener noreferrer" className="font-sans text-caption text-ordift-gold-text underline underline-offset-4 whitespace-nowrap">
                   Open →
                 </a>
               ) : (
-                <a href={`/api/workshop-materials/${m.id}/download`} className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4 whitespace-nowrap">
+                <a href={`/api/workshop-materials/${m.id}/download`} className="font-sans text-caption text-ordift-gold-text underline underline-offset-4 whitespace-nowrap">
                   Download →
                 </a>
               )}

@@ -139,7 +139,7 @@ export default function ClassificationManager({ classifications }: { classificat
                   <button
                     type="button"
                     onClick={() => beginEdit(c)}
-                    className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4"
+                    className="font-sans text-caption text-ordift-gold-text underline underline-offset-4"
                   >
                     Edit
                   </button>
@@ -147,7 +147,7 @@ export default function ClassificationManager({ classifications }: { classificat
                     type="button"
                     onClick={() => toggleActive(c)}
                     disabled={pending}
-                    className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4 disabled:opacity-50"
+                    className="font-sans text-caption text-ordift-gold-text underline underline-offset-4 disabled:opacity-50"
                   >
                     {c.active ? "Disable" : "Enable"}
                   </button>

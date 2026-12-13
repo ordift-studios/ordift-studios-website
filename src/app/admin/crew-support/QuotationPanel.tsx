@@ -53,7 +53,7 @@ export default function QuotationPanel({
         <h2 id="quotation-heading" className="font-serif font-medium text-body text-ordift-ink">Quotation</h2>
         <p className="font-sans text-caption text-ordift-ink-muted">
           Client selling price only — crew pay and costs live in Payables and never appear here. Linked enquiry:{" "}
-          <Link href={`/admin/enquiries/${enquiry.id}`} className="text-ordift-gold-pressed underline underline-offset-4">CRM stage “{enquiry.crmStage.replace(/_/g, " ")}”</Link>
+          <Link href={`/admin/enquiries/${enquiry.id}`} className="text-ordift-gold-text underline underline-offset-4">CRM stage “{enquiry.crmStage.replace(/_/g, " ")}”</Link>
           {" · "}amount due {enquiry.amountDue != null ? `USD ${Number(enquiry.amountDue).toFixed(2)}` : "not set yet (set automatically when the quotation is accepted)"}.
         </p>
       </div>
@@ -121,7 +121,7 @@ function QuotationBody({ q, requestId, requestStatus, currencies, enquiry }: { q
 
           {q.status === "sent" && (
             <div className="space-y-3 border-t border-black/5 pt-3">
-              <p className="font-sans text-caption text-ordift-ink-muted">Issued {q.issuedAt?.slice(0, 10)}. The client can accept in their portal (preferred). <Link href={`/admin/pricing/quotations/${q.id}/pdf`} className="text-ordift-gold-pressed underline underline-offset-4">Open printable quotation</Link></p>
+              <p className="font-sans text-caption text-ordift-ink-muted">Issued {q.issuedAt?.slice(0, 10)}. The client can accept in their portal (preferred). <Link href={`/admin/pricing/quotations/${q.id}/pdf`} className="text-ordift-gold-text underline underline-offset-4">Open printable quotation</Link></p>
               {(requestStatus === "quoted" || q.isVariation) && (
                 <ActionForm action={reviseQuotationAction} className="flex items-center gap-3"><input type="hidden" name="quotationId" value={q.id} /><input type="hidden" name="requestId" value={requestId} /><ConfirmSubmitButton confirmMessage="Create a new version of this quotation? The issued version stays on record as superseded and the client can't accept it until you issue the new one." pendingLabel="Creating…" className={btn2}>Revise quotation (new version)</ConfirmSubmitButton></ActionForm>
               )}

@@ -48,7 +48,7 @@ function DocLink({ d, label }: { d: DocRef | null; label: string }) {
   return (
     <li className="font-sans text-caption text-ordift-ink-muted">
       {label}: {d.filename ?? d.id} <span className="font-mono">SHA-256 {d.sha256 ? `${d.sha256.slice(0, 12)}…` : "not recorded"}</span>{" "}
-      <form action={viewEntityDocumentAction} target="_blank" className="inline"><input type="hidden" name="documentId" value={d.id} /><button type="submit" className="font-semibold text-ordift-gold-pressed underline underline-offset-4">View →</button></form>
+      <form action={viewEntityDocumentAction} target="_blank" className="inline"><input type="hidden" name="documentId" value={d.id} /><button type="submit" className="font-semibold text-ordift-gold-text underline underline-offset-4">View →</button></form>
     </li>
   );
 }
@@ -75,7 +75,7 @@ const SETTLEMENT_STYLE: Record<string, string> = { unpaid: "bg-slate-100 text-sl
 function Separation({ e }: { e: EquipmentView }) {
   const p = e.position, c = e.currency, financed = p.arrangement === "financed";
   const cell = "rounded-lg border border-black/10 p-3 space-y-1";
-  const h = "font-sans text-caption font-semibold uppercase tracking-wide text-ordift-gold-pressed";
+  const h = "font-sans text-caption font-semibold uppercase tracking-wide text-ordift-gold-text";
   const t = "font-sans text-body-small text-ordift-ink";
   const owesSupplier = p.arrangement === "supplier_credit" || p.arrangement === "deposit_and_balance" || p.arrangement === "unpaid";
   return (
@@ -186,7 +186,7 @@ function PaymentsSection({ e, entityId, financialDocs }: { e: EquipmentView; ent
       <p className="font-sans text-caption font-semibold text-ordift-ink">
         How is it paid? {e.arrangementLabel}{e.supplierTerms ? ` — supplier's terms: ${e.supplierTerms}` : ""}{e.position.balanceDueOn ? ` · balance due ${e.position.balanceDueOn}` : ""}
       </p>
-      <details><summary className="cursor-pointer font-sans text-caption font-semibold text-ordift-gold-pressed">{e.position.arrangement === "to_confirm" ? "Set how it is paid" : "Change how it is paid"}</summary><ChangeTermsForm entityId={entityId} acquisitionId={e.id} /></details>
+      <details><summary className="cursor-pointer font-sans text-caption font-semibold text-ordift-gold-text">{e.position.arrangement === "to_confirm" ? "Set how it is paid" : "Change how it is paid"}</summary><ChangeTermsForm entityId={entityId} acquisitionId={e.id} /></details>
       {e.payments.length === 0 ? <p className="font-sans text-caption text-ordift-ink-muted">No payment is recorded for this purchase. Nothing is assumed to be paid.</p> : (
         <div className="overflow-x-auto"><table className="w-full text-left font-sans text-caption">
           <thead><tr className="text-ordift-ink-muted"><th className="py-1 pr-2">Date</th><th className="pr-2">Kind</th><th className="pr-2">Method</th><th className="pr-2">Amount</th><th className="pr-2">Status</th><th>Evidence</th></tr></thead>
@@ -202,7 +202,7 @@ function PaymentsSection({ e, entityId, financialDocs }: { e: EquipmentView; ent
         </table></div>
       )}
       {recorded.length > 0 || e.position.arrangement !== "unpaid" ? (
-        <details><summary className="cursor-pointer font-sans text-caption font-semibold text-ordift-gold-pressed">Record a payment</summary>
+        <details><summary className="cursor-pointer font-sans text-caption font-semibold text-ordift-gold-text">Record a payment</summary>
           <PaymentForm entityId={entityId} acquisitionId={e.id} docs={financialDocs} defaultKind={e.position.arrangement === "paid_in_full" ? "full" : recorded.length === 0 ? "deposit" : "balance"} /></details>
       ) : <p className="font-sans text-caption text-ordift-ink-muted">The arrangement is “not yet paid”: change it before recording a payment.</p>}
     </div>
@@ -232,7 +232,7 @@ function AssetLinkRow({ e, entityId, assets }: { e: EquipmentView; entityId: str
       <details><summary className="cursor-pointer font-sans text-caption font-semibold text-red-700 underline underline-offset-4">Unlink from this asset (with a written reason)</summary><UnlinkForm entityId={entityId} acquisitionId={e.id} /></details></div>);
   return (
     <div><p className="font-sans text-caption text-ordift-ink-muted">Registered asset: not linked. {candidates.length === 0 ? "Record the asset's legal owner below first (the asset must already be in Assets & Equipment)." : ""}</p>
-      {candidates.length > 0 ? <details><summary className="cursor-pointer font-sans text-caption font-semibold text-ordift-gold-pressed">Link to an existing registered asset</summary><LinkForm entityId={entityId} acquisitionId={e.id} candidates={candidates} /></details> : null}</div>
+      {candidates.length > 0 ? <details><summary className="cursor-pointer font-sans text-caption font-semibold text-ordift-gold-text">Link to an existing registered asset</summary><LinkForm entityId={entityId} acquisitionId={e.id} candidates={candidates} /></details> : null}</div>
   );
 }
 function OwnershipForm({ entityId, asset, docs }: { entityId: string; asset: AssetRow; docs: DocRef[] }) {
@@ -312,8 +312,8 @@ function AssetsSection({ entityId, assets, docs }: { entityId: string; assets: A
                 </>) : null}
               </div>
             ) : (<>
-              <details><summary className="cursor-pointer font-semibold text-ordift-gold-pressed">Record the legal owner (a legal entity)</summary><OwnershipForm entityId={entityId} asset={a} docs={docs} /></details>
-              <details><summary className="cursor-pointer font-semibold text-ordift-gold-pressed">Record the Founder as declared personal owner</summary><FounderOwnershipForm entityId={entityId} asset={a} docs={docs} /></details></>)}
+              <details><summary className="cursor-pointer font-semibold text-ordift-gold-text">Record the legal owner (a legal entity)</summary><OwnershipForm entityId={entityId} asset={a} docs={docs} /></details>
+              <details><summary className="cursor-pointer font-semibold text-ordift-gold-text">Record the Founder as declared personal owner</summary><FounderOwnershipForm entityId={entityId} asset={a} docs={docs} /></details></>)}
           </li>))}</ul>
       )}
     </section>
@@ -384,13 +384,13 @@ function StatementSection({ e, entityId, docs }: { e: EquipmentView; entityId: s
         <div key={i.id} className="space-y-1">
           <p className="font-sans text-caption text-ordift-ink">Instalment {i.sequence} — {money(i.amount, e.currency)}, reported paid {i.paidOn}</p>
           {i.statement ? (<><StatementCheckView c={i.statement} docs={docs} /><details><summary className="cursor-pointer font-sans text-caption font-semibold text-red-700 underline underline-offset-4">Remove the statement link (correction)</summary><UnlinkStatementForm entityId={entityId} kind="instalment" targetId={i.id} /></details></>)
-            : <details><summary className="cursor-pointer font-sans text-caption font-semibold text-ordift-gold-pressed">Link a company statement as evidence</summary><StatementLinkForm entityId={entityId} kind="instalment" targetId={i.id} docs={docs} currency={e.currency} /></details>}
+            : <details><summary className="cursor-pointer font-sans text-caption font-semibold text-ordift-gold-text">Link a company statement as evidence</summary><StatementLinkForm entityId={entityId} kind="instalment" targetId={i.id} docs={docs} currency={e.currency} /></details>}
         </div>))}
       {showFunding ? (
         <div className="space-y-1">
           <p className="font-sans text-caption text-ordift-ink">Funding source — {e.fundingLabel}</p>
           {e.fundingStatement ? (<><StatementCheckView c={e.fundingStatement} docs={docs} /><details><summary className="cursor-pointer font-sans text-caption font-semibold text-red-700 underline underline-offset-4">Remove the statement link (correction)</summary><UnlinkStatementForm entityId={entityId} kind="funding" targetId={e.id} /></details></>)
-            : <details><summary className="cursor-pointer font-sans text-caption font-semibold text-ordift-gold-pressed">Link a company statement as evidence of who paid</summary><StatementLinkForm entityId={entityId} kind="funding" targetId={e.id} docs={docs} currency={e.currency} /></details>}
+            : <details><summary className="cursor-pointer font-sans text-caption font-semibold text-ordift-gold-text">Link a company statement as evidence of who paid</summary><StatementLinkForm entityId={entityId} kind="funding" targetId={e.id} docs={docs} currency={e.currency} /></details>}
         </div>) : null}
     </div>
   );
@@ -471,7 +471,7 @@ function Card({ e, entityId, financialDocs, assets }: { e: EquipmentView; entity
               </tr>))}</tbody>
           </table></div>
           {f.instalments.filter((i) => i.state === "pending").slice(0, 1).map((i) => (
-            <details key={i.id}><summary className="cursor-pointer font-sans text-caption font-semibold text-ordift-gold-pressed">Record instalment {i.sequence} as reported paid</summary><MarkPaidForm entityId={entityId} instalment={i} docs={financialDocs} /></details>
+            <details key={i.id}><summary className="cursor-pointer font-sans text-caption font-semibold text-ordift-gold-text">Record instalment {i.sequence} as reported paid</summary><MarkPaidForm entityId={entityId} instalment={i} docs={financialDocs} /></details>
           ))}
         </div>
       ) : <PaymentsSection e={e} entityId={entityId} financialDocs={financialDocs} />}

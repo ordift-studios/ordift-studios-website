@@ -87,7 +87,7 @@ export default function LoginForm({
           </label>
           <Link
             href="/portal/forgot-password"
-            className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4"
+            className="font-sans text-caption text-ordift-gold-text underline underline-offset-4"
           >
             Forgot password?
           </Link>
@@ -124,7 +124,7 @@ export default function LoginForm({
 
       <p className="font-sans text-body-small text-ordift-ink-muted text-center">
         New here?{" "}
-        <Link href={next ? `/portal/signup?next=${encodeURIComponent(next)}` : "/portal/signup"} className="text-ordift-gold-pressed underline underline-offset-4">
+        <Link href={next ? `/portal/signup?next=${encodeURIComponent(next)}` : "/portal/signup"} className="text-ordift-gold-text underline underline-offset-4">
           Create an account
         </Link>
       </p>

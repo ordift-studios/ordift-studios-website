@@ -30,7 +30,7 @@ export default function DepartmentCard({
       <p className="font-sans text-body-small text-ordift-ink-muted mb-3">
         {description}
       </p>
-      <span className="font-sans text-body-small text-ordift-gold-pressed">
+      <span className="font-sans text-body-small text-ordift-gold-text">
         Discover more →
       </span>
     </Link>

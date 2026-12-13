@@ -92,7 +92,7 @@ export default async function TeamPage() {
               without growing the section's total height. */}
           <div className="mt-10 sm:mt-12 flex flex-col items-center gap-4 sm:grid sm:grid-cols-3 sm:items-center">
             <span aria-hidden="true" className="hidden sm:block" />
-            <p className="font-sans text-caption tracking-[0.15em] text-white/25 select-none text-center order-1 sm:order-none">
+            <p className="font-sans text-caption tracking-[0.15em] text-white/55 select-none text-center order-1 sm:order-none">
               THE MINDS BEHIND THE SCENES
             </p>
             <div className="order-2 sm:order-none sm:justify-self-end">

@@ -30,7 +30,7 @@ export default async function BriefsTabPage({ params }: { params: Promise<{ kind
         <ul className="divide-y divide-black/5">
           {briefs.map((b) => (
             <li key={b.id} className="py-3">
-              <Link href={`/portal/client/projects/${kind}/${id}/briefs/${b.id}`} className="font-sans text-body-small font-medium text-ordift-gold-pressed underline underline-offset-4">
+              <Link href={`/portal/client/projects/${kind}/${id}/briefs/${b.id}`} className="font-sans text-body-small font-medium text-ordift-gold-text underline underline-offset-4">
                 {b.title}
               </Link>
               {b.dueAt && <p className="font-sans text-caption text-ordift-ink-muted mt-0.5">Due {new Date(b.dueAt).toLocaleString("en-GB")}</p>}

@@ -166,7 +166,7 @@ export default async function JournalPage({
         <section className="flex-1 flex flex-col justify-center bg-ordift-offwhite px-4 sm:px-8 py-14 sm:py-20">
           <div className="max-w-6xl mx-auto">
             <div className="max-w-2xl">
-              <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-3">
+              <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-3">
                 {home.originalsEyebrow}
               </p>
               <h2 className="font-serif font-medium text-section-heading sm:text-section-heading-tablet lg:text-section-heading-desktop text-ordift-ink mb-4">
@@ -175,7 +175,7 @@ export default async function JournalPage({
               <p className="font-sans text-body text-ordift-ink-muted mb-6">{home.originalsBody}</p>
               <Link
                 href={buildHref({ type: "studio-stories" })}
-                className="font-sans text-body-small font-semibold text-ordift-gold-pressed underline underline-offset-4"
+                className="font-sans text-body-small font-semibold text-ordift-gold-text underline underline-offset-4"
               >
                 Explore Studio Stories →
               </Link>
@@ -255,7 +255,7 @@ export default async function JournalPage({
               href={buildHref({ type: grouping, tag, q })}
               className={`inline-flex items-center min-h-8 px-3 rounded-full font-sans text-caption transition-colors ${
                 !categorySlug
-                  ? "bg-ordift-gold/15 text-ordift-gold-pressed"
+                  ? "bg-ordift-gold/15 text-ordift-gold-text"
                   : "border border-black/10 text-ordift-ink-muted hover:border-black/25"
               }`}
             >
@@ -267,7 +267,7 @@ export default async function JournalPage({
                 href={buildHref({ type: grouping, category: cat.slug, tag, q })}
                 className={`inline-flex items-center min-h-8 px-3 rounded-full font-sans text-caption transition-colors ${
                   categorySlug === cat.slug
-                    ? "bg-ordift-gold/15 text-ordift-gold-pressed"
+                    ? "bg-ordift-gold/15 text-ordift-gold-text"
                     : "border border-black/10 text-ordift-ink-muted hover:border-black/25"
                 }`}
               >

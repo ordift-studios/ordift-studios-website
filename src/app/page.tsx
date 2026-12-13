@@ -74,6 +74,8 @@ export default async function Home() {
           false there), unaffected by this. */}
       <div className="relative">
         <NavBar transparent />
+        {/* The hero is a photograph slideshow with no text heading, so the homepage had no <h1> at all (verified on the live site, 1 Dec 2026). A visually hidden h1 gives search engines and screen-reader users the page's main heading without changing the design. */}
+        <h1 className="sr-only">Ordift Studios — a multidisciplinary creative house for photography, film, design, branding, content and talent</h1>
         <PortfolioHeroSlideshow projects={heroSlideshowProjects} slides={home.slideshowSlides} variant="hero" />
         <HeroExploreLinks />
       </div>

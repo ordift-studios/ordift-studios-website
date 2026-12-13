@@ -44,7 +44,7 @@ export default function AboutPreview({
           not several loosely stacked pieces; text size is unchanged. */}
       <div className="px-4 sm:px-8 pt-8 sm:pt-10 pb-6 sm:pb-8">
         <div className="max-w-2xl mx-auto text-center">
-          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-3">
+          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-3">
             {whoWeAreEyebrow}
           </p>
           <p className="font-serif font-medium text-card-title sm:text-card-title-desktop text-ordift-ink leading-snug">
@@ -64,7 +64,7 @@ export default function AboutPreview({
       <div className="px-4 sm:px-8 py-8 sm:py-10 bg-ordift-offwhite">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-center">
           <div className="md:col-span-3">
-            <p className="font-sans font-semibold uppercase tracking-[0.15em] text-caption text-ordift-gold-pressed">
+            <p className="font-sans font-semibold uppercase tracking-[0.15em] text-caption text-ordift-gold-text">
               Our Values
             </p>
           </div>
@@ -79,7 +79,7 @@ export default function AboutPreview({
       <div className="px-4 sm:px-8 py-4 sm:py-6 flex justify-end">
         <Link
           href="/team"
-          className="font-sans text-caption sm:text-body-small font-semibold text-ordift-ink hover:text-ordift-gold-pressed transition-colors underline underline-offset-4"
+          className="font-sans text-caption sm:text-body-small font-semibold text-ordift-ink hover:text-ordift-gold-text transition-colors underline underline-offset-4"
         >
           Meet the Minds Behind the Scenes →
         </Link>

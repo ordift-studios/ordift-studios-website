@@ -22,7 +22,7 @@ export default function RecentActivityWidget({ items }: { items: ActivityFeedIte
             <li key={item.id} className="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-4">
               <Link
                 href={item.href}
-                className="font-sans text-body-small text-ordift-ink hover:text-ordift-gold-pressed underline-offset-4 hover:underline"
+                className="font-sans text-body-small text-ordift-ink hover:text-ordift-gold-text underline-offset-4 hover:underline"
               >
                 {item.label}
               </Link>

@@ -59,7 +59,7 @@ export default async function PortfolioEditionsPage({ searchParams }: { searchPa
             {collections.map((c) => (
               <li key={c.id} className="flex items-center justify-between gap-3 px-4 py-2.5">
                 <span className="font-sans text-body-small text-ordift-ink">{c.name}<span className="ml-2 text-caption text-ordift-ink-muted">{c.count} photograph{c.count === 1 ? "" : "s"}</span></span>
-                <Link href={`/admin/portfolio/editions?collection=${c.id}`} className={`font-sans text-caption underline underline-offset-4 ${c.id === selected?.id ? "font-semibold text-ordift-ink" : "text-ordift-gold-pressed"}`}>{c.id === selected?.id ? "Selected" : "Open"}</Link>
+                <Link href={`/admin/portfolio/editions?collection=${c.id}`} className={`font-sans text-caption underline underline-offset-4 ${c.id === selected?.id ? "font-semibold text-ordift-ink" : "text-ordift-gold-text"}`}>{c.id === selected?.id ? "Selected" : "Open"}</Link>
               </li>
             ))}
           </ul>

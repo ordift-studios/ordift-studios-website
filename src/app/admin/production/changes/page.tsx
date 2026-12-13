@@ -33,7 +33,7 @@ export default async function ProductionChangesPage() {
   return (
     <div className="space-y-8">
       <div>
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Admin · Production Operations</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Admin · Production Operations</p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">Changes / Variations</h1>
         <p className="font-sans text-body-small text-ordift-ink-muted mt-2 max-w-2xl">
           Recorded automatically whenever a budget already Client Approved (or later) changes total — never silent.
@@ -58,7 +58,7 @@ export default async function ProductionChangesPage() {
                     <p className="font-sans text-caption text-ordift-ink-muted">
                       ${c.previousAmountUsd.toFixed(2)} → ${c.newAmountUsd.toFixed(2)} ({c.differenceUsd >= 0 ? "+" : ""}${c.differenceUsd.toFixed(2)}) · {new Date(c.createdAt).toLocaleString()}
                     </p>
-                    <Link href={`/admin/production/budgets/${c.budgetId}`} className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">View related budget →</Link>
+                    <Link href={`/admin/production/budgets/${c.budgetId}`} className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">View related budget →</Link>
                   </div>
                   <span className={`font-sans text-caption px-2 py-1 rounded-full shrink-0 ${c.clientApprovalStatus === "approved" ? "bg-green-100 text-green-800" : c.clientApprovalStatus === "rejected" ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-800"}`}>
                     {c.clientApprovalStatus}

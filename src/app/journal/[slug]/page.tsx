@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { breadcrumbJsonLd } from "@/lib/seo/breadcrumbs";
+import { clampMetaDescription } from "@/lib/seo/description";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import SocialShare from "@/components/SocialShare";
@@ -52,7 +54,7 @@ export async function generateMetadata({
   const post = await contentRepository.getJournalPostBySlug(slug);
   if (post) {
     const title = post.seo.metaTitle ?? `${post.title} — Ordift Studios Stories`;
-    const description = post.seo.metaDescription ?? post.excerpt;
+    const description = post.seo.metaDescription ?? clampMetaDescription(post.excerpt);
     const canonical = post.seo.canonicalUrl ?? `${siteUrl}/journal/${post.slug}`;
     // Previously this openGraph object only set `images` — title,
     // description, url and type were all silently missing (a page's own
@@ -73,7 +75,7 @@ export async function generateMetadata({
   const article = await contentRepository.getPulseArticleBySlug(slug);
   if (article) {
     const title = article.seo.metaTitle ?? `${article.title} — Ordift Studios Stories`;
-    const description = article.seo.metaDescription ?? article.excerpt;
+    const description = article.seo.metaDescription ?? clampMetaDescription(article.excerpt);
     const canonical = article.seo.canonicalUrl ?? `${siteUrl}/journal/${article.slug}`;
     const images = [article.seo.ogImageUrl ?? article.heroMedia.url ?? `${siteUrl}/opengraph-image`];
     return {
@@ -130,6 +132,10 @@ export default async function JournalPostPage({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(process.env.NEXT_PUBLIC_SITE_URL || "https://ordiftstudios.com", [{ name: "Journal", path: "/journal" }, { name: post.title, path: `/journal/${post.slug}` }])) }}
         />
         <NavBar />
 
@@ -203,7 +209,7 @@ export default async function JournalPostPage({
                   <p className="font-sans font-medium text-body-small text-ordift-ink">
                     {author.name}
                     {author.isPlaceholder && (
-                      <span className="ml-2 font-sans text-caption text-ordift-gold-pressed">
+                      <span className="ml-2 font-sans text-caption text-ordift-gold-text">
                         (Placeholder)
                       </span>
                     )}
@@ -347,6 +353,10 @@ export default async function JournalPostPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(process.env.NEXT_PUBLIC_SITE_URL || "https://ordiftstudios.com", [{ name: "Journal", path: "/journal" }, { name: article.title, path: `/journal/${article.slug}` }])) }}
+      />
       <NavBar />
 
       <section className="bg-ordift-navy-950 text-white px-4 sm:px-8 py-16 sm:py-20">
@@ -484,7 +494,7 @@ export default async function JournalPostPage({
                 <p className="font-sans font-medium text-body-small text-ordift-ink">
                   {author.name}
                   {author.isPlaceholder && (
-                    <span className="ml-2 font-sans text-caption text-ordift-gold-pressed">
+                    <span className="ml-2 font-sans text-caption text-ordift-gold-text">
                       (Placeholder)
                     </span>
                   )}

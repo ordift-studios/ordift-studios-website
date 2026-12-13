@@ -114,10 +114,10 @@ export function CalendarMonthView({
           {employeeName ? `${employeeName} — ${monthLabel}` : monthLabel}
         </h2>
         <div className="flex items-center gap-3">
-          <Link href={`${basePath}?year=${prevMonth.year}&month=${prevMonth.month}`} className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4">
+          <Link href={`${basePath}?year=${prevMonth.year}&month=${prevMonth.month}`} className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4">
             ← Previous
           </Link>
-          <Link href={`${basePath}?year=${nextMonth.year}&month=${nextMonth.month}`} className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4">
+          <Link href={`${basePath}?year=${nextMonth.year}&month=${nextMonth.month}`} className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4">
             Next →
           </Link>
         </div>

@@ -60,7 +60,7 @@ export default async function CrewSupportPage() {
       <section className="bg-ordift-offwhite px-4 sm:px-8 py-10 text-center">
         <p className="font-sans text-body-small text-ordift-ink-muted">
           Looking for Ordift to lead your photography, film or production instead?{" "}
-          <Link href="/book" className="text-ordift-gold-pressed underline underline-offset-4">Book a service</Link>
+          <Link href="/book" className="text-ordift-gold-text underline underline-offset-4">Book a service</Link>
         </p>
       </section>
       <Footer />

@@ -172,7 +172,7 @@ export default function FocalPointEditor({
       </div>
       <div className="flex items-center gap-3">
         <p className="font-sans text-caption text-ordift-ink-muted">Drag the photo to reposition.</p>
-        <button type="button" onClick={handleReset} className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">
+        <button type="button" onClick={handleReset} className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">
           Reset Position
         </button>
       </div>

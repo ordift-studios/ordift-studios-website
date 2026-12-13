@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { withSentryConfig } from "@sentry/nextjs";
+import { PUBLIC_ALIAS_REDIRECTS } from "./src/lib/seo/aliasRedirects";
 
 // Baseline security headers — Next.js and Vercel don't set these by
 // default.
@@ -162,6 +163,10 @@ const nextConfig: NextConfig = {
   // without this, a deployed copy of the route would silently print the quotation WITHOUT its letterhead (found by inspecting the build trace, 2026-11-08). Listing them makes them part of that route's bundle.
   outputFileTracingIncludes: {
     "/admin/pricing/quotations/*/document": ["./public/brand/os-letterhead-base.jpg", "./public/brand/letterhead-icons/*.png", "./public/fonts/pdf/*"],
+  },
+  // /portfolio and /contact used to 404 — see src/lib/seo/aliasRedirects.ts.
+  async redirects() {
+    return PUBLIC_ALIAS_REDIRECTS;
   },
   async headers() {
     const csp = enforcingCsp();

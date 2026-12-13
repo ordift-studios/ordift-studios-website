@@ -5,7 +5,10 @@
 
 export function formatDate(iso: string | null): string {
   if (!iso) return "To be announced";
+  // Fixed to UTC: the CMS stores calendar DATES (no time zone), which parse as UTC midnight. Formatting in the viewer's own zone made the server render
+  // (UTC) differ from the browser in any zone west of UTC (the day before, plus a React hydration mismatch) — one day off for visitors in the Americas.
   return new Date(iso).toLocaleDateString("en-GB", {
+    timeZone: "UTC",
     day: "numeric",
     month: "long",
     year: "numeric",

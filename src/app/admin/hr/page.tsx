@@ -125,7 +125,7 @@ export default async function HrHubPage() {
   return (
     <div>
       <div className="mb-8">
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Admin</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Admin</p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">HR / People</h1>
         <p className="font-sans text-body-small text-ordift-ink-muted mt-2 max-w-2xl">
           Ordift&rsquo;s operational HR command centre — genuine counts from existing records, an outstanding-actions
@@ -154,7 +154,7 @@ export default async function HrHubPage() {
           <ul className="divide-y divide-black/5">
             {needsAttention.map((item) => (
               <li key={item.key} className="py-2.5">
-                <Link href={item.href} className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4">
+                <Link href={item.href} className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4">
                   {item.label} →
                 </Link>
               </li>
@@ -213,7 +213,7 @@ export default async function HrHubPage() {
               <p className="font-sans text-caption text-ordift-ink-muted mt-1">Unexplained</p>
             </div>
           </div>
-          <Link href="/admin/organization/attendance" className="inline-block mt-4 font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">
+          <Link href="/admin/organization/attendance" className="inline-block mt-4 font-sans text-caption text-ordift-gold-text underline underline-offset-4">
             Attendance workspace →
           </Link>
         </div>
@@ -226,7 +226,7 @@ export default async function HrHubPage() {
             <ul className="divide-y divide-black/5">
               {upcomingEvents.map((e) => (
                 <li key={e.key} className="py-2 flex items-center justify-between gap-3">
-                  <Link href={e.href} className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4">
+                  <Link href={e.href} className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4">
                     {e.label}
                   </Link>
                   <span className="font-sans text-caption text-ordift-ink-muted whitespace-nowrap">
@@ -247,7 +247,7 @@ export default async function HrHubPage() {
         <div className="rounded-xl border border-black/10 bg-white p-6">
           <div className="flex items-center justify-between mb-3">
             <h2 className="font-serif font-medium text-body text-ordift-ink">Recent Hires</h2>
-            <Link href="/admin/organization/people" className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">
+            <Link href="/admin/organization/people" className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">
               Full directory →
             </Link>
           </div>
@@ -257,7 +257,7 @@ export default async function HrHubPage() {
             <ul className="divide-y divide-black/5">
               {recentHires.map((h) => (
                 <li key={h.id} className="py-2">
-                  <Link href={`/admin/organization/people/${h.id}`} className="font-sans text-body-small text-ordift-ink hover:text-ordift-gold-pressed">
+                  <Link href={`/admin/organization/people/${h.id}`} className="font-sans text-body-small text-ordift-ink hover:text-ordift-gold-text">
                     {h.fullName ?? "(no name on record)"}
                   </Link>
                   <p className="font-sans text-caption text-ordift-ink-muted">
@@ -279,7 +279,7 @@ export default async function HrHubPage() {
               </li>
             ))}
           </ul>
-          <Link href="/admin/organization/vendors" className="inline-block mt-3 font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">
+          <Link href="/admin/organization/vendors" className="inline-block mt-3 font-sans text-caption text-ordift-gold-text underline underline-offset-4">
             Manage Vendors →
           </Link>
         </div>
@@ -313,7 +313,7 @@ export default async function HrHubPage() {
             <ul className="space-y-2">
               {group.links.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="font-sans text-body-small font-semibold text-ordift-gold-pressed underline underline-offset-4">
+                  <Link href={link.href} className="font-sans text-body-small font-semibold text-ordift-gold-text underline underline-offset-4">
                     {link.label} →
                   </Link>
                   <p className="font-sans text-caption text-ordift-ink-muted">{link.description}</p>

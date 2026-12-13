@@ -172,7 +172,7 @@ export default function ScheduleReadinessPanel({ requestId, slots, changes, part
         {isManagement && !closed && (
           <div className="space-y-2">
             <details className="rounded-lg border border-black/10 p-3">
-              <summary className="cursor-pointer font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">Reschedule this assignment</summary>
+              <summary className="cursor-pointer font-sans text-caption text-ordift-gold-text underline underline-offset-4">Reschedule this assignment</summary>
               <ActionForm action={rescheduleAction} className="mt-3 space-y-3">
                 <input type="hidden" name="requestId" value={requestId} />
                 <div className="grid gap-3 sm:grid-cols-4">
@@ -188,7 +188,7 @@ export default function ScheduleReadinessPanel({ requestId, slots, changes, part
               </ActionForm>
             </details>
             <details className="rounded-lg border border-black/10 p-3">
-              <summary className="cursor-pointer font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">Override the timezone</summary>
+              <summary className="cursor-pointer font-sans text-caption text-ordift-gold-text underline underline-offset-4">Override the timezone</summary>
               <ActionForm action={setTimezoneAction} className="mt-3 flex flex-wrap items-end gap-2">
                 <input type="hidden" name="requestId" value={requestId} />
                 <label className="flex flex-col gap-1"><span className={LABEL}>IANA timezone (blank = back to market default)</span><input name="timezone" placeholder="Africa/Accra" defaultValue={ctx.timezone.source === "override" ? (tz ?? "") : ""} className={INPUT} /></label>

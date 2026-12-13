@@ -103,7 +103,7 @@ export default async function AdminTalentManagementPage() {
     <div className="space-y-10">
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Admin</p>
+          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Admin</p>
           <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">Talent Management</h1>
           <p className="font-sans text-body-small text-ordift-ink-muted mt-2 max-w-2xl">
             A business-line-inactive foundation — read-only governance view over talent profiles, representation, commercial terms, opportunities, and media.

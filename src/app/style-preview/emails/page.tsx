@@ -39,7 +39,7 @@ export default function EmailPreviewPage() {
   return (
     <main className="min-h-screen bg-white px-4 py-10 sm:px-8">
       <div className="max-w-5xl mx-auto">
-        <p className="text-xs uppercase tracking-[0.2em] text-ordift-gold-pressed mb-3">
+        <p className="text-xs uppercase tracking-[0.2em] text-ordift-gold-text mb-3">
           Internal review — not part of the public site
         </p>
         <h1 className="text-2xl font-semibold text-ordift-ink mb-2">

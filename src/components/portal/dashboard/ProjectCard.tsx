@@ -74,7 +74,7 @@ export default function ProjectCard({ project }: { project: ProjectCardData }) {
         </div>
       </dl>
 
-      <p className="font-sans text-caption text-ordift-gold-pressed mt-4">View project →</p>
+      <p className="font-sans text-caption text-ordift-gold-text mt-4">View project →</p>
     </Link>
   );
 }

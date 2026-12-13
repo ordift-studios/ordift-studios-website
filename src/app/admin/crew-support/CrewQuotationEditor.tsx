@@ -69,7 +69,7 @@ export default function CrewQuotationEditor({
             </div>
           );
         })}
-        <button type="button" onClick={() => setLines((ls) => [...ls, { key: `n${Date.now()}`, requirementId: null, serviceItem: "", description: "", quantity: 1, unitBasis: "item", sellingRate: 0, discountPercent: null, taxPercent: null, governedUnitPrice: null, adjustmentReason: "", sourceReference: null }])} className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4">+ Add manual line (equipment, travel, extra)</button>
+        <button type="button" onClick={() => setLines((ls) => [...ls, { key: `n${Date.now()}`, requirementId: null, serviceItem: "", description: "", quantity: 1, unitBasis: "item", sellingRate: 0, discountPercent: null, taxPercent: null, governedUnitPrice: null, adjustmentReason: "", sourceReference: null }])} className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4">+ Add manual line (equipment, travel, extra)</button>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -93,7 +93,7 @@ export default function CrewQuotationEditor({
       <div className="space-y-1">
         <label className="block font-sans text-caption text-ordift-ink-muted">Terms shown to the client — payment / deposit conditions, cancellation and rescheduling (required to issue)<textarea name="terms" rows={4} value={termsText} onChange={(e) => setTermsText(e.target.value)} className={field} /></label>
         {termsReference && !termsText.includes(termsReference) && (
-          <button type="button" onClick={() => setTermsText((t) => (t.trim() ? `${t.trim()}\n\n${termsReference}` : termsReference))} className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">Insert reference to Ordift&apos;s approved Booking Terms (OS-LGL-004)</button>
+          <button type="button" onClick={() => setTermsText((t) => (t.trim() ? `${t.trim()}\n\n${termsReference}` : termsReference))} className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">Insert reference to Ordift&apos;s approved Booking Terms (OS-LGL-004)</button>
         )}
         {termsReference && termsCitation && <p className="font-sans text-caption text-ordift-ink-muted">Applicability: {termsCitation}</p>}
         {!termsReference && <p className="font-sans text-caption text-amber-800">The approved Master Booking Terms can&apos;t be referenced here because their own scope clause doesn&apos;t demonstrably cover this service. State the terms for this engagement explicitly.</p>}

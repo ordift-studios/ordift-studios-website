@@ -56,7 +56,7 @@ export default async function ProductionSupplierDetailPage({ params }: { params:
           <ActionForm action={setSupplierActiveAction}>
             <input type="hidden" name="supplierId" value={supplier.id} />
             <input type="hidden" name="active" value={String(supplier.active)} />
-            <SubmitButton pendingLabel="Working…" className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">
+            <SubmitButton pendingLabel="Working…" className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">
               {supplier.active ? "Deactivate" : "Activate"}
             </SubmitButton>
           </ActionForm>
@@ -116,7 +116,7 @@ export default async function ProductionSupplierDetailPage({ params }: { params:
       <section className="rounded-xl border border-black/10 bg-white p-6 space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="font-serif font-medium text-body text-ordift-ink">Quotes from this supplier ({quotes.length})</h2>
-          <Link href="/admin/production/quotes" className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">Record a quote →</Link>
+          <Link href="/admin/production/quotes" className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">Record a quote →</Link>
         </div>
         {quotes.length === 0 ? (
           <p className="font-sans text-body-small text-ordift-ink-muted rounded-lg border border-dashed border-black/15 px-4 py-6 text-center">No quotes recorded from this supplier yet.</p>

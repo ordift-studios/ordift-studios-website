@@ -38,7 +38,7 @@ export default async function MyRequestsPage() {
   return (
     <div>
       <div className="mb-8">
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">My Workspace</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">My Workspace</p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">My Requests</h1>
       </div>
 
@@ -53,7 +53,7 @@ export default async function MyRequestsPage() {
             {needsMyApproval.map((item) => (
               <li key={`${item.domain}-${item.id}`} className="py-2 flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <Link href={item.href} className="font-sans text-body-small font-semibold text-ordift-gold-pressed underline underline-offset-4">
+                  <Link href={item.href} className="font-sans text-body-small font-semibold text-ordift-gold-text underline underline-offset-4">
                     {item.title}
                   </Link>
                   <p className="font-sans text-caption text-ordift-ink-muted">{item.subtitle}</p>

@@ -36,7 +36,7 @@ export default async function SignatoryReviewPage({ params }: { params: Promise<
     <div className="min-h-screen px-6 py-12 lg:py-16">
       <div className="max-w-3xl mx-auto space-y-8">
         <div>
-          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">
+          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">
             Ordift Studios · Document for Signature
           </p>
           <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">

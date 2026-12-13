@@ -12,7 +12,7 @@ import Gallery from "@/components/media/Gallery";
 import { contentRepository } from "@/lib/content";
 import {
   EXPERIENCE_LABEL,
-  STATUS_BADGE_CLASSES,
+  STATUS_BADGE_CLASSES_ON_DARK,
   STATUS_LABEL,
   formatDate,
   formatDateRange,
@@ -168,7 +168,7 @@ export default async function WorkshopDetailPage({
           </h1>
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`inline-block rounded-full px-3 py-1 font-sans text-caption font-semibold uppercase tracking-[0.1em] ${STATUS_BADGE_CLASSES[effectiveStatus]}`}
+              className={`inline-block rounded-full px-3 py-1 font-sans text-caption font-semibold uppercase tracking-[0.1em] ${STATUS_BADGE_CLASSES_ON_DARK[effectiveStatus]}`}
             >
               {STATUS_LABEL[effectiveStatus]}
             </span>
@@ -266,7 +266,7 @@ export default async function WorkshopDetailPage({
                 <ul className="flex flex-col gap-2">
                   {workshop.learningOutcomes.map((outcome, i) => (
                     <li key={i} className="font-sans text-body-small text-ordift-ink flex gap-2">
-                      <span className="text-ordift-gold-pressed">—</span>
+                      <span className="text-ordift-gold-text">—</span>
                       <span>{outcome}</span>
                     </li>
                   ))}
@@ -340,7 +340,7 @@ export default async function WorkshopDetailPage({
                         <p className="font-sans font-medium text-body-small text-ordift-ink">
                           {instructor.name}
                           {instructor.isPlaceholder && (
-                            <span className="ml-2 font-sans text-caption text-ordift-gold-pressed">
+                            <span className="ml-2 font-sans text-caption text-ordift-gold-text">
                               (Placeholder)
                             </span>
                           )}

@@ -376,7 +376,7 @@ export function EntityRegistryPanels({
                   {d.issuedOn ? ` — issued ${d.issuedOn}` : ""}{d.expiresOn ? ` — expires ${d.expiresOn}` : ""} — uploaded {new Date(d.uploadedAt).toLocaleDateString()}
                   {d.relation === "exact_duplicate_of" ? " — exact duplicate of another stored document" : d.relation === "partial_overlap_of" ? " — overlaps another stored document" : d.relation === "new_version_of" ? " — newer version of an earlier document (the original is kept)" : ""}{d.replacedByDocumentId ? " — superseded by a newer version (kept)" : ""}{d.notes ? ` — "${d.notes}"` : ""}
                 </span>
-                <form action={viewEntityDocumentAction} target="_blank"><input type="hidden" name="documentId" value={d.id} /><button type="submit" className="font-sans text-caption font-semibold text-ordift-gold-pressed underline underline-offset-4">View / Download →</button></form>
+                <form action={viewEntityDocumentAction} target="_blank"><input type="hidden" name="documentId" value={d.id} /><button type="submit" className="font-sans text-caption font-semibold text-ordift-gold-text underline underline-offset-4">View / Download →</button></form>
               </li>
             ))}
           </ul>

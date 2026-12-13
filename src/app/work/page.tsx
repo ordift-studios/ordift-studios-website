@@ -219,7 +219,7 @@ export default async function PortfolioPage({
               href={buildHref({ discipline, q })}
               className={`inline-flex items-center min-h-8 px-3 rounded-full font-sans text-caption transition-colors ${
                 !categorySlug
-                  ? "bg-ordift-gold/15 text-ordift-gold-pressed"
+                  ? "bg-ordift-gold/15 text-ordift-gold-text"
                   : "border border-black/10 text-ordift-ink-muted hover:border-black/25"
               }`}
             >
@@ -231,7 +231,7 @@ export default async function PortfolioPage({
                 href={buildHref({ discipline, category: cat.slug, q })}
                 className={`inline-flex items-center min-h-8 px-3 rounded-full font-sans text-caption transition-colors ${
                   categorySlug === cat.slug
-                    ? "bg-ordift-gold/15 text-ordift-gold-pressed"
+                    ? "bg-ordift-gold/15 text-ordift-gold-text"
                     : "border border-black/10 text-ordift-ink-muted hover:border-black/25"
                 }`}
               >
@@ -266,7 +266,7 @@ export default async function PortfolioPage({
             // service's portfolio showcase isn't populated yet" — the
             // service itself is real and bookable either way.
             <div className="max-w-xl">
-              <p className="font-sans font-semibold uppercase tracking-[0.15em] text-caption text-ordift-gold-pressed mb-2">
+              <p className="font-sans font-semibold uppercase tracking-[0.15em] text-caption text-ordift-gold-text mb-2">
                 Portfolio Coming Soon
               </p>
               <p className="font-sans text-body text-ordift-ink-muted mb-6">
@@ -299,7 +299,7 @@ export default async function PortfolioPage({
           and links to each department's service information and booking as before. Distinct from the completed work above. */}
       <section id="departments" className="bg-white px-4 sm:px-8 py-14 sm:py-20">
         <div className="max-w-6xl mx-auto">
-          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-3">Departments</p>
+          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-3">Departments</p>
           <h2 className="font-serif font-medium text-section-heading sm:text-section-heading-tablet lg:text-section-heading-desktop text-ordift-ink mb-8 sm:mb-10">
             Explore our departments
           </h2>

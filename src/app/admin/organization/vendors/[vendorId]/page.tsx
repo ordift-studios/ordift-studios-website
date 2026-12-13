@@ -90,7 +90,7 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ v
   return (
     <div>
       <div className="mb-8">
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Admin · Vendors</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Admin · Vendors</p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">
           {vendorProfile?.companyName ?? profile.full_name ?? "Vendor"}
         </h1>

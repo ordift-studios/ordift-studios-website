@@ -38,7 +38,7 @@ export default async function QuickPortfolioPickerPage({ searchParams }: { searc
   return (
     <div className="space-y-6 max-w-6xl">
       <div>
-        <Link href="/admin/enquiries/quick-price" className="font-sans text-body-small text-ordift-gold-pressed underline">← Enquiries &amp; Quick Pricing</Link>
+        <Link href="/admin/enquiries/quick-price" className="font-sans text-body-small text-ordift-gold-text underline">← Enquiries &amp; Quick Pricing</Link>
         <h1 className="mt-3 font-serif font-medium text-section-heading text-ordift-ink">Quick Portfolio Picker</h1>
         <p className="mt-2 font-sans text-body-small text-ordift-ink-muted">Photographs already stored for Ordift jobs. This is an <strong>internal</strong> view: the original files stay where they are and nothing is copied, shared or published from here.</p>
         <p className="mt-2 rounded-lg bg-amber-50 p-3 font-sans text-caption text-amber-900"><strong>Two separate approvals are needed before any photograph is used outside Ordift:</strong> the rights holder&apos;s marketing permission, and Ordift&apos;s own internal approval. {PORTFOLIO_LIBRARY_ENABLED ? "Each photograph below shows where it stands on both." : <>Neither is recorded in the platform yet, so every photograph is treated as <strong>not cleared</strong>: delivery, Final Approved status or client acceptance does not give Ordift permission to advertise a client&apos;s photograph.</>} The full <Link href="/admin/portfolio" className="underline">Portfolio administration</Link> page remains separate.</p>
@@ -90,7 +90,7 @@ export default async function QuickPortfolioPickerPage({ searchParams }: { searc
               {selectedJob && (
                 <>
                   <h2 className="font-serif font-medium text-body text-ordift-ink">{selectedJob.title}</h2>
-                  {PORTFOLIO_LIBRARY_ENABLED && <Link href={`/admin/portfolio-library/${selectedJob.jobType}/${selectedJob.jobId}`} className="font-sans text-body-small text-ordift-gold-pressed underline">Permission &amp; internal approval for this job</Link>}
+                  {PORTFOLIO_LIBRARY_ENABLED && <Link href={`/admin/portfolio-library/${selectedJob.jobType}/${selectedJob.jobId}`} className="font-sans text-body-small text-ordift-gold-text underline">Permission &amp; internal approval for this job</Link>}
                   <PortfolioPicker files={data.files} standing={standing} collections={collections} canPropose={PORTFOLIO_LIBRARY_ENABLED} candidatesNote={PORTFOLIO_LIBRARY_ENABLED ? undefined : "Saving candidates opens once the database release is authorised. Until then the tray is a temporary shortlist."} />
                 </>
               )}

@@ -48,7 +48,7 @@ export default async function AdminOrganizationPage() {
   return (
     <div>
       <div className="mb-8">
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Admin</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Admin</p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">Organization</h1>
         <p className="font-sans text-body-small text-ordift-ink-muted mt-2 max-w-2xl">
           Departments and Positions are structural definitions only — Phase 1 of the Ordift Organizational Architecture. Creating a
@@ -64,7 +64,7 @@ export default async function AdminOrganizationPage() {
             there. */}
         <p className="font-sans text-body-small text-ordift-ink-muted mt-2">
           Looking for a specific person (Position/Grade assignment, Compliance, Background Screening)?{" "}
-          <Link href="/admin/users" className="text-ordift-gold-pressed underline underline-offset-4">
+          <Link href="/admin/users" className="text-ordift-gold-text underline underline-offset-4">
             Manage individual people in Users &amp; Roles →
           </Link>
         </p>
@@ -84,7 +84,7 @@ export default async function AdminOrganizationPage() {
               <ActionForm action={toggleDepartmentAction}>
                 <input type="hidden" name="id" value={d.id} />
                 <input type="hidden" name="active" value={String(d.active)} />
-                <SubmitButton pendingLabel="Working…" className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">
+                <SubmitButton pendingLabel="Working…" className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">
                   {d.active ? "Deactivate" : "Reactivate"}
                 </SubmitButton>
               </ActionForm>
@@ -126,7 +126,7 @@ export default async function AdminOrganizationPage() {
 
         {[...departmentGroups.entries()].map(([departmentName, deptPositions]) => (
           <div key={departmentName}>
-            <h3 className="font-sans font-semibold uppercase tracking-[0.15em] text-caption text-ordift-gold-pressed mb-2">
+            <h3 className="font-sans font-semibold uppercase tracking-[0.15em] text-caption text-ordift-gold-text mb-2">
               {departmentName}
             </h3>
             <ul className="divide-y divide-black/5 rounded-lg border border-black/5">
@@ -145,7 +145,7 @@ export default async function AdminOrganizationPage() {
                   <ActionForm action={togglePositionAction}>
                     <input type="hidden" name="id" value={p.id} />
                     <input type="hidden" name="active" value={String(p.active)} />
-                    <SubmitButton pendingLabel="Working…" className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4 whitespace-nowrap">
+                    <SubmitButton pendingLabel="Working…" className="font-sans text-caption text-ordift-gold-text underline underline-offset-4 whitespace-nowrap">
                       {p.active ? "Deactivate" : "Reactivate"}
                     </SubmitButton>
                   </ActionForm>

@@ -177,7 +177,7 @@ export default function AdminNavDropdown({ label, items }: { label: string; item
                     aria-current={isCurrent ? "page" : undefined}
                     onKeyDown={handleItemKeyDown}
                     className={`block font-sans text-body-small px-4 py-2 whitespace-nowrap hover:bg-ordift-offwhite focus:bg-ordift-offwhite focus:outline-none ${
-                      isCurrent ? "text-ordift-gold-pressed font-semibold" : "text-ordift-ink"
+                      isCurrent ? "text-ordift-gold-text font-semibold" : "text-ordift-ink"
                     }`}
                   >
                     {item.label}

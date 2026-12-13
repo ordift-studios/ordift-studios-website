@@ -34,7 +34,7 @@ export default function WorkshopDetailError({ error, reset }: { error: Error & {
       </div>
       <section className="bg-white px-4 sm:px-8 py-20 sm:py-28 text-center">
         <div className="max-w-md mx-auto">
-          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-4">
+          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-4">
             Workshop
           </p>
           <h1 className="font-serif font-medium text-section-heading text-ordift-ink mb-3">

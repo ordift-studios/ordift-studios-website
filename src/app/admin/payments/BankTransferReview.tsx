@@ -82,7 +82,7 @@ export default async function BankTransferReview({ payment, canVerify }: { payme
           <div>
             <dt className={dt}>Receivable</dt>
             <dd className={dd}>
-              {quotation ? <Link href={`/admin/pricing/quotations/${quotation.id}`} className="text-ordift-gold-pressed underline underline-offset-4">{quotation.quotation_reference}</Link> : "No accepted quotation"}
+              {quotation ? <Link href={`/admin/pricing/quotations/${quotation.id}`} className="text-ordift-gold-text underline underline-offset-4">{quotation.quotation_reference}</Link> : "No accepted quotation"}
               {" · "}due USD {money(due)} · paid USD {money(paid)} · <strong>outstanding USD {money(outstanding)}</strong>
             </dd>
           </div>
@@ -108,7 +108,7 @@ export default async function BankTransferReview({ payment, canVerify }: { payme
             <dt className={dt}>Proof of payment</dt>
             <dd className={dd}>
               {payment.proof_of_payment_asset_path ? (
-                <a href={`/admin/payments/${payment.id}/proof`} target="_blank" rel="noopener noreferrer" className="text-ordift-gold-pressed underline underline-offset-4">Open file (secure link)</a>
+                <a href={`/admin/payments/${payment.id}/proof`} target="_blank" rel="noopener noreferrer" className="text-ordift-gold-text underline underline-offset-4">Open file (secure link)</a>
               ) : "Not uploaded yet"}
             </dd>
           </div>

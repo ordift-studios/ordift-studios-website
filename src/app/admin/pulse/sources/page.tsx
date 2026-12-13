@@ -49,7 +49,7 @@ export default async function AdminPulseSourcesPage() {
           <Link href="/admin/pulse" className="font-sans text-caption text-ordift-ink-muted hover:text-ordift-ink">
             ← Back to Ordift Pulse
           </Link>
-          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mt-4 mb-2">Admin</p>
+          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mt-4 mb-2">Admin</p>
           <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">Pulse Sources</h1>
           <p className="font-sans text-body-small text-ordift-ink-muted mt-2 max-w-2xl">
             A new source is never active by default and can never auto-publish until its permission is confirmed Green — activating a
@@ -83,7 +83,7 @@ export default async function AdminPulseSourcesPage() {
             {sources.map((s) => (
               <tr key={s.id} className="border-b border-ordift-ink/5 last:border-0 hover:bg-black/[0.02]">
                 <td className="px-5 py-3">
-                  <Link href={`/admin/pulse/sources/${s.id}`} className="font-sans text-body-small text-ordift-ink font-medium hover:text-ordift-gold-pressed">
+                  <Link href={`/admin/pulse/sources/${s.id}`} className="font-sans text-body-small text-ordift-ink font-medium hover:text-ordift-gold-text">
                     {s.name}
                   </Link>
                 </td>

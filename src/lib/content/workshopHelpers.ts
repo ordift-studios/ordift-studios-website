@@ -13,10 +13,19 @@ export const STATUS_LABEL: Record<WorkshopStatus, string> = {
 
 export const STATUS_BADGE_CLASSES: Record<WorkshopStatus, string> = {
   "coming-soon": "bg-ordift-navy-950/5 text-ordift-ink-muted",
-  open: "bg-ordift-gold/15 text-ordift-gold-pressed",
+  open: "bg-ordift-gold/15 text-ordift-gold-text",
   full: "bg-ordift-navy-950/5 text-ordift-ink-muted",
   closed: "bg-ordift-navy-950/5 text-ordift-ink-muted",
   completed: "bg-ordift-navy-950/5 text-ordift-ink-muted",
+};
+
+// The same badges on the workshop page's DARK hero. The light-surface classes above are dark-on-dark there (the "Open" badge measured 2.85:1 against the hero, below WCAG AA 4.5:1).
+export const STATUS_BADGE_CLASSES_ON_DARK: Record<WorkshopStatus, string> = {
+  "coming-soon": "bg-white/10 text-white/80",
+  open: "bg-ordift-gold/20 text-ordift-gold",
+  full: "bg-white/10 text-white/80",
+  closed: "bg-white/10 text-white/80",
+  completed: "bg-white/10 text-white/80",
 };
 
 export const EXPERIENCE_LABEL: Record<string, string> = {

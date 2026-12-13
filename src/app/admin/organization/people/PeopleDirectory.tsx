@@ -153,7 +153,7 @@ export function PeopleDirectory({ people }: { people: AdminUserRow[] }) {
               {filtered.map((p) => (
                 <tr key={p.id} className="border-b border-black/5 last:border-0 hover:bg-ordift-offwhite">
                   <td className="px-4 py-2">
-                    <Link href={`/admin/organization/people/${p.id}`} className="font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4">
+                    <Link href={`/admin/organization/people/${p.id}`} className="font-sans text-body-small text-ordift-gold-text underline underline-offset-4">
                       {p.fullName ?? "(no name on record)"}
                     </Link>
                   </td>

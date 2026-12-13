@@ -26,7 +26,7 @@ export default async function AdminCrewSupportPage({ searchParams }: { searchPar
   return (
     <div className="space-y-6">
       <div>
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Client &amp; Commercial</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Client &amp; Commercial</p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">Creative Crew Support</h1>
         <p className="font-sans text-body-small text-ordift-ink-muted mt-2 max-w-2xl">
           Requests from professionals who lead their own project and need Ordift crew. A request is an enquiry, not a booking — availability is only confirmed by staff.
@@ -44,9 +44,9 @@ export default async function AdminCrewSupportPage({ searchParams }: { searchPar
 
       <p className="font-sans text-caption text-ordift-ink-muted">
         {includeTest ? (
-          <>Showing QA/test records too. <Link href={activeStatus ? `/admin/crew-support?status=${activeStatus}` : "/admin/crew-support"} className="text-ordift-gold-pressed underline underline-offset-4">Hide them</Link></>
+          <>Showing QA/test records too. <Link href={activeStatus ? `/admin/crew-support?status=${activeStatus}` : "/admin/crew-support"} className="text-ordift-gold-text underline underline-offset-4">Hide them</Link></>
         ) : hiddenTest > 0 ? (
-          <>{hiddenTest} QA/test record{hiddenTest === 1 ? "" : "s"} hidden from this list (kept, with their history). <Link href={activeStatus ? `/admin/crew-support?status=${activeStatus}&test=1` : "/admin/crew-support?test=1"} className="text-ordift-gold-pressed underline underline-offset-4">Show them</Link></>
+          <>{hiddenTest} QA/test record{hiddenTest === 1 ? "" : "s"} hidden from this list (kept, with their history). <Link href={activeStatus ? `/admin/crew-support?status=${activeStatus}&test=1` : "/admin/crew-support?test=1"} className="text-ordift-gold-text underline underline-offset-4">Show them</Link></>
         ) : null}
       </p>
 
@@ -63,7 +63,7 @@ export default async function AdminCrewSupportPage({ searchParams }: { searchPar
             <tbody className="divide-y divide-black/5">
               {rows.map((r) => (
                 <tr key={r.id} className="font-sans text-body-small text-ordift-ink align-top">
-                  <td className="py-2 pr-4"><Link href={`/admin/crew-support/${r.id}`} className="text-ordift-gold-pressed underline underline-offset-4">{r.referenceNumber}</Link>{r.isTest ? <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-caption text-amber-900">TEST</span> : null}</td>
+                  <td className="py-2 pr-4"><Link href={`/admin/crew-support/${r.id}`} className="text-ordift-gold-text underline underline-offset-4">{r.referenceNumber}</Link>{r.isTest ? <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-caption text-amber-900">TEST</span> : null}</td>
                   <td className="py-2 pr-4">{r.requesterName}{r.requesterCompany ? ` · ${r.requesterCompany}` : ""}{r.leadCompany ? <span className="block text-caption text-ordift-ink-muted">Lead: {r.leadCompany}</span> : null}</td>
                   <td className="py-2 pr-4">{r.projectName}<span className="block text-caption text-ordift-ink-muted">{SERVICE_FAMILIES.find((f) => f.value === r.serviceFamily)?.label ?? r.serviceFamily} · {r.location}</span></td>
                   <td className="py-2 pr-4 whitespace-nowrap">{dateRange(r.startDate, r.endDate)}</td>

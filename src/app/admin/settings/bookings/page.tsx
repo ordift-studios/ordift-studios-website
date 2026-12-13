@@ -13,14 +13,14 @@ export default async function BookingRulesPage() {
   const user = await getCurrentUser();
   if (!user || !isSuperAdmin(user)) redirect("/admin/overview");
   if (!bookingFlagOn()) return (
-    <div className="space-y-4"><Link href="/admin/settings" className="font-sans text-body-small text-ordift-gold-pressed underline">← Settings</Link><h1 className="font-serif font-medium text-section-heading text-ordift-ink">Booking rules</h1><p className="font-sans text-body-small text-ordift-ink-muted">Booking confirmation is not switched on.</p></div>
+    <div className="space-y-4"><Link href="/admin/settings" className="font-sans text-body-small text-ordift-gold-text underline">← Settings</Link><h1 className="font-serif font-medium text-section-heading text-ordift-ink">Booking rules</h1><p className="font-sans text-body-small text-ordift-ink-muted">Booking confirmation is not switched on.</p></div>
   );
   const versions = await listSettingsVersions();
   const cur = versions[0];
   return (
     <div className="space-y-8">
       <div>
-        <Link href="/admin/settings" className="font-sans text-body-small text-ordift-gold-pressed underline">← Settings</Link>
+        <Link href="/admin/settings" className="font-sans text-body-small text-ordift-gold-text underline">← Settings</Link>
         <h1 className="font-serif font-medium text-section-heading text-ordift-ink mt-2">Booking rules</h1>
         <p className="font-sans text-body-small text-ordift-ink-muted mt-2 max-w-2xl">Internal business rules that decide when a booking needs an executed agreement. They are not legal thresholds. A change is recorded as a new version; bookings already confirmed keep the version they were confirmed under.</p>
       </div>

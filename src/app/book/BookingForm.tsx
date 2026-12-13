@@ -267,7 +267,7 @@ export default function BookingForm({
   if (result.status === "success") {
     return (
       <div className="max-w-xl mx-auto text-center py-10">
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-3">
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-3">
           Enquiry received
         </p>
         <h2 className="font-serif font-medium text-page-title sm:text-page-title-tablet text-ordift-ink mb-4">
@@ -345,7 +345,7 @@ export default function BookingForm({
         <div className="mb-8 rounded-xl border border-ordift-gold-pressed/30 bg-ordift-gold-pressed/5 px-5 py-4">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="font-sans font-semibold uppercase tracking-[0.15em] text-caption text-ordift-gold-pressed mb-1">
+              <p className="font-sans font-semibold uppercase tracking-[0.15em] text-caption text-ordift-gold-text mb-1">
                 Configured scope — {pricingHandoffFamilyLabel(pricingContext.family)}
               </p>
               <p className="font-sans text-body-small text-ordift-ink">{pricingContext.summaryTitle}</p>
@@ -384,7 +384,7 @@ export default function BookingForm({
           <button
             type="button"
             onClick={continueWithoutConfiguring}
-            className="mt-6 font-sans text-body-small text-ordift-gold-pressed underline underline-offset-4"
+            className="mt-6 font-sans text-body-small text-ordift-gold-text underline underline-offset-4"
           >
             Continue without configuring — I&rsquo;ll describe it in the form
           </button>
@@ -415,7 +415,7 @@ export default function BookingForm({
           <FieldError id="service-error" message={errors.service} />
           <p className="mt-6 font-sans text-body-small text-ordift-ink-muted">
             Looking for talent booking or applications?{" "}
-            <Link href="/services/talent-management" className="text-ordift-gold-pressed underline underline-offset-4">
+            <Link href="/services/talent-management" className="text-ordift-gold-text underline underline-offset-4">
               Visit our Talent Management page
             </Link>{" "}
             — that department is still coming soon.

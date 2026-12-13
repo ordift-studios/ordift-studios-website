@@ -104,7 +104,7 @@ export default async function AdminAuthorityPage() {
         </div>
         <ActionForm action={revokeAuthorityGrantAction}>
           <input type="hidden" name="grantId" value={grant.id} />
-          <SubmitButton pendingLabel="Working…" className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4 whitespace-nowrap">
+          <SubmitButton pendingLabel="Working…" className="font-sans text-caption text-ordift-gold-text underline underline-offset-4 whitespace-nowrap">
             Revoke
           </SubmitButton>
         </ActionForm>
@@ -115,7 +115,7 @@ export default async function AdminAuthorityPage() {
   return (
     <div>
       <div className="mb-8">
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Admin</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Admin</p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">Authority</h1>
         <p className="font-sans text-body-small text-ordift-ink-muted mt-2 max-w-2xl">
           Executive Admin, Director-tier department authority, and time-bound delegations — an authority layer that
@@ -146,7 +146,7 @@ export default async function AdminAuthorityPage() {
             const occupantGrants = occupant ? (grantsByProfileId.get(occupant.id) ?? []) : [];
             return (
               <div key={p.id} className="rounded-xl border border-black/10 bg-white p-4">
-                <p className="font-sans font-semibold uppercase tracking-[0.15em] text-eyebrow text-ordift-gold-pressed">
+                <p className="font-sans font-semibold uppercase tracking-[0.15em] text-eyebrow text-ordift-gold-text">
                   {p.callSign ?? "—"} · GR.9
                 </p>
                 <p className="font-sans text-body-small text-ordift-ink font-medium mt-1">{p.name}</p>
@@ -331,7 +331,7 @@ export default async function AdminAuthorityPage() {
                 {isActive && (
                   <ActionForm action={endActingAssignmentEarlyAction}>
                     <input type="hidden" name="assignmentId" value={a.id} />
-                    <SubmitButton pendingLabel="Working…" className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4 whitespace-nowrap">
+                    <SubmitButton pendingLabel="Working…" className="font-sans text-caption text-ordift-gold-text underline underline-offset-4 whitespace-nowrap">
                       End Early
                     </SubmitButton>
                   </ActionForm>

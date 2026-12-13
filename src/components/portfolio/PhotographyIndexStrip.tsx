@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { altOrFallback } from "@/lib/media/altText";
 import Image from "next/image";
 
 // Photography's dedicated index page (2026-08-23) — a cinematic,
@@ -65,7 +66,7 @@ export default function PhotographyIndexStrip({ projects }: { projects: Photogra
           <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
             <Image
               src={project.heroImage.url}
-              alt={project.heroImage.alt}
+              alt={altOrFallback(project.heroImage.alt, project.title)}
               fill
               priority={i === 0}
               sizes="100vw"

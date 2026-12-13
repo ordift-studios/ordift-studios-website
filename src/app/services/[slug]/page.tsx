@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { breadcrumbJsonLd } from "@/lib/seo/breadcrumbs";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import Button from "@/components/Button";
 import DepartmentMediaFrame from "@/components/media/DepartmentMediaFrame";
 import PortfolioCard from "@/components/portfolio/PortfolioCard";
 import { contentRepository } from "@/lib/content";
+import { areaServedFor, isServiceKey, mayAdvertise, qatarAvailabilityNotice } from "@/lib/services/availability";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ordiftstudios.com";
 
@@ -71,6 +73,10 @@ export default async function ServiceDetailPage({
   const additionalBg = lastBg === "white" ? "offwhite" : "white";
   if (showAdditional) lastBg = additionalBg;
   const ctaBg = lastBg === "white" ? "offwhite" : "white";
+  // Off by default: the wording needs counsel review (docs/seo Qatar plan, question e) before the site owner sets SHOW_QATAR_AVAILABILITY_NOTICE=true.
+  // A booking button at the top of the page (not only after the whole page has been read) for the service that is authorised to be promoted everywhere today. Other services keep the existing end-of-page call to action until their availability is confirmed.
+  const showHeroBooking = !service.isComingSoon && isServiceKey(service.slug) && mayAdvertise(service.slug, "qatar");
+  const availabilityNotice = process.env.SHOW_QATAR_AVAILABILITY_NOTICE === "true" ? qatarAvailabilityNotice(service.slug) : null;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -79,6 +85,8 @@ export default async function ServiceDetailPage({
     description: service.seo.metaDescription ?? service.summaryDescription,
     url: `${SITE_URL}/services/${service.slug}`,
     provider: { "@type": "Organization", name: "Ordift Studios", url: SITE_URL },
+    // Qatar is claimed only for a service recorded as authorised there (photography); every other service makes no area claim.
+    ...(areaServedFor(service.slug) ? { areaServed: areaServedFor(service.slug) } : {}),
     ...(service.offerings.length > 0 ? { hasOfferCatalog: { "@type": "OfferCatalog", name: service.offeringsHeadline, itemListElement: service.offerings.map((o) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: o } })) } } : {}),
   };
 
@@ -87,6 +95,10 @@ export default async function ServiceDetailPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(SITE_URL, [{ name: "Services", path: "/services" }, { name: service.name, path: `/services/${service.slug}` }])) }}
       />
       <NavBar />
 
@@ -116,6 +128,19 @@ export default async function ServiceDetailPage({
                 View Our Roster
               </Button>
             )}
+            {showHeroBooking && (
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <Button href={`/book?service=${service.slug}`} variant="primary">
+                  {service.ctaPrimaryLabel}
+                </Button>
+                <a
+                  href="#featured-work"
+                  className="font-sans text-body-small font-semibold text-white/85 underline underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ordift-gold rounded"
+                >
+                  See featured work
+                </a>
+              </div>
+            )}
           </div>
           <DepartmentMediaFrame
             slug={service.slug}
@@ -129,9 +154,15 @@ export default async function ServiceDetailPage({
         </div>
       </section>
 
+      {availabilityNotice && (
+        <section aria-label="Service availability" className="bg-ordift-offwhite px-4 sm:px-8 py-6 border-b border-black/10">
+          <p className="max-w-6xl mx-auto font-sans text-body-small text-ordift-ink">{availabilityNotice}</p>
+        </section>
+      )}
+
       <section className="bg-white px-4 sm:px-8 py-14 sm:py-20">
         <div className="max-w-6xl mx-auto">
-          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-3">
+          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-3">
             {service.isComingSoon ? "Talent Categories" : "What We Offer"}
           </p>
           <h2 className="font-serif font-medium text-section-heading sm:text-section-heading-tablet lg:text-section-heading-desktop text-ordift-ink mb-8 sm:mb-10">
@@ -151,9 +182,9 @@ export default async function ServiceDetailPage({
       </section>
 
       {showFeaturedWork && (
-        <section className="bg-ordift-offwhite px-4 sm:px-8 py-14 sm:py-20">
+        <section id="featured-work" className="bg-ordift-offwhite px-4 sm:px-8 py-14 sm:py-20 scroll-mt-4">
           <div className="max-w-6xl mx-auto">
-            <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-3">
+            <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-3">
               Featured Work
             </p>
             <h2 className="font-serif font-medium text-section-heading sm:text-section-heading-tablet lg:text-section-heading-desktop text-ordift-ink mb-8 sm:mb-10">
@@ -179,7 +210,7 @@ export default async function ServiceDetailPage({
       {showAdditional && (
         <section className={`px-4 sm:px-8 py-14 sm:py-20 ${additionalBg === "white" ? "bg-white" : "bg-ordift-offwhite"}`}>
           <div className="max-w-6xl mx-auto">
-            <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-3">
+            <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-3">
               {service.additionalHeading}
             </p>
             <div className="flex flex-wrap gap-3">
@@ -211,10 +242,10 @@ export default async function ServiceDetailPage({
               document, so this integration ships as a normal,
               deployable code change. */}
           {isTalentManagement ? (
-            <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-3">Talent</p>
+            <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-3">Talent</p>
           ) : (
             service.ctaEyebrow && (
-              <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-3">
+              <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-3">
                 {service.ctaEyebrow}
               </p>
             )

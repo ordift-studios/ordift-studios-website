@@ -39,7 +39,7 @@ export default async function AdminPortfolioCollectionsPage() {
               <div>
                 <p className="font-sans text-body-small text-ordift-ink font-medium">
                   {c.name}
-                  {c.isOrdered && <span className="ml-2 font-sans text-caption text-ordift-gold-pressed">Series</span>}
+                  {c.isOrdered && <span className="ml-2 font-sans text-caption text-ordift-gold-text">Series</span>}
                 </p>
                 {c.description && <p className="font-sans text-caption text-ordift-ink-muted">{c.description}</p>}
               </div>

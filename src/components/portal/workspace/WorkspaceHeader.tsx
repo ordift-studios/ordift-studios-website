@@ -6,7 +6,7 @@ export default function WorkspaceHeader({ overview }: { overview: WorkspaceOverv
     <div className="mb-6">
       <Link
         href="/portal/client"
-        className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4 mb-4 inline-block"
+        className="font-sans text-caption text-ordift-gold-text underline underline-offset-4 mb-4 inline-block"
       >
         ← Back to Workspace
       </Link>

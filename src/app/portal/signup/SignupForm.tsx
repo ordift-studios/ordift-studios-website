@@ -105,7 +105,7 @@ export default function SignupForm({ next }: { next: string }) {
 
       <p className="font-sans text-body-small text-ordift-ink-muted text-center">
         Already have an account?{" "}
-        <Link href="/portal/login" className="text-ordift-gold-pressed underline underline-offset-4">
+        <Link href="/portal/login" className="text-ordift-gold-text underline underline-offset-4">
           Sign in
         </Link>
       </p>

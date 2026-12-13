@@ -25,7 +25,7 @@ function Card({ job, today, href, chip }: { job: CrewJobView; today: string; hre
       </Link>
       {job.engagementId && s.group === "active" && (
         <p className="mt-1 px-1 font-sans text-caption">
-          <Link href={`/portal/collaborator/engagement/${job.engagementId}`} className="text-ordift-gold-pressed underline underline-offset-4">Your files &amp; job report →</Link>
+          <Link href={`/portal/collaborator/engagement/${job.engagementId}`} className="text-ordift-gold-text underline underline-offset-4">Your files &amp; job report →</Link>
         </p>
       )}
     </li>

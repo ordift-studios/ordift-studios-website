@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { altOrFallback } from "@/lib/media/altText";
 import Image from "next/image";
 import MediaPlaceholder from "@/components/media/MediaPlaceholder";
 import type { PortfolioDiscipline } from "@/lib/content/types";
@@ -61,7 +62,7 @@ export default function WorkDisciplineBands({ disciplines }: { disciplines: Work
             {d.heroImage?.url ? (
               <Image
                 src={d.heroImage.url}
-                alt={d.heroImage.alt}
+                alt={altOrFallback(d.heroImage.alt, `${d.name} portfolio`)}
                 fill
                 sizes="100vw"
                 placeholder={d.heroImage.lqip ? "blur" : "empty"}

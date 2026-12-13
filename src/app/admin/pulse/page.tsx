@@ -29,7 +29,7 @@ export default async function AdminPulsePage() {
     <div>
       <div className="mb-8 flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Admin</p>
+          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Admin</p>
           <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">Ordift Pulse</h1>
           <p className="font-sans text-body-small text-ordift-ink-muted mt-2 max-w-2xl">
             Discovered drafts awaiting review. Nothing here is public until an Admin/Super Admin explicitly publishes it — discovery never
@@ -151,7 +151,7 @@ function QueueTable({
               {items.map((item) => (
                 <tr key={item.id} className="border-b border-ordift-ink/5 last:border-0 hover:bg-black/[0.02]">
                   <td className="px-5 py-3">
-                    <Link href={`/admin/pulse/${item.id}`} className="font-sans text-body-small text-ordift-ink font-medium hover:text-ordift-gold-pressed">
+                    <Link href={`/admin/pulse/${item.id}`} className="font-sans text-body-small text-ordift-ink font-medium hover:text-ordift-gold-text">
                       {item.title}
                     </Link>
                     {item.isFlaggedForReview && (

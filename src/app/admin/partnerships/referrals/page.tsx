@@ -53,7 +53,7 @@ export default async function PartnershipReferralsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Admin · Partnerships</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Admin · Partnerships</p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">Referrals</h1>
         <p className="font-sans text-body-small text-ordift-ink-muted mt-2 max-w-2xl">
           Commission is earned only on qualifying revenue Ordift actually collects — never quote value, an issued
@@ -67,7 +67,7 @@ export default async function PartnershipReferralsPage() {
       {referralDetails.length === 0 ? (
         <div className="rounded-xl border border-dashed border-black/15 bg-white p-8 text-center">
           <p className="font-sans text-body-small text-ordift-ink-muted">No referral relationships yet.</p>
-          <Link href="/admin/partnerships/opportunities" className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4 mt-2 inline-block">Set referral terms from an Opportunity →</Link>
+          <Link href="/admin/partnerships/opportunities" className="font-sans text-caption text-ordift-gold-text underline underline-offset-4 mt-2 inline-block">Set referral terms from an Opportunity →</Link>
         </div>
       ) : (
         referralDetails.map(({ referral, opportunity, leadsWithEvents }) => (
@@ -145,7 +145,7 @@ export default async function PartnershipReferralsPage() {
                                 <ActionForm action={setCommissionEventStatusAction} className="inline">
                                   <input type="hidden" name="eventId" value={e.id} />
                                   <input type="hidden" name="status" value="earned" />
-                                  <SubmitButton pendingLabel="Working…" className="text-ordift-gold-pressed underline underline-offset-4">Mark Earned</SubmitButton>
+                                  <SubmitButton pendingLabel="Working…" className="text-ordift-gold-text underline underline-offset-4">Mark Earned</SubmitButton>
                                 </ActionForm>
                               )}
                               {e.status === "earned" && !e.paymentObligationId && (
@@ -156,7 +156,7 @@ export default async function PartnershipReferralsPage() {
                                 )
                               )}
                               {e.paymentObligationId && !isPaid && (
-                                <Link href={`/admin/payables/${e.paymentObligationId}`} className="text-ordift-gold-pressed underline underline-offset-4">
+                                <Link href={`/admin/payables/${e.paymentObligationId}`} className="text-ordift-gold-text underline underline-offset-4">
                                   View Payable {obligation ? `(${PAYABLE_STATUS_LABELS[obligation.status] ?? obligation.status})` : ""}
                                 </Link>
                               )}

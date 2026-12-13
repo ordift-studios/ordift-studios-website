@@ -33,7 +33,7 @@ function FollowUpLinks({ d, requestsHref }: { d: ClientDeliverable; requestsHref
   return (
     <span className="inline-flex flex-wrap gap-x-4 gap-y-1">
       {isReleasedFile(d.url) && (
-        <a href={`${d.url}?download=1`} className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4">Download</a>
+        <a href={`${d.url}?download=1`} className="font-sans text-caption text-ordift-gold-text underline underline-offset-4">Download</a>
       )}
       {requestsHref && (
         <>
@@ -169,7 +169,7 @@ export default function DeliverablesGallery({ deliverables, requestsHref }: { de
                   href={d.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4 mt-2 inline-block"
+                  className="font-sans text-caption text-ordift-gold-text underline underline-offset-4 mt-2 inline-block"
                 >
                   Open ↗
                 </a>
@@ -200,7 +200,7 @@ export default function DeliverablesGallery({ deliverables, requestsHref }: { de
                   href={d.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4 whitespace-nowrap"
+                  className="font-sans text-caption text-ordift-gold-text underline underline-offset-4 whitespace-nowrap"
                 >
                   Open ↗
                 </a>

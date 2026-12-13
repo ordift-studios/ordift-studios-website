@@ -23,7 +23,7 @@ export default async function AmountDueRegisterPage({ searchParams }: { searchPa
   return (
     <div className="space-y-6 max-w-6xl">
       <div>
-        <Link href="/admin/enquiries" className="font-sans text-body-small text-ordift-gold-pressed underline">← All Enquiries</Link>
+        <Link href="/admin/enquiries" className="font-sans text-body-small text-ordift-gold-text underline">← All Enquiries</Link>
         <h1 className="font-serif font-medium text-section-heading text-ordift-ink mt-3">Amount-due register</h1>
         <p className="font-sans text-body-small text-ordift-ink-muted mt-1">Every amount due established from an accepted quotation and every Super Admin override, with before and after values. Records here cannot be edited or deleted.</p>
       </div>

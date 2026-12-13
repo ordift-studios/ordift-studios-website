@@ -51,7 +51,7 @@ export function CreateAgreementDraftForm({
               ? `A current draft already exists (${state.agreementReference}) — nothing new was created.`
               : `A new ${state.agreementReference} draft was created successfully.`}{" "}
             This is a DRAFT for Founder review only — it has not been issued, approved, signed or executed.{" "}
-            <Link href={`/admin/organization/agreements/${state.agreementId}`} className="font-semibold text-ordift-gold-pressed underline underline-offset-4">
+            <Link href={`/admin/organization/agreements/${state.agreementId}`} className="font-semibold text-ordift-gold-text underline underline-offset-4">
               View Draft / Review Agreement →
             </Link>
           </p>

@@ -34,6 +34,7 @@ export default function JournalPostCard({
     >
       <div className="relative">
         <MediaAsset
+          insideLink
           media={post.heroMedia}
           aspectRatio="16/10"
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
@@ -57,7 +58,7 @@ export default function JournalPostCard({
         </div>
       </div>
       <div className="p-4 sm:p-5">
-        <p className="font-sans font-semibold uppercase tracking-[0.15em] text-eyebrow text-ordift-gold-pressed mb-2">
+        <p className="font-sans font-semibold uppercase tracking-[0.15em] text-eyebrow text-ordift-gold-text mb-2">
           {categories.map((c) => c.name).join(" · ")}
         </p>
         <p className="font-serif font-medium text-card-title lg:text-card-title-desktop text-ordift-ink mb-2 leading-snug">

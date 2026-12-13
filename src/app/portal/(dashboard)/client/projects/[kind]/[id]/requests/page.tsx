@@ -17,7 +17,7 @@ function formatDateTime(iso: string): string {
 function statusBadgeClass(status: ProjectRequestStatus): string {
   switch (status) {
     case "approved":
-      return "bg-ordift-gold/20 text-ordift-gold-pressed";
+      return "bg-ordift-gold/20 text-ordift-gold-text";
     case "rejected":
       return "bg-red-100 text-red-700";
     case "completed":
@@ -54,7 +54,7 @@ export default async function RequestsTabPage({
         {requestTypes.length === 0 ? (
           <p className="font-sans text-body-small text-ordift-ink-muted">
             Requests aren&apos;t available right now — please{" "}
-            <Link href="/book" className="text-ordift-gold-pressed underline underline-offset-4">
+            <Link href="/book" className="text-ordift-gold-text underline underline-offset-4">
               contact us
             </Link>{" "}
             directly.

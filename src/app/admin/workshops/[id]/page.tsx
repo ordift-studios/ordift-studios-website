@@ -95,7 +95,7 @@ export default async function WorkshopDashboardPage({ params }: { params: Promis
     <div className="space-y-8">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Admin · Workshop Management</p>
+          <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Admin · Workshop Management</p>
           <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">{workshop.title}</h1>
           <p className="font-sans text-body-small text-ordift-ink-muted mt-2">{workshop.status} · Capacity {workshop.capacity}</p>
         </div>

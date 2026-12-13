@@ -22,7 +22,7 @@ export default async function MyAssignmentsPage() {
   return (
     <div className="space-y-10">
       <div>
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">My Workspace</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">My Workspace</p>
         <h1 className="font-serif font-medium text-section-heading text-ordift-ink">My Assignments</h1>
         <p className="mt-2 max-w-2xl font-sans text-body-small text-ordift-ink-muted">Offers and jobs assigned to you. Open one for the brief, dates, instructions and your assignment workspace.</p>
       </div>

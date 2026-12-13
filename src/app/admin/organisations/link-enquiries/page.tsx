@@ -30,7 +30,7 @@ export default async function LinkEnquiriesPage() {
   return (
     <div className="space-y-8">
       <div>
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Admin · Organisations</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Admin · Organisations</p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">Link existing enquiries</h1>
         <p className="mt-2 font-sans text-body-small text-ordift-ink-muted max-w-2xl">
           Enquiries received before the directory existed. Link each to a contact (and organisation, if it was for one), create a contact from it, or leave it alone. Nothing here changes the enquiry&apos;s stage, amounts, payments or legal entity.

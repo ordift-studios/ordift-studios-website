@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Category, PortfolioProject } from "@/lib/content/types";
 import { DISCIPLINE_LABEL } from "@/lib/content/portfolioHelpers";
 import MediaAsset from "@/components/media/MediaAsset";
+import { altOrFallback } from "@/lib/media/altText";
 
 export default function PortfolioCard({
   project,
@@ -17,7 +18,8 @@ export default function PortfolioCard({
     >
       <div className="relative">
         <MediaAsset
-          media={project.heroMedia}
+          insideLink
+          media={{ ...project.heroMedia, alt: altOrFallback(project.heroMedia.alt, project.title) }}
           aspectRatio="4/3"
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
         />
@@ -51,7 +53,7 @@ export default function PortfolioCard({
             {[project.client, project.year].filter(Boolean).join(" · ") || null}
           </p>
           {categories.length > 0 && (
-            <p className="font-sans text-caption text-ordift-gold-pressed">
+            <p className="font-sans text-caption text-ordift-gold-text">
               {categories.map((c) => c.name).join(" · ")}
             </p>
           )}

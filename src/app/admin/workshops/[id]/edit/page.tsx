@@ -28,7 +28,7 @@ export default async function EditWorkshopPage({ params }: { params: Promise<{ i
   return (
     <div>
       <div className="mb-8">
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Admin</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Admin</p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">Edit Workshop</h1>
       </div>
       <WorkshopForm action={updateWorkshopAction} workshop={workshop} internalNotes={internalNotes} venues={venues} submitLabel="Save Changes" processingLabel="Saving changes…" />

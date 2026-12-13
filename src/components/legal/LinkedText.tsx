@@ -30,7 +30,7 @@ export default function LinkedText({ text, definitions }: { text: string; defini
         <a
           key={key++}
           href={`#definitions-${term.id}`}
-          className="underline decoration-dotted underline-offset-2 text-ordift-ink hover:text-ordift-gold-pressed"
+          className="underline decoration-dotted underline-offset-2 text-ordift-ink hover:text-ordift-gold-text"
         >
           {match[0]}
         </a>

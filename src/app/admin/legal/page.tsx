@@ -114,7 +114,7 @@ export default async function AdminLegalGovernancePage() {
   return (
     <div className="space-y-10">
       <div>
-        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-pressed mb-2">Admin</p>
+        <p className="font-sans font-semibold uppercase tracking-[0.2em] text-eyebrow text-ordift-gold-text mb-2">Admin</p>
         <h1 className="font-serif font-medium text-section-heading lg:text-section-heading-desktop text-ordift-ink">Legal &amp; Governance</h1>
         <p className="font-sans text-body-small text-ordift-ink-muted mt-2 max-w-2xl">
           Read-only governance view over the Legal Suite (masters, agreements, releases, signatures) and its audit trail. Nothing on this page sends,
@@ -279,7 +279,7 @@ export default async function AdminLegalGovernancePage() {
               v.legacyCode ?? "—",
               // the one place this page links to an action: a new version in draft/review, or one with a real registry approval stamp, opens the Founder approval screen (Super Admin only)
               isSuperAdmin(user) && !v.legacyCode && (v.status === "draft" || v.status === "legal_review" || (v.status === "approved" && v.approvedAt))
-                ? <a key="a" className="underline text-ordift-gold-pressed" href={`/admin/legal/approval/${v.id}`}>Open</a>
+                ? <a key="a" className="underline text-ordift-gold-text" href={`/admin/legal/approval/${v.id}`}>Open</a>
                 : "—",
             ]),
           )}

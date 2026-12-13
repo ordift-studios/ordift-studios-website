@@ -1,4 +1,5 @@
 "use client";
+import { altOrFallback } from "@/lib/media/altText";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
@@ -186,7 +187,7 @@ export default function PortfolioHeroSlideshow({ projects, variant = "portfolio"
           <>
             <Image
               src={project.heroMedia.url!}
-              alt={project.heroMedia.alt}
+              alt={altOrFallback(project.heroMedia.alt, project.title)}
               fill
               priority={i === 0}
               sizes="100vw"
@@ -272,7 +273,7 @@ export default function PortfolioHeroSlideshow({ projects, variant = "portfolio"
             <span aria-hidden="true">&rarr;</span>
           </button>
 
-          <div className="absolute bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 z-10 flex gap-2">
+          <div className="absolute bottom-2 sm:bottom-3 left-1/2 -translate-x-1/2 z-10 flex">
             {Array.from({ length: count }, (_, i) => (
               <button
                 key={i}
@@ -284,10 +285,14 @@ export default function PortfolioHeroSlideshow({ projects, variant = "portfolio"
                   pauseAutoplay();
                   goTo(i);
                 }}
-                className={`h-1.5 rounded-full transition-all ${
-                  i === index ? "w-8 bg-ordift-gold" : "w-1.5 bg-white/40 hover:bg-white/60"
-                }`}
-              />
+                // The button is the touch target (at least 24 x 24 px, WCAG 2.2 criterion 2.5.8); the visible dot is drawn inside it so the look is unchanged.
+                className={`group flex h-6 items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ordift-gold rounded-full ${i === index ? "min-w-10" : "min-w-6"}`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`block h-1.5 rounded-full transition-all ${i === index ? "w-8 bg-ordift-gold" : "w-1.5 bg-white/40 group-hover:bg-white/60"}`}
+                />
+              </button>
             ))}
           </div>
         </>

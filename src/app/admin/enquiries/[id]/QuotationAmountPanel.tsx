@@ -32,7 +32,7 @@ export default function QuotationAmountPanel({ panel }: { panel: AmountDuePanel 
       ) : (
         <div className="space-y-1">
           <p className="font-sans text-body-small text-ordift-ink">
-            <Link href={`/admin/pricing/quotations/${q.id}`} className="text-ordift-gold-pressed underline underline-offset-4">{q.reference}</Link>
+            <Link href={`/admin/pricing/quotations/${q.id}`} className="text-ordift-gold-text underline underline-offset-4">{q.reference}</Link>
             {" "}· version {q.version} · {q.status} · {money(q.currency, q.total)}
           </p>
           {q.status === "accepted" ? (

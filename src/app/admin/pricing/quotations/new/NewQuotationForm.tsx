@@ -231,7 +231,7 @@ export function NewQuotationForm({ clients, markets, editing, enquiry, currencie
             <input type="hidden" name={`items[${i}][sourceReference]`} value={item.sourceReference} />
             <div className="col-span-2 sm:col-span-7 flex items-center gap-2">
               {item.sourceType !== "manual" && (
-                <span className="px-2 py-0.5 rounded-full font-sans text-[0.65rem] bg-ordift-gold/20 text-ordift-gold-pressed whitespace-nowrap">
+                <span className="px-2 py-0.5 rounded-full font-sans text-[0.65rem] bg-ordift-gold/20 text-ordift-gold-text whitespace-nowrap">
                   {item.sourceType === "pricing" ? "From Pricing" : "From Pricing (adjusted)"}
                 </span>
               )}
@@ -256,7 +256,7 @@ export function NewQuotationForm({ clients, markets, editing, enquiry, currencie
             <input name={`items[${i}][taxPercent]`} value={item.taxPercent} onChange={(e) => updateItem(i, "taxPercent", e.target.value)} type="number" min="0" step="0.1" placeholder="Tax %" className="rounded-lg border border-black/15 px-2 py-1.5 font-sans text-caption" />
           </div>
         ))}
-        <button type="button" onClick={() => setItems((prev) => [...prev, { ...EMPTY_ITEM }])} className="font-sans text-caption font-semibold text-ordift-gold-pressed underline underline-offset-4">
+        <button type="button" onClick={() => setItems((prev) => [...prev, { ...EMPTY_ITEM }])} className="font-sans text-caption font-semibold text-ordift-gold-text underline underline-offset-4">
           + Add manual line item
         </button>
       </section>

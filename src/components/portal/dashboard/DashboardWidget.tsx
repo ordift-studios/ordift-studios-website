@@ -32,7 +32,7 @@ export default function DashboardWidget({
         {action && (
           <Link
             href={action.href}
-            className="font-sans text-caption text-ordift-gold-pressed underline underline-offset-4 whitespace-nowrap"
+            className="font-sans text-caption text-ordift-gold-text underline underline-offset-4 whitespace-nowrap"
           >
             {action.label}
           </Link>
