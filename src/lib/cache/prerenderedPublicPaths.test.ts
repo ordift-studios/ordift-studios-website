@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { isPrerenderedPublicPath } from "./prerenderedPublicPaths";
 
 describe("isPrerenderedPublicPath", () => {
-  it.each(["/", "/about", "/about/founder", "/careers", "/services", "/team", "/services/photography", "/work/dhl-fashion-collective-2026", "/work/photography", "/journal/some-story", "/legal/privacy", "/workshops/portrait-lighting-workshop", "/legal/privacy/", "/portal/forgot-password", "/portal/reset-password"])(
+  it.each(["/", "/about", "/about/founder", "/careers", "/services", "/team", "/services/photography", "/work/dhl-fashion-collective-2026", "/work/photography", "/journal/some-story", "/legal/privacy", "/workshops/portrait-lighting-workshop", "/legal/privacy/"])(
     "treats %s as a shared-cache page",
     (p) => expect(isPrerenderedPublicPath(p)).toBe(true),
   );
@@ -17,6 +17,8 @@ describe("isPrerenderedPublicPath", () => {
     "/portal",
     "/portal/client",
     "/portal/login",
+    "/portal/forgot-password",
+    "/portal/reset-password",
     "/portal/claim/abc",
     "/api/portal/nav-destination",
     "/api/payments/webhook/paystack",

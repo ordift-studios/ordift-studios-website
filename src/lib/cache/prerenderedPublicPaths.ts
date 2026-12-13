@@ -6,7 +6,7 @@
 // Keep this list in step with the build's route table: a path listed here that is NOT prerendered only loses a session refresh on a page that
 // is rendered per request anyway (the page's own session read still works); a prerendered path that is missing here only keeps today's
 // behaviour (session refresh runs). Never add /portal/**, /admin/**, /api/**, /book, /g/** or any page that reads the visitor.
-const EXACT = new Set(["/", "/about", "/about/founder", "/careers", "/services", "/team", "/portal/forgot-password", "/portal/reset-password"]);
+const EXACT = new Set(["/", "/about", "/about/founder", "/careers", "/services", "/team"]);
 const ONE_SEGMENT_UNDER = ["/services/", "/work/", "/journal/", "/legal/", "/workshops/"];
 
 export function isPrerenderedPublicPath(pathname: string): boolean {
