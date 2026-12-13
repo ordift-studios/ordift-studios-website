@@ -116,3 +116,6 @@ export default async function PhotographyIndexPage() {
     </main>
   );
 }
+
+// Navigation and footer come from the CMS: refresh within 5 minutes instead of freezing until the next deploy.
+export const revalidate = 300;

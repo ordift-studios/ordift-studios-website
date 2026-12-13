@@ -67,3 +67,6 @@ export default async function CrewSupportPage() {
     </main>
   );
 }
+
+// Role options come from the database (operational_titles) and the page honours an environment flag: always render on request, as before caching was introduced.
+export const dynamic = "force-dynamic";

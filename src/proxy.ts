@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { updateSession } from "@/lib/supabase/middleware";
+import { isPrerenderedPublicPath } from "@/lib/cache/prerenderedPublicPaths";
 
 const LOCAL_HOSTNAMES = new Set(["localhost", "127.0.0.1", "::1"]);
 
@@ -101,7 +102,12 @@ export async function proxy(request: NextRequest) {
   // Moved ahead of the holding-page block below (2026-08-06) so that
   // block can check the caller's session before deciding whether to
   // rewrite — see HOLDING_PAGE_BYPASS_ROLES.
-  const { response, user, supabase } = await updateSession(request);
+  // Prerendered public pages are served from a shared cache: never refresh (and so never set) a visitor's session cookie on them.
+  // Skipped only while the launch holding page is off, because the holding-page bypass below needs the session.
+  const skipSession = isPrerenderedPublicPath(request.nextUrl.pathname) && process.env.LAUNCH_HOLDING_PAGE !== "true";
+  const { response, user, supabase } = skipSession
+    ? { response: NextResponse.next({ request }), user: null, supabase: null }
+    : await updateSession(request);
 
   // Temporary launch holding page (Milestone 0, Phase 3). When
   // LAUNCH_HOLDING_PAGE=true, every public route rewrites to
