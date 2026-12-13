@@ -19,7 +19,7 @@ import NavBarClient from "./NavBarClient";
 // cause this addresses (a blank CMS href reading as "nothing happens"
 // on click).
 export default async function NavBar({ transparent = false }: { transparent?: boolean }) {
-  // TRIAL (local only): no per-visitor session read here, so public pages can be prerendered and cached. "My Account" uses the default /portal/client link.
+  // No per-visitor session read here, so public pages can be prerendered and cached for everyone. "My Account" links to /portal/login by default; NavBarClient swaps in the signed-in visitor's own portal path after load (see /api/portal/nav-destination).
   const [nav, footer] = await Promise.all([contentRepository.getNavigation(), contentRepository.getFooterSettings()]);
   const accountHref = null;
   // Main navigation structure (2026-10-18): ABOUT | PORTFOLIO | WORKSHOPS | TALENT | CONTACT | MY ACCOUNT — see buildMainNavigation().

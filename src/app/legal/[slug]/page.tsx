@@ -143,5 +143,5 @@ export default async function LegalPage({
   );
 }
 
-// TRIAL (local only): time-based refresh so CMS edits appear within 5 minutes without a rebuild.
+// Time-based refresh so CMS edits appear within 5 minutes without a rebuild.
 export const revalidate = 300;
